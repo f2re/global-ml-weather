@@ -165,3 +165,9 @@ python scripts/check_docs.py --strict
 Для автономного обучения применяйте [GLOBAL-WEATHER-AUTO-1](docs/AUTONOMOUS_TRAINING_PLAN.md).
 
 Для нового сценария «только даты» применяйте [GLOBAL-WEATHER-CONTINUOUS-1](agents/CONTINUOUS_TRAINING_CONTRACT.md).
+
+## Научно-инженерная команда
+
+Для комплексных исследований используйте [GLOBAL-WEATHER-TEAM-1](agents/science-team/CHARTER.md).
+Порядок запуска и проверки приведён в [инструкции команды](agents/science-team/RUNBOOK.md).
+Сохраняйте действующие научные решения и реестр девяти ролей.

@@ -1,0 +1,21 @@
+{
+  "task_id": "",
+  "parent_task_id": "",
+  "role": "",
+  "input_revision": "",
+  "requirements": [],
+  "inputs": [],
+  "permissions": [],
+  "scope": [],
+  "resource_budget": {
+    "gpu_hours": null,
+    "wall_time_seconds": null,
+    "network": false
+  },
+  "expected_artifact": "",
+  "acceptance_criteria": [],
+  "status": "planned",
+  "evidence": [],
+  "open_questions": [],
+  "attempt": 1
+}

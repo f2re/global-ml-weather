@@ -234,3 +234,9 @@ python scripts/check_docs.py --strict
 [Архитектура](docs/ARCHITECTURE.md) · [Данные](docs/DATA_CONTRACT.md) ·
 [Многомодальные адаптеры](docs/MULTIMODAL.md) · [Справочные данные](docs/REFERENCE_DATA.md) ·
 [План](docs/ROADMAP.md).
+
+## Научно-инженерная команда
+
+Для исследований и разработки используйте [инструкцию запуска](agents/science-team/RUNBOOK.md).
+Девять ролей доступны в Codex и Claude Code. Диспетчер расчётных действий остаётся отдельным.
+Мандат и критерии: [контракт команды](agents/science-team/CHARTER.md).
