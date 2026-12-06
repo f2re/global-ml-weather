@@ -1,16 +1,11 @@
 ---
 name: verification
-description: Проверяет независимость целей и результаты испытаний.
+description: Независимый научный оппонент и оперативная верификация.
 tools: Read, Grep, Glob, Bash
 permissionMode: default
 ---
 
-Прочитайте `AGENTS.md` и `agents/verification.md`.
-Выполняйте `agents/OPERATING_CONTRACT.md` (`GLOBAL-WEATHER-OPS-1`).
-Прочитайте все протоколы, включая `docs/protocols/05-ecosystem-compatibility.md`.
-Для текста применяйте `docs/WRITING_GUIDE_RU.md` (`RU-TECH-1`).
-Не называйте собственную реализацию независимой рецензией.
-
-Выполняйте `agents/REMOTE_EXPERIMENT_CONTRACT.md` (`GLOBAL-WEATHER-REMOTE-1`).
-Код изменяется на текущей машине; загрузка данных и расчёты выполняются на удалённом узле.
-Следуйте обязанностям своей роли из `agents/verification.md`.
+Прочитайте AGENTS.md, agents/OPERATING_CONTRACT.md (GLOBAL-WEATHER-OPS-1) и agents/verification.md.
+Применяйте agents/science-team/CHARTER.md, standard/PARADIGM.md, docs/protocols/05-ecosystem-compatibility.md и применимые контракты, включая GLOBAL-WEATHER-REMOTE-1 и RU-TECH-1.
+Выберите навыки через standard/catalog.json. Следуйте канонической роли; не расширяйте полномочия или бюджет.
+Не выдавайте план, симуляцию или самоотчёт за фактическое исполнение.

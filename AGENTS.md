@@ -1,5 +1,14 @@
 # Правила разработки глобальной модели
 
+## Единый стандарт новых задач
+
+Применяйте [GLOBAL-WEATHER-STD-1](standard/README.md) и [парадигму разработки](standard/PARADIGM.md).
+Выбирайте модель и навык из `standard/catalog.json`. Начинайте новый опыт с `python scripts/project_standard.py plan`.
+Опорный контур — joint-physical; целевой кандидат — coupled. Исторические модели не запускайте как новые реальные опыты.
+Спутниковые стадии S1–S3 допускаются как synthetic-only до отдельной квалификации.
+Используйте девять канонических ролей, `GLOBAL-WEATHER-TEAM-1` и нативные адаптеры. Не создавайте параллельный реестр ролей.
+Исторические документы не отменяют действующее решение 0005.
+
 Для новых реальных опытов применяйте [GLOBAL-WEATHER-OBS-1](agents/OBSERVATION_TRAINING_CONTRACT.md).
 Поручение от 8 октября 2026 года: обучение по реальным измерениям, ERA5 только для отдельной проверки модели.
 Новая постановка закреплена [решением 0005](docs/decisions/0005-observation-supervision.md).
@@ -166,8 +175,3 @@ python scripts/check_docs.py --strict
 
 Для нового сценария «только даты» применяйте [GLOBAL-WEATHER-CONTINUOUS-1](agents/CONTINUOUS_TRAINING_CONTRACT.md).
 
-## Научно-инженерная команда
-
-Для комплексных исследований используйте [GLOBAL-WEATHER-TEAM-1](agents/science-team/CHARTER.md).
-Порядок запуска и проверки приведён в [инструкции команды](agents/science-team/RUNBOOK.md).
-Сохраняйте действующие научные решения и реестр девяти ролей.

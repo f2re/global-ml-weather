@@ -1,0 +1,47 @@
+{
+  "schema": "global-weather-experiment-1",
+  "experiment_id": "",
+  "task_id": "",
+  "model_id": "",
+  "purpose": "research",
+  "hypothesis": "",
+  "falsifying_observation": "",
+  "baseline": "joint-physical",
+  "git_sha": "",
+  "mandate_revision": "",
+  "data_sources": [],
+  "splits": {
+    "train": [],
+    "validation": [],
+    "test": [],
+    "guard": []
+  },
+  "normalization_sha256": "",
+  "checkpoint_sha256": "",
+  "config_sha256": "",
+  "seed": null,
+  "resources": {
+    "gpu_type": null,
+    "gpu_count": null,
+    "vram_gib": null,
+    "gpu_hours_limit": null,
+    "wall_seconds_limit": null,
+    "network_authorized": false
+  },
+  "thresholds": {
+    "skill_climatology": null,
+    "skill_persistence": null,
+    "cycle_latency_seconds": null,
+    "availability": null,
+    "extreme_event_metrics": []
+  },
+  "degradation_cases": [],
+  "stop_conditions": [],
+  "approval": {
+    "principal": "",
+    "authorized": false
+  },
+  "evidence": [],
+  "status": "planned",
+  "scientific_acceptance": false
+}

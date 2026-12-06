@@ -1,0 +1,605 @@
+{
+  "schema_version": 1,
+  "standard_id": "GLOBAL-WEATHER-STD-1",
+  "version": "1.0.0",
+  "base_revision": "a431bf073efdc4237cf75d09131c84af3f7b04a4",
+  "authority": {
+    "mandate": "AGENTS.md",
+    "roles": "system-spec.json",
+    "role_prompts": "agents/",
+    "skills": ".agents/skills/",
+    "native_adapters": [
+      ".codex/agents/",
+      ".claude/agents/",
+      ".claude/skills/"
+    ],
+    "action_permissions": "global_weather/lab/agents.py"
+  },
+  "active": {
+    "reference": "joint-physical",
+    "target_candidate": "coupled",
+    "operational": null
+  },
+  "policy": {
+    "purposes": [
+      "research",
+      "smoke",
+      "reproduce",
+      "operational"
+    ],
+    "legacy_requires_explicit_opt_in": true,
+    "operational_requires_separate_scientific_acceptance": true,
+    "default_training_sources": "admitted_observations_only",
+    "era5": "frozen_secondary_verification_only",
+    "llm_models": "No pinned provider or model. Use operator-authorized runtime; record actual model/session. Do not infer model identity from role name."
+  },
+  "models": [
+    {
+      "id": "joint-physical",
+      "title": "JointObservationModel",
+      "lifecycle": "reference",
+      "source": "global_weather/joint_observation_model.py",
+      "symbol": "JointObservationModel",
+      "entrypoints": [
+        "global_weather/joint_observation_training.py",
+        "global_weather/joint_observation_inference.py"
+      ],
+      "configs": [
+        "configs/joint_observation_training_mesh8_72h.json",
+        "configs/joint_observation_training_mesh8_8000.json",
+        "experiments/joint-mesh8-qualification-r10.json"
+      ],
+      "dependencies": [
+        "hydrostatic",
+        "station-native"
+      ],
+      "purposes": [
+        "research",
+        "smoke",
+        "reproduce"
+      ],
+      "description": "Текущий опорный наблюдательный прогноз: 37 уровней, совместные поверхностные и профильные цели; Mesh8 и 72-часовой rollout. Исторические отчёты не удостоверяют оперативный skill.",
+      "evidence_doc": "docs/decisions/0027-mesh8-8000-epochs-continuation.md",
+      "scientific_acceptance": false
+    },
+    {
+      "id": "coupled",
+      "title": "CoupledAnalysisForecastModel",
+      "lifecycle": "candidate",
+      "source": "global_weather/coupled.py",
+      "symbol": "CoupledAnalysisForecastModel",
+      "entrypoints": [],
+      "configs": [
+        "configs/coupled_online_learning.json"
+      ],
+      "dependencies": [
+        "multimodal",
+        "joint-physical"
+      ],
+      "purposes": [
+        "research",
+        "smoke",
+        "reproduce"
+      ],
+      "description": "Целевая исследовательская композиция: причинный многомодальный анализ, latent bridge, гидростатическая динамика и guarded feedback. Нужны реальный bridge, три режима и независимая 72-часовая квалификация.",
+      "evidence_doc": "docs/COUPLED_ONLINE_LEARNING.md",
+      "scientific_acceptance": false
+    },
+    {
+      "id": "multimodal",
+      "title": "MultimodalWeatherModel",
+      "lifecycle": "component",
+      "source": "global_weather/multimodal/model.py",
+      "symbol": "MultimodalWeatherModel",
+      "entrypoints": [
+        "global_weather/multimodal/__main__.py"
+      ],
+      "configs": [],
+      "dependencies": [
+        "adaptive"
+      ],
+      "purposes": [
+        "smoke",
+        "reproduce"
+      ],
+      "description": "Многомодальный оператор анализа, спутниковые энкодеры и слияние источников. Самостоятельный decoder остаётся контрольным; не второй оперативный прогноз.",
+      "evidence_doc": "docs/MULTIMODAL.md",
+      "scientific_acceptance": false
+    },
+    {
+      "id": "adaptive",
+      "title": "AdaptiveWeatherModel",
+      "lifecycle": "component",
+      "source": "global_weather/adaptive.py",
+      "symbol": "AdaptiveWeatherModel",
+      "entrypoints": [
+        "global_weather/adaptive_cli.py"
+      ],
+      "configs": [
+        "configs/adaptive_v2.json"
+      ],
+      "dependencies": [
+        "baseline"
+      ],
+      "purposes": [
+        "smoke",
+        "reproduce"
+      ],
+      "description": "Направленный граф, адаптивные блоки и скрытая вертикаль. Базовый класс многомодального анализа и инженерный контроль.",
+      "evidence_doc": "docs/ARCHITECTURE.md",
+      "scientific_acceptance": false
+    },
+    {
+      "id": "baseline",
+      "title": "GlobalWeatherModel",
+      "lifecycle": "control",
+      "source": "global_weather/model.py",
+      "symbol": "GlobalWeatherModel",
+      "entrypoints": [
+        "global_weather/cli.py"
+      ],
+      "configs": [
+        "configs/train_smoke.json",
+        "configs/train_72h.json"
+      ],
+      "dependencies": [],
+      "purposes": [
+        "smoke",
+        "reproduce"
+      ],
+      "description": "Исходная сферическая модель и общие GraphOps, ForecastFrame. Сохраняется для тестов и сопоставления, не рекомендуется для нового реального обучения.",
+      "evidence_doc": "docs/ARCHITECTURE.md",
+      "scientific_acceptance": false
+    },
+    {
+      "id": "station-native",
+      "title": "StationObservationModel",
+      "lifecycle": "historical",
+      "source": "global_weather/observation_model.py",
+      "symbol": "StationObservationModel",
+      "entrypoints": [
+        "global_weather/observation_training.py"
+      ],
+      "configs": [
+        "configs/observation_r3_training.json"
+      ],
+      "dependencies": [
+        "baseline"
+      ],
+      "purposes": [
+        "reproduce"
+      ],
+      "description": "Исторический R3: станционный прогноз и общие наблюдательные операторы. Операторы используются новыми моделями; файл нельзя удалить.",
+      "evidence_doc": "docs/OBSERVATION_R3.md",
+      "scientific_acceptance": false
+    },
+    {
+      "id": "profile-native",
+      "title": "ProfileObservationModel",
+      "lifecycle": "historical",
+      "source": "global_weather/profile_training.py",
+      "symbol": "ProfileObservationModel",
+      "entrypoints": [
+        "global_weather/profile_training.py"
+      ],
+      "configs": [
+        "configs/profile_r4_training.json",
+        "configs/profile_r5_training.json"
+      ],
+      "dependencies": [
+        "baseline"
+      ],
+      "purposes": [
+        "reproduce"
+      ],
+      "description": "Ранние профильные опыты. Содержит ProfileDataset, конфигурацию и общие функции, необходимые последующим ветвям.",
+      "evidence_doc": "docs/PROFILE_R5.md",
+      "scientific_acceptance": false
+    },
+    {
+      "id": "pressure-profile",
+      "title": "PressureProfileModel",
+      "lifecycle": "component",
+      "source": "global_weather/profile_model_v2.py",
+      "symbol": "PressureProfileModel",
+      "entrypoints": [
+        "global_weather/profile_training_v2.py"
+      ],
+      "configs": [
+        "configs/archive/profile_r6_r8.json"
+      ],
+      "dependencies": [
+        "profile-native",
+        "baseline"
+      ],
+      "purposes": [
+        "smoke",
+        "reproduce"
+      ],
+      "description": "Общая 37-уровневая профильная динамика; R6–R8 не являются отдельными активными архитектурами.",
+      "evidence_doc": "docs/PROFILE_R7.md",
+      "scientific_acceptance": false
+    },
+    {
+      "id": "seasonal-profile",
+      "title": "SeasonalProfileModel",
+      "lifecycle": "component",
+      "source": "global_weather/profile_seasonal_model.py",
+      "symbol": "SeasonalProfileModel",
+      "entrypoints": [
+        "global_weather/profile_training_v2.py"
+      ],
+      "configs": [
+        "configs/archive/profile_r6_r8.json"
+      ],
+      "dependencies": [
+        "pressure-profile"
+      ],
+      "purposes": [
+        "smoke",
+        "reproduce"
+      ],
+      "description": "Профильная ветвь с сезонным климатическим контекстом, используемая как часть научной эволюции.",
+      "evidence_doc": "docs/PROFILE_R8.md",
+      "scientific_acceptance": false
+    },
+    {
+      "id": "hydrostatic",
+      "title": "HydrostaticFlowProfileModel",
+      "lifecycle": "component",
+      "source": "global_weather/profile_hydrostatic_model.py",
+      "symbol": "HydrostaticFlowProfileModel",
+      "entrypoints": [
+        "global_weather/profile_training_v2.py"
+      ],
+      "configs": [
+        "configs/profile_r9_hydrostatic.json"
+      ],
+      "dependencies": [
+        "pressure-profile",
+        "seasonal-profile"
+      ],
+      "purposes": [
+        "smoke",
+        "reproduce"
+      ],
+      "description": "Гидростатическая проекция, направленная динамика, физические ограничения. Ядро Joint; наличие проекции не доказывает полные законы сохранения.",
+      "evidence_doc": "docs/PROFILE_R9.md",
+      "scientific_acceptance": false
+    },
+    {
+      "id": "station-anomaly",
+      "title": "StationAnomalyModel",
+      "lifecycle": "historical",
+      "source": "global_weather/station_anomaly_model.py",
+      "symbol": "StationAnomalyModel",
+      "entrypoints": [
+        "global_weather/station_anomaly_training.py"
+      ],
+      "configs": [
+        "configs/station_anomaly_training.json",
+        "configs/station_anomaly_extended_2023_2026.json"
+      ],
+      "dependencies": [
+        "station-native",
+        "baseline"
+      ],
+      "purposes": [
+        "reproduce"
+      ],
+      "description": "Историческая станционная модель аномалий; сохраняется для сравнений и зависимости спутниковых прототипов.",
+      "evidence_doc": "docs/STATION_ANOMALY.md",
+      "scientific_acceptance": false
+    },
+    {
+      "id": "unified",
+      "title": "UnifiedObservationModel",
+      "lifecycle": "historical",
+      "source": "global_weather/unified_observation_model.py",
+      "symbol": "UnifiedObservationModel",
+      "entrypoints": [
+        "global_weather/unified_observation_training.py",
+        "global_weather/unified_observation_inference.py"
+      ],
+      "configs": [
+        "configs/unified_observation_training.json"
+      ],
+      "dependencies": [
+        "station-anomaly",
+        "baseline"
+      ],
+      "purposes": [
+        "reproduce"
+      ],
+      "description": "Отдельная историческая объединённая модель с выходом до 240 часов. Не является целевым 72-часовым контуром; воспроизведение по явному запросу.",
+      "evidence_doc": "docs/UNIFIED_OBSERVATIONS.md",
+      "scientific_acceptance": false
+    },
+    {
+      "id": "satellite-s1",
+      "title": "SatelliteRadiometricModel",
+      "lifecycle": "synthetic-only",
+      "source": "global_weather/satellite_radiometric_training.py",
+      "symbol": "SatelliteRadiometricModel",
+      "entrypoints": [
+        "global_weather/satellite_radiometric_training.py"
+      ],
+      "configs": [
+        "configs/s1_satellite_radiometric_warmup.json"
+      ],
+      "dependencies": [
+        "station-anomaly"
+      ],
+      "purposes": [
+        "smoke",
+        "reproduce"
+      ],
+      "description": "Радиометрический warmup. Генератор формирует synthetic/surrogate измерения; реальный приборный допуск не подтверждён.",
+      "evidence_doc": "docs/decisions/0021-russian-satellite-constellation-assimilation.md",
+      "scientific_acceptance": false
+    },
+    {
+      "id": "satellite-s2",
+      "title": "JointSatelliteStage2Model",
+      "lifecycle": "synthetic-only",
+      "source": "global_weather/satellite_joint_stage2_training.py",
+      "symbol": "JointSatelliteStage2Model",
+      "entrypoints": [
+        "global_weather/satellite_joint_stage2_training.py"
+      ],
+      "configs": [
+        "configs/s2_joint_clearsky_and_amv.json"
+      ],
+      "dependencies": [
+        "satellite-s1",
+        "station-anomaly"
+      ],
+      "purposes": [
+        "smoke",
+        "reproduce"
+      ],
+      "description": "Совместная clear-sky/AMV стадия использует synthetic/surrogate генератор S1. Только программное исследование спутниковой ветви.",
+      "evidence_doc": "docs/decisions/0021-russian-satellite-constellation-assimilation.md",
+      "scientific_acceptance": false
+    },
+    {
+      "id": "satellite-s3",
+      "title": "JointSatelliteStage3Model",
+      "lifecycle": "synthetic-only",
+      "source": "global_weather/satellite_allsky_stage3_training.py",
+      "symbol": "JointSatelliteStage3Model",
+      "entrypoints": [
+        "global_weather/satellite_allsky_stage3_training.py"
+      ],
+      "configs": [
+        "configs/s3_allsky_microwave_and_arctic_ice.json",
+        "configs/satellite_training_stages.json"
+      ],
+      "dependencies": [
+        "satellite-s2",
+        "station-anomaly"
+      ],
+      "purposes": [
+        "smoke",
+        "reproduce"
+      ],
+      "description": "All-sky/Arctic ice прототип: synthetic/surrogate генератор; календарь S3 пересекает validation. До реального допуска нужны калибровка, независимое разбиение и измеренные источники.",
+      "evidence_doc": "docs/decisions/0021-russian-satellite-constellation-assimilation.md",
+      "scientific_acceptance": false
+    }
+  ],
+  "skills": [
+    {
+      "id": "weather-science-team",
+      "title": "Оркестрация, научная стратегия и аккордное исследование",
+      "owner": "coordinator",
+      "reviewers": [
+        "verification",
+        "release-auditor"
+      ],
+      "refs": [
+        "AGENTS.md",
+        "agents/science-team/CHARTER.md",
+        "agents/science-team/RESEARCH_PLAN.md",
+        "standard/PARADIGM.md"
+      ],
+      "trigger": "Когда меняется научная постановка, нужна система гипотез или несколько независимых функций.",
+      "canonical": ".agents/skills/weather-science-team/SKILL.md",
+      "claude": ".claude/skills/weather-science-team/SKILL.md"
+    },
+    {
+      "id": "weather-observations",
+      "title": "Каталог, QC и причинность наблюдений",
+      "owner": "data-steward",
+      "reviewers": [
+        "radiometry",
+        "normalization"
+      ],
+      "refs": [
+        "agents/OBSERVATION_CONTRACT.md",
+        "agents/OBSERVATION_TRAINING_CONTRACT.md",
+        "docs/DATA_CONTRACT.md",
+        "docs/CONNECTORS.md"
+      ],
+      "trigger": "Новый источник, изменение формата, пропуски, задержки или лицензия.",
+      "canonical": ".agents/skills/weather-observations/SKILL.md",
+      "claude": ".claude/skills/weather-observations/SKILL.md"
+    },
+    {
+      "id": "weather-assimilation",
+      "title": "Радиометрия, МРЛ и адаптивная ассимиляция",
+      "owner": "radiometry",
+      "reviewers": [
+        "physics",
+        "data-steward"
+      ],
+      "refs": [
+        "agents/MULTIMODAL_CONTRACT.md",
+        "docs/SATELLITE_ACQUISITION.md",
+        "docs/MULTIMODAL.md",
+        "docs/COUPLED_ONLINE_LEARNING.md"
+      ],
+      "trigger": "Арктика-М, Электро-Л, Метеор-М, МРЛ, IoT или новый оператор H.",
+      "canonical": ".agents/skills/weather-assimilation/SKILL.md",
+      "claude": ".claude/skills/weather-assimilation/SKILL.md"
+    },
+    {
+      "id": "weather-normalization",
+      "title": "Нормы, климатология и независимые разбиения",
+      "owner": "normalization",
+      "reviewers": [
+        "data-steward",
+        "verification"
+      ],
+      "refs": [
+        "docs/NORMALIZATION.md",
+        "docs/decisions/0010-graphcast-fixed-normalization.md",
+        "docs/decisions/0011-seasonal-climate-context.md",
+        "agents/OBSERVATION_TRAINING_CONTRACT.md"
+      ],
+      "trigger": "Изменение норм, климатического фона, единиц, периодов или совместимости checkpoint.",
+      "canonical": ".agents/skills/weather-normalization/SKILL.md",
+      "claude": ".claude/skills/weather-normalization/SKILL.md"
+    },
+    {
+      "id": "weather-architecture",
+      "title": "Физика, графы, архитектура и жизненный цикл модели",
+      "owner": "model-engineer",
+      "reviewers": [
+        "physics",
+        "verification"
+      ],
+      "refs": [
+        "standard/catalog.json",
+        "docs/ARCHITECTURE.md",
+        "docs/COUPLED_ONLINE_LEARNING.md",
+        "agents/MESH8_EXPERIMENT_CONTRACT.md"
+      ],
+      "trigger": "Новый блок, сетка, физическая гипотеза, оптимизация или замена модели.",
+      "canonical": ".agents/skills/weather-architecture/SKILL.md",
+      "claude": ".claude/skills/weather-architecture/SKILL.md"
+    },
+    {
+      "id": "weather-training",
+      "title": "Обучение, конфигурации и guarded feedback",
+      "owner": "model-engineer",
+      "reviewers": [
+        "executor",
+        "normalization"
+      ],
+      "refs": [
+        "agents/PIPELINE_CONTRACT.md",
+        "agents/CONTINUOUS_TRAINING_CONTRACT.md",
+        "docs/COUPLED_ONLINE_LEARNING.md",
+        "standard/experiment-template.json"
+      ],
+      "trigger": "Новый эксперимент, обучение, продолжение или обновление весов.",
+      "canonical": ".agents/skills/weather-training/SKILL.md",
+      "claude": ".claude/skills/weather-training/SKILL.md"
+    },
+    {
+      "id": "weather-verification",
+      "title": "Независимая научная критика и skill",
+      "owner": "verification",
+      "reviewers": [
+        "physics",
+        "normalization"
+      ],
+      "refs": [
+        "docs/VALIDATION.md",
+        "docs/protocols/04-verification-release.md",
+        "agents/science-team/CHARTER.md"
+      ],
+      "trigger": "Проверка гипотезы, метрик, деградации или результата обучения.",
+      "canonical": ".agents/skills/weather-verification/SKILL.md",
+      "claude": ".claude/skills/weather-verification/SKILL.md"
+    },
+    {
+      "id": "weather-operations",
+      "title": "Ресурсы, удалённые расчёты и трёхчасовой цикл",
+      "owner": "executor",
+      "reviewers": [
+        "model-engineer",
+        "release-auditor"
+      ],
+      "refs": [
+        "agents/REMOTE_EXPERIMENT_CONTRACT.md",
+        "agents/OPERATING_CONTRACT.md",
+        "docs/MESH8_R10_FINAL_RUN.md"
+      ],
+      "trigger": "GPU preflight, расчётная инфраструктура, отказ или оперативный выпуск.",
+      "canonical": ".agents/skills/weather-operations/SKILL.md",
+      "claude": ".claude/skills/weather-operations/SKILL.md"
+    },
+    {
+      "id": "weather-products",
+      "title": "Прогностические продукты и опасные явления",
+      "owner": "verification",
+      "reviewers": [
+        "physics",
+        "model-engineer"
+      ],
+      "refs": [
+        "agents/PRODUCTS_CONTRACT.md",
+        "docs/PRODUCT_WORKFLOW.md",
+        "docs/SATELLITE_PRODUCTS.md"
+      ],
+      "trigger": "Новая величина, диагностика, предупреждение или выходной формат.",
+      "canonical": ".agents/skills/weather-products/SKILL.md",
+      "claude": ".claude/skills/weather-products/SKILL.md"
+    },
+    {
+      "id": "weather-release",
+      "title": "Приёмка, публикация и воспроизводимость",
+      "owner": "release-auditor",
+      "reviewers": [
+        "verification",
+        "executor"
+      ],
+      "refs": [
+        "agents/PUBLICATION_CONTRACT.md",
+        "agents/OPERATING_CONTRACT.md",
+        "standard/PARADIGM.md"
+      ],
+      "trigger": "Коммит, смена checkpoint, scientific acceptance или эксплуатационный допуск.",
+      "canonical": ".agents/skills/weather-release/SKILL.md",
+      "claude": ".claude/skills/weather-release/SKILL.md"
+    }
+  ],
+  "historical_config_aliases": [
+    {
+      "path": "configs/profile_r6_training.json",
+      "target": "configs/archive/profile_r6_r8.json"
+    },
+    {
+      "path": "configs/profile_r7_training.json",
+      "target": "configs/archive/profile_r6_r8.json"
+    },
+    {
+      "path": "configs/profile_r8_training.json",
+      "target": "configs/archive/profile_r6_r8.json"
+    }
+  ],
+  "known_blockers": [
+    {
+      "id": "B01",
+      "model": "satellite-s1",
+      "reason": "S1 and S2 generate synthetic/surrogate measurements."
+    },
+    {
+      "id": "B02",
+      "model": "satellite-s3",
+      "reason": "S3 generates synthetic/surrogate measurements; curriculum 2025 stage overlaps declared 2025 validation; inspect actual campaign and separate splits before real training."
+    },
+    {
+      "id": "B03",
+      "model": "coupled",
+      "reason": "Bridge/paired training and cold/cyclic/no-new-observation modes require separate independent skill and resource evidence."
+    },
+    {
+      "id": "B04",
+      "model": "joint-physical",
+      "reason": "No current independently qualified operational checkpoint or approved latency/availability/skill thresholds in repository."
+    }
+  ]
+}

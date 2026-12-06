@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "system_id": "global-ml-weather-science-team",
-  "spec_version": "0.6.0-agent",
+  "spec_version": "1.0.0-agent-standard",
   "readiness": "implemented",
   "objective": "Разработать автономный оперативный глобальный нейросетевой прогноз +3…+72 ч с шагом и циклом 3 ч по неполным разнородным наблюдениям.",
   "audience": "Принципал, метеорологи-инженеры, метеорологи-оперативники.",
@@ -283,12 +283,24 @@
     {
       "decision": "Инженерная интеграция непосредственно в main по отдельному поручению.",
       "reason": "Принципал прямо запросил main; это не оперативная квалификация."
+    },
+    {
+      "decision": "Canonical registry GLOBAL-WEATHER-STD-1 with one reference model and one target candidate; older models restricted to explicit reproduction or internal components.",
+      "reason": "Inventory found no identical Python model blobs; shared dependencies and historical evidence are preserved."
+    },
+    {
+      "decision": "S1–S3 synthetic-only until separate scientific qualification.",
+      "reason": "Current code generates synthetic/surrogate satellite observations and calendar S3 overlaps declared validation; do not present these as real measurements."
+    },
+    {
+      "decision": "R6/R7/R8 identical configs consolidated with relative internal historical aliases.",
+      "reason": "Same Git blob, preserve historical runner paths and content."
     }
   ],
   "architecture": {
     "mode": "orchestrated",
     "rationale": "Существующий coordinator управляет зависимыми этапами, параллельными исследованиями и отдельной приёмкой.",
-    "runtime": "Нативные определения Codex/Claude Code и ручной воспроизводимый workflow. Реальный вызов зависит от доступной модели и разрешений. Детерминированный диспетчер расчётов не изменён.",
+    "runtime": "GLOBAL-WEATHER-STD-1: canonical role prompts in agents/, canonical skills in .agents/skills, thin Codex/Claude adapters, offline catalog router and manual/native trial workflow; actual runtime unverified.",
     "model_verification": "unverified"
   },
   "budget": {
@@ -916,6 +928,114 @@
     {
       "id": "A30",
       "path": ".claude/agents/release-auditor.md"
+    },
+    {
+      "id": "STD31",
+      "path": "standard/README.md"
+    },
+    {
+      "id": "STD32",
+      "path": "standard/PARADIGM.md"
+    },
+    {
+      "id": "STD33",
+      "path": "standard/MODELS.md"
+    },
+    {
+      "id": "STD34",
+      "path": "standard/SKILLS.md"
+    },
+    {
+      "id": "STD35",
+      "path": "standard/MIGRATION.md"
+    },
+    {
+      "id": "STD36",
+      "path": "standard/catalog.json"
+    },
+    {
+      "id": "STD37",
+      "path": "standard/experiment-template.json"
+    },
+    {
+      "id": "STD38",
+      "path": "configs/archive/profile_r6_r8.json"
+    },
+    {
+      "id": "STD39",
+      "path": "docs/ROADMAP.md"
+    },
+    {
+      "id": "STD40",
+      "path": ".agents/skills/weather-observations/SKILL.md"
+    },
+    {
+      "id": "STD41",
+      "path": ".claude/skills/weather-observations/SKILL.md"
+    },
+    {
+      "id": "STD42",
+      "path": ".agents/skills/weather-assimilation/SKILL.md"
+    },
+    {
+      "id": "STD43",
+      "path": ".claude/skills/weather-assimilation/SKILL.md"
+    },
+    {
+      "id": "STD44",
+      "path": ".agents/skills/weather-normalization/SKILL.md"
+    },
+    {
+      "id": "STD45",
+      "path": ".claude/skills/weather-normalization/SKILL.md"
+    },
+    {
+      "id": "STD46",
+      "path": ".agents/skills/weather-architecture/SKILL.md"
+    },
+    {
+      "id": "STD47",
+      "path": ".claude/skills/weather-architecture/SKILL.md"
+    },
+    {
+      "id": "STD48",
+      "path": ".agents/skills/weather-training/SKILL.md"
+    },
+    {
+      "id": "STD49",
+      "path": ".claude/skills/weather-training/SKILL.md"
+    },
+    {
+      "id": "STD50",
+      "path": ".agents/skills/weather-verification/SKILL.md"
+    },
+    {
+      "id": "STD51",
+      "path": ".claude/skills/weather-verification/SKILL.md"
+    },
+    {
+      "id": "STD52",
+      "path": ".agents/skills/weather-operations/SKILL.md"
+    },
+    {
+      "id": "STD53",
+      "path": ".claude/skills/weather-operations/SKILL.md"
+    },
+    {
+      "id": "STD54",
+      "path": ".agents/skills/weather-products/SKILL.md"
+    },
+    {
+      "id": "STD55",
+      "path": ".claude/skills/weather-products/SKILL.md"
+    },
+    {
+      "id": "STD56",
+      "path": ".agents/skills/weather-release/SKILL.md"
+    },
+    {
+      "id": "STD57",
+      "path": ".claude/skills/weather-release/SKILL.md"
     }
   ],
   "implementation_files": [
@@ -941,7 +1061,27 @@
     ".claude/agents/verification.md",
     ".claude/agents/release-auditor.md",
     ".agents/skills/weather-science-team/SKILL.md",
-    ".claude/skills/weather-science-team/SKILL.md"
+    ".claude/skills/weather-science-team/SKILL.md",
+    "scripts/project_standard.py",
+    "tests/test_project_standard.py",
+    ".agents/skills/weather-observations/SKILL.md",
+    ".claude/skills/weather-observations/SKILL.md",
+    ".agents/skills/weather-assimilation/SKILL.md",
+    ".claude/skills/weather-assimilation/SKILL.md",
+    ".agents/skills/weather-normalization/SKILL.md",
+    ".claude/skills/weather-normalization/SKILL.md",
+    ".agents/skills/weather-architecture/SKILL.md",
+    ".claude/skills/weather-architecture/SKILL.md",
+    ".agents/skills/weather-training/SKILL.md",
+    ".claude/skills/weather-training/SKILL.md",
+    ".agents/skills/weather-verification/SKILL.md",
+    ".claude/skills/weather-verification/SKILL.md",
+    ".agents/skills/weather-operations/SKILL.md",
+    ".claude/skills/weather-operations/SKILL.md",
+    ".agents/skills/weather-products/SKILL.md",
+    ".claude/skills/weather-products/SKILL.md",
+    ".agents/skills/weather-release/SKILL.md",
+    ".claude/skills/weather-release/SKILL.md"
   ],
   "selected_cases": [
     {
@@ -1361,5 +1501,5 @@
   ],
   "results": [],
   "deployment_evidence": "",
-  "next_action": "Запустить структурную проверку и E01 в отдельных реальных контекстах; затем P0–P3 с инвентаризацией и допуском принципала."
+  "next_action": "Run standard check, structural and agent trial tests; execute P0–P3 with coupled and joint-physical, audit real sources and separate S3 train/validation before any scientific qualification."
 }
