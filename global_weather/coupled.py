@@ -199,11 +199,13 @@ class CoupledAnalysisForecastModel(nn.Module):
         from .profile_verification import _exact_tensor_equal
 
         self.set_extra_state(state_dict.get(prefix + "_extra_state"))
-        for name, expected in self.forecast_model.named_buffers():
-            restored = state_dict.get(prefix + "forecast_model." + name)
-            if (not isinstance(restored, torch.Tensor)
-                    or not _exact_tensor_equal(restored.to(expected.device), expected)):
-                raise ValueError(f"Coupled checkpoint fixed forecast input differs: {name}.")
+        for branch in ("analysis_model", "forecast_model"):
+            for name, expected in getattr(self, branch).named_buffers():
+                key = f"{branch}.{name}"
+                restored = state_dict.get(prefix + key)
+                if (not isinstance(restored, torch.Tensor)
+                        or not _exact_tensor_equal(restored.to(expected.device), expected)):
+                    raise ValueError(f"Coupled checkpoint fixed input differs: {key}.")
         super()._load_from_state_dict(state_dict, prefix, *args, **kwargs)
 
     def _pressure_features(self):

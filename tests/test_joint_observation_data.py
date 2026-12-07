@@ -144,8 +144,20 @@ def test_dataset_defaults_follow_native_campaign(native_archive, campaign):
     dataset = JointObservationDataset(surface.root, profile.root)
     provenance = dataset.station_climatology_provenance()
     assert provenance['train_utc'] == [start.isoformat(), train_end.isoformat()]
-    assert provenance['native_rows'] == [0, (train_end - start) // timedelta(hours=1)]
+    assert provenance['native_rows'] == [1, (train_end - start) // timedelta(hours=1)]
     assert dataset.fingerprint['boundaries_utc']['train'] == provenance['train_utc']
+
+
+def test_native_row_zero_does_not_enter_station_climatology(native_archive, tmp_path):
+    from global_weather.joint_observation_training import _station_climatology
+
+    surface, profile, _ = native_archive()
+    surface.values[:3, 0, :] = np.array([100, 10, 12])[:, None]
+    surface.mask[:3, 0, :] = True
+    dataset = JointObservationDataset(surface.root, profile.root)
+    station = _station_climatology(dataset, tmp_path / 'station_climatology.npz', allow_fit=True)
+    np.testing.assert_array_equal(station.monthly[0, 0], 11)
+    np.testing.assert_array_equal(station.std, 1)
 
 
 def test_custom_split_uses_archive_indices_and_train_only_station_climatology(native_archive, tmp_path):
@@ -245,3 +257,32 @@ def test_frozen_joint_rejects_missing_and_unknown_source_paths():
         identity = {'architecture': ARCHITECTURE, 'joint_source_sha256': sources}
         with pytest.raises(ValueError, match='source map'):
             _restore_joint_checkpoint('must-not-read-dataset', identity, {'identity': identity}, '0' * 64)
+
+
+
+def test_joint_warm_start_binds_checkpoint_and_rejects_other_training_lineage(tmp_path):
+    import torch
+
+    from global_weather.joint_observation_training import _load_joint_warm_start
+    from global_weather.observation_training import digest
+    from global_weather.pipeline.io import digest as digest_payload
+
+    path = tmp_path / 'state.pt'
+    expected = {
+        'architecture': 'joint-measured-physical-v2',
+        'joint_fingerprint': {'archive': 'expected'},
+        'joint_source_sha256': {'decoder.py': 'expected'},
+        'grid_fingerprint': 'grid',
+        'norm_sha256': 'profile',
+        'station_climatology_provenance': {'train_utc': ['first', 'last']},
+        'station_climatology_sha256': 'station',
+        'climatology_sha256': None,
+        'static_fingerprint': None,
+    }
+    torch.save({'identity': expected, 'epoch': 4}, path)
+    _, lineage = _load_joint_warm_start(path, expected, 'cpu')
+    assert lineage == {'checkpoint_sha256': digest(path), 'identity_sha256': digest_payload(expected), 'epoch': 4}
+    for key in ('joint_fingerprint', 'joint_source_sha256'):
+        torch.save({'identity': {**expected, key: {}}, 'epoch': 4}, path)
+        with pytest.raises(ValueError, match='Warm-start joint source, data or normalization'):
+            _load_joint_warm_start(path, expected, 'cpu')

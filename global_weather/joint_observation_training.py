@@ -27,6 +27,7 @@ from .joint_observation_data import JointObservationDataset
 from .joint_observation_model import ARCHITECTURE, JointObservationModel
 from .observation_training import checkpoint_path, digest, save, sync_directory
 from .observations import utc
+from .pipeline.io import digest as digest_payload
 from .profile_normalization import load_normalization
 from .profile_physics import parse_policy, screen_humidity
 from .profile_training import DEFAULT_CONFIG as PROFILE_DEFAULT_CONFIG, identity, _restore_rng
@@ -428,6 +429,22 @@ def _frozen_station_climatology(dataset, identity):
     return _station_climatology(dataset, Path(identity['station_climatology_path']), allow_fit=False)
 
 
+def _load_joint_warm_start(path, expected, device):
+    path = Path(path)
+    checkpoint_sha256 = digest(path)
+    state = torch.load(path, map_location=device, weights_only=True)
+    if digest(path) != checkpoint_sha256:
+        raise ValueError('Warm-start joint checkpoint changed during loading.')
+    parent = state.get('identity', {})
+    required = ('architecture', 'joint_fingerprint', 'joint_source_sha256', 'grid_fingerprint',
+                'norm_sha256', 'station_climatology_provenance', 'station_climatology_sha256',
+                'climatology_sha256', 'static_fingerprint')
+    if any(key not in parent or parent[key] != expected[key] for key in required):
+        raise ValueError('Warm-start joint source, data or normalization identity differs.')
+    return state, {'checkpoint_sha256': checkpoint_sha256, 'identity_sha256': digest_payload(parent),
+                   'epoch': state['epoch']}
+
+
 def train(dataset_path, norm_path, output, config, climatology_path=None, static_path=None, warm_start=None):
     config = _config(config)
     dataset = JointObservationDataset(dataset_path)
@@ -483,6 +500,11 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
             ref = json.loads((output/'latest.json').read_text())
             previous = torch.load(checkpoint_path(output, ref), map_location=device, weights_only=True)
             prev_ident = previous['identity']
+            ancestor = prev_ident.get('warm_start')
+            if warm_start is not None and (ancestor is None or digest(Path(warm_start)) != ancestor['checkpoint_sha256']):
+                raise ValueError('Warm-start checkpoint differs from the resumed ancestry.')
+            if ancestor is not None:
+                expected['warm_start'] = ancestor
             rollout_transition = _is_authorized_mesh8_72h_resume(previous, ref, expected)
             schedule_keys = {'epochs', 'patience', 'experiment_id', 'surface_bias_weight'}
             if rollout_transition:
@@ -498,7 +520,7 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
                 prev_pol == exp_pol and
                 exp_cfg.get('epochs', 0) >= previous['epoch']
             )
-            ignore_keys = {'commit', 'config', 'joint_source_sha256', 'experiment_id'} if config_match else set()
+            ignore_keys = {'commit', 'config', 'experiment_id'} if config_match else set()
             if config_match and rollout_transition:
                 ignore_keys.add('rollout_hours')
             ident_match = (
@@ -536,11 +558,8 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
             if (output/'complete.json').exists() and exp_cfg.get('epochs', 0) > completed:
                 (output/'complete.json').unlink()
             trained = np.asarray(previous['trained_variable_mask'], dtype=bool)
-        elif warm_start is not None and Path(warm_start).is_file():
-            warm_state = torch.load(warm_start, map_location=device, weights_only=True)
-            if (warm_state.get('identity', {}).get('station_climatology_provenance')
-                    != expected['station_climatology_provenance']):
-                raise ValueError('Warm-start joint station climatology provenance differs or is missing.')
+        elif warm_start is not None:
+            warm_state, expected['warm_start'] = _load_joint_warm_start(warm_start, expected, device)
             _state(model, warm_state['model'])
             if 'trained_variable_mask' in warm_state:
                 trained = np.asarray(warm_state['trained_variable_mask'], dtype=bool)

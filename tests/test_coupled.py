@@ -143,6 +143,14 @@ def test_coupled_checkpoint_rejects_legacy_state_and_changed_fixed_buffers_when_
         destination.load_state_dict(checkpoint)
 
     checkpoint = source.state_dict()
+    key = "coupled.analysis_model.xyz"
+    previous_xyz = destination["coupled"].analysis_model.xyz.clone()
+    checkpoint[key] = checkpoint[key] + 1
+    with pytest.raises(ValueError, match=r"analysis_model\.xyz"):
+        destination.load_state_dict(checkpoint, strict=False)
+    assert torch.equal(destination["coupled"].analysis_model.xyz, previous_xyz)
+
+    checkpoint = source.state_dict()
     extra = checkpoint["coupled._extra_state"]
     checkpoint["coupled._extra_state"] = {
         key: value for key, value in extra.items() if key != "checkpoint_schema"

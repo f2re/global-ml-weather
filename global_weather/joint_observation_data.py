@@ -158,21 +158,20 @@ class JointObservationDataset:
     def station_climatology_provenance(self):
         """Identify the exact eligible native hourly rows and their parent source."""
         begin, end = self.boundaries['train']
-        first = (begin - self.surface_start) // HOUR
-        # A trailing bin ending at a shifted train start may mix pre-train data.
-        # At the native start, the archive has already dropped observations before it.
-        if first > 0:
-            first += 1
+        # The bin ending at train start spans the preceding hour. Native
+        # row zero may also contain earlier sub-hour measurements.
+        first = (begin - self.surface_start) // HOUR + 1
         stop = (end - self.surface_start) // HOUR
         if first >= stop:
             raise ValueError('Joint train split has no complete hourly bins for station climatology.')
         return {
-            'policy': 'joint-train-native-trailing-hourly-v1',
+            'policy': 'joint-train-native-trailing-hourly-v2',
             'train_utc': self.fingerprint['boundaries_utc']['train'],
             'archive_origin_utc': self.surface_start.isoformat(),
             'native_rows': [first, stop],
             'surface_dataset_sha256': self.fingerprint['surface_dataset_sha256'],
             'surface_hourly_sha256': self.fingerprint['surface_hourly_sha256'],
+            'station_admission_sha256': self.surface.manifest.get('admission_sha256'),
             'units': list(SURFACE_UNITS),
         }
 
