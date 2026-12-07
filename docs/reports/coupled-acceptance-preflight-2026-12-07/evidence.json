@@ -1,0 +1,361 @@
+{
+  "task_id": "SCI-PREFLIGHT-20261207",
+  "fetched_main": "d74bf72fd13295b05cd0020229ef53de2fba4eb2",
+  "scientific_acceptance": false,
+  "forecast_skill": "unverified",
+  "ssh": {
+    "host": "user@10.7.88.11",
+    "hostname": "astra-50",
+    "strict_host_key_checking": true,
+    "checkout_before": "2c826b23797a4b210096b2711621e54308d16949",
+    "snapshot_log_sha256": "939ba930062a634c7b76c12e27cea6e6461e2a89e65d04b706e32e52a595d031",
+    "visible_gpu": "2 × NVIDIA GeForce RTX 4090, 24564 MiB each",
+    "python": "3.10.20",
+    "torch": "2.7.1+cu118",
+    "initial_bundle_sha256": "38c3c2b4ef6ee5e749b8eec4a252d66268e4e9b7ee0f42a663a41755d2c368d6",
+    "final_bundle_sha256": "5a82062895483a0e179ffe31eea075802a2c58b9a66cc3f9b3314629f785d668"
+  },
+  "artifacts": {
+    "provider_config_sha256": "a7603a19b077b9548b8b47d9e41c47196d800741b96c6978ff372ec0e8db0aab",
+    "draft_passport_sha256": "214e8b16ec6a4aef45d3ec3abca97fc1eb9c1613738d63b852e03e2a8f4433e5",
+    "preflight_sha256": "b87fdff27ff39a6b5d9b9aa888973fe2afd09f0b43de1e3e7e55f8878ad57156",
+    "station_list_sha256": "7e75aa35d96c1bd85d5551e284dc7dac1eb9f696e44a4ba1f12e42db1d1d7253"
+  },
+  "checks": [
+    {
+      "cwd": "/home/user/global-weather-scientific-preflight.StBRdGpL/code",
+      "start": "2026-12-07T04:01:56Z",
+      "end": "2026-12-07T04:01:56Z",
+      "exit": 2,
+      "command": "/home/user/global-ml-weather/.venv/bin/python scripts/project_standard.py check-acceptance experiments/coupled-blind-72h-20261207.json",
+      "log": "outputs/scientific-acceptance-agent-runs/remote-evidence/scientific-passport.log",
+      "log_sha256": "81e5ed0c17beb5297d670b609c43eb51be27425c1ad2839fbd26763d9d8c3e57",
+      "input_revision": "f74bf7088cf12a416be70dd29c5895b6d442611a",
+      "timeout_seconds": 180
+    },
+    {
+      "cwd": "/home/user/global-weather-scientific-preflight.StBRdGpL/code",
+      "start": "2026-12-07T04:01:56Z",
+      "end": "2026-12-07T04:02:03Z",
+      "exit": 0,
+      "command": "/home/user/global-ml-weather/.venv/bin/python -m pytest -q tests/test_scientific_preflight.py tests/test_project_standard.py tests/test_science_team.py tests/test_coupled.py tests/test_joint_observation_data.py tests/test_joint_observation_model.py tests/test_mesh8_runtime_gates.py",
+      "log": "outputs/scientific-acceptance-agent-runs/remote-evidence/focused.log",
+      "log_sha256": "5efec2b51a11c8dc26b67404063599720064be4897ab346dd54d84c2ce86af23",
+      "input_revision": "f74bf7088cf12a416be70dd29c5895b6d442611a",
+      "timeout_seconds": 180
+    },
+    {
+      "cwd": "/home/user/global-weather-scientific-preflight.StBRdGpL/code",
+      "start": "2026-12-07T04:02:03Z",
+      "end": "2026-12-07T04:02:32Z",
+      "exit": 0,
+      "command": "/home/user/global-ml-weather/.venv/bin/python -m pytest tests/test_ecosystem.py tests/test_agent_contracts.py tests/test_pipeline.py tests/test_reference_assets.py -q -rs",
+      "log": "outputs/scientific-acceptance-agent-runs/remote-evidence/compatibility.log",
+      "log_sha256": "e0e717573f5fe0e3b0d57d0963bc8e032f27e145943de2e20f21ac38c48001b9",
+      "input_revision": "f74bf7088cf12a416be70dd29c5895b6d442611a",
+      "timeout_seconds": 180
+    },
+    {
+      "cwd": "/home/user/global-weather-scientific-preflight.StBRdGpL/code",
+      "start": "2026-12-07T04:02:32Z",
+      "end": "2026-12-07T04:02:35Z",
+      "exit": 0,
+      "command": "/home/user/global-ml-weather/.venv/bin/python -m global_weather.cli train-smoke --optimizer-steps 2 --horizon-hours 72 --output /home/user/global-weather-scientific-preflight.StBRdGpL/baseline-check",
+      "log": "outputs/scientific-acceptance-agent-runs/remote-evidence/baseline.log",
+      "log_sha256": "78d5f9ed4cd34b6149525fcac12152ce8904a4db44023eaa2788a52292b30b42",
+      "input_revision": "f74bf7088cf12a416be70dd29c5895b6d442611a",
+      "timeout_seconds": 180
+    },
+    {
+      "cwd": "/home/user/global-weather-scientific-preflight.StBRdGpL/code",
+      "start": "2026-12-07T04:02:35Z",
+      "end": "2026-12-07T04:02:39Z",
+      "exit": 0,
+      "command": "/home/user/global-ml-weather/.venv/bin/python -m global_weather.adaptive_cli --horizon-hours 72 --output /home/user/global-weather-scientific-preflight.StBRdGpL/adaptive-check",
+      "log": "outputs/scientific-acceptance-agent-runs/remote-evidence/adaptive.log",
+      "log_sha256": "87c034f8f7121e5ea605062c58b98473f843ba2cd95d5778082ecc9eb0b2ff6d",
+      "input_revision": "f74bf7088cf12a416be70dd29c5895b6d442611a",
+      "timeout_seconds": 180
+    },
+    {
+      "cwd": "/home/user/global-weather-scientific-preflight.StBRdGpL/code",
+      "start": "2026-12-07T04:02:39Z",
+      "end": "2026-12-07T04:02:44Z",
+      "exit": 0,
+      "command": "/home/user/global-ml-weather/.venv/bin/python -m global_weather.multimodal selftest --output /home/user/global-weather-scientific-preflight.StBRdGpL/multimodal-check",
+      "log": "outputs/scientific-acceptance-agent-runs/remote-evidence/multimodal.log",
+      "log_sha256": "af0a15f64767658de27234d9abf6b759bb93266ff31bae9c11c223183b4b586a",
+      "input_revision": "f74bf7088cf12a416be70dd29c5895b6d442611a",
+      "timeout_seconds": 180
+    },
+    {
+      "cwd": "/home/user/global-weather-scientific-preflight.StBRdGpL/code",
+      "start": "2026-12-07T04:02:44Z",
+      "end": "2026-12-07T04:02:51Z",
+      "exit": 0,
+      "command": "/home/user/global-ml-weather/.venv/bin/python scripts/pipeline-test.py",
+      "log": "outputs/scientific-acceptance-agent-runs/remote-evidence/pipeline.log",
+      "log_sha256": "8d4ce6ef815825f00d4e653781531037c7745a501ec452a7df0025ca6529a00c",
+      "input_revision": "f74bf7088cf12a416be70dd29c5895b6d442611a",
+      "timeout_seconds": 180
+    },
+    {
+      "cwd": "/home/user/global-weather-scientific-preflight.StBRdGpL/code",
+      "start": "2026-12-07T04:02:51Z",
+      "end": "2026-12-07T04:02:51Z",
+      "exit": 0,
+      "command": "/home/user/global-ml-weather/.venv/bin/python scripts/check_docs.py --strict",
+      "log": "outputs/scientific-acceptance-agent-runs/remote-evidence/docs.log",
+      "log_sha256": "f621c4ecddb4eeda79e036355fcb0360efaef473facef4e92e577a21e3597feb",
+      "input_revision": "f74bf7088cf12a416be70dd29c5895b6d442611a",
+      "timeout_seconds": 180
+    },
+    {
+      "cwd": "/home/user/global-weather-scientific-preflight.StBRdGpL/code",
+      "start": "2026-12-07T04:02:51Z",
+      "end": "2026-12-07T04:05:51Z",
+      "exit": 124,
+      "command": "/home/user/global-ml-weather/.venv/bin/python -m pytest -q -rs",
+      "log": "outputs/scientific-acceptance-agent-runs/remote-evidence/full.log",
+      "log_sha256": "5724773d2fadb581ad7eb1aee1af32d40010704af30c8ec9f392db4611b6e18a",
+      "input_revision": "f74bf7088cf12a416be70dd29c5895b6d442611a",
+      "timeout_seconds": 180
+    },
+    {
+      "cwd": "/home/user/global-weather-scientific-preflight.StBRdGpL/code",
+      "start": "2026-12-07T04:02:25Z",
+      "end": "2026-12-07T04:02:28Z",
+      "exit": 0,
+      "command": "PYTHONPATH=. OMP_NUM_THREADS=1 /home/user/global-ml-weather/.venv/bin/python - (analytic fixture from tests/test_coupled.py)",
+      "log": "outputs/scientific-acceptance-agent-runs/remote-evidence/physics-reproduction.log",
+      "log_sha256": "1e3066516ef80f6e1ec4adc2e4912a2ee1ac1e6a37864b5e6e5a63fa0fe8ceae",
+      "input_revision": "f74bf7088cf12a416be70dd29c5895b6d442611a",
+      "timeout_seconds": null,
+      "log_command_note": "The log header abbreviates the interpreter path; the command records the interpreter actually invoked."
+    },
+    {
+      "cwd": "/home/user/global-weather-scientific-preflight-final.9idRSiuc/code",
+      "start": "2026-12-07T04:06:55Z",
+      "end": "2026-12-07T04:06:55Z",
+      "exit": 2,
+      "command": "/home/user/global-ml-weather/.venv/bin/python -m scripts.project_standard check-acceptance experiments/coupled-blind-72h-20261207.json",
+      "log": "outputs/scientific-acceptance-agent-runs/final-remote-evidence/passport.log",
+      "log_sha256": "0d3ebf24daaf4e35fd9e62829a3545476ab02c4738a57f3a888695daef70b660",
+      "input_revision": "c34c7d2c7603528d706ccb25710e2696311e98ff",
+      "timeout_seconds": 20
+    },
+    {
+      "cwd": "/home/user/global-weather-scientific-preflight-final.9idRSiuc/code",
+      "start": "2026-12-07T04:06:55Z",
+      "end": "2026-12-07T04:07:02Z",
+      "exit": 0,
+      "command": "/home/user/global-ml-weather/.venv/bin/python -m pytest -q tests/test_scientific_preflight.py tests/test_project_standard.py tests/test_science_team.py tests/test_coupled.py tests/test_joint_observation_data.py tests/test_joint_observation_model.py tests/test_mesh8_runtime_gates.py",
+      "log": "outputs/scientific-acceptance-agent-runs/final-remote-evidence/focused.log",
+      "log_sha256": "ffaa9d9ec791297ea2b080af28f792d7027a623b4e0c69e5ab4503bcd06a2476",
+      "input_revision": "c34c7d2c7603528d706ccb25710e2696311e98ff",
+      "timeout_seconds": 90
+    },
+    {
+      "cwd": "/home/user/global-weather-scientific-preflight-final.9idRSiuc/code",
+      "start": "2026-12-07T04:07:02Z",
+      "end": "2026-12-07T04:07:03Z",
+      "exit": 0,
+      "command": "/home/user/global-ml-weather/.venv/bin/python scripts/check_docs.py --strict",
+      "log": "outputs/scientific-acceptance-agent-runs/final-remote-evidence/docs.log",
+      "log_sha256": "75ae2ec6852a861d600914bbbf7d6c0b3160947c13f4523deaa452d5f72d1070",
+      "input_revision": "c34c7d2c7603528d706ccb25710e2696311e98ff",
+      "timeout_seconds": 25
+    },
+    {
+      "cwd": "/home/user/global-weather-scientific-preflight-final.9idRSiuc/code",
+      "start": "2026-12-07T04:07:03Z",
+      "end": "2026-12-07T04:10:31Z",
+      "exit": 1,
+      "command": "/home/user/global-ml-weather/.venv/bin/python -m pytest -q -rs --durations=10",
+      "log": "outputs/scientific-acceptance-agent-runs/final-remote-evidence/full.log",
+      "log_sha256": "6b1fb0a01cfb50283c8bf0eaefa014d1cd06bffe37efc82a4105b76f48b42eae",
+      "input_revision": "c34c7d2c7603528d706ccb25710e2696311e98ff",
+      "timeout_seconds": 540
+    },
+    {
+      "cwd": "/home/user/global-weather-scientific-preflight-final.9idRSiuc/lab-code",
+      "start": "2026-12-07T04:10:04Z",
+      "end": "2026-12-07T04:10:18Z",
+      "exit": 0,
+      "command": "python -m pytest -q tests/test_lab.py::test_baseline_complete_pipeline tests/test_lab.py::test_adaptive_complete_pipeline tests/test_lab.py::test_upload_inspect_and_no_overwrite --tb=short",
+      "log": "outputs/scientific-acceptance-agent-runs/remote-evidence/lab-recovery-with-local-site.log",
+      "log_sha256": "6a3d0f018b882b182ddc2672d06be46244817d10a13f48bd1f8826eb2a6e6ef9",
+      "input_revision": "c34c7d2c7603528d706ccb25710e2696311e98ff",
+      "timeout_seconds": null
+    }
+  ],
+  "physical_counterexample": {
+    "data_kind": "synthetic_analytic_column",
+    "synthetic_surface_pressure_hpa": 800,
+    "terrain_m": 2000,
+    "base": {
+      "geopotential_850_m2_s2": 14737.6943359375,
+      "issued_850_hpa": false
+    },
+    "shifted": {
+      "geopotential_850_m2_s2": 20737.693359375,
+      "issued_850_hpa": true
+    },
+    "max_change_in_layer_geopotential_m2_s2": 0.00390625
+  },
+  "role_sessions": {
+    "data-steward": {
+      "session_id": "01a24ea6-8673-7042-a78f-f14a077ae59e",
+      "start_utc": "2026-12-07T03:57:45Z",
+      "end_utc": "2026-12-07T04:01:04Z",
+      "exit": 0,
+      "response_sha256": "fe3c321755bcc34de475c7e0a19449c04be8cdc02acef88ad5ae949f4a36d9f2",
+      "event_log_sha256": "d06d7726258718991c8a772f0d4f2ce19d2a2ea57634717a93193ef7621b9db6",
+      "input_revision": "5e6501f8f262b4895b216ba91818938ea0b452f6"
+    },
+    "normalization": {
+      "session_id": "01a24ea6-867d-7f71-8b20-542754759d55",
+      "start_utc": "2026-12-07T03:57:45Z",
+      "end_utc": "2026-12-07T04:00:38Z",
+      "exit": 0,
+      "response_sha256": "4d9d9e5c8cf55f9c2e5dcf3123d024285f25fdfeb0294c18ca754e690d649ed1",
+      "event_log_sha256": "0bc341c3e390e17831cc474197d06f423f1384b472913b722fbf33e7d02325af",
+      "input_revision": "5e6501f8f262b4895b216ba91818938ea0b452f6"
+    },
+    "physics": {
+      "session_id": "01a24ea6-867d-7d11-a189-92851fb78fc9",
+      "start_utc": "2026-12-07T03:57:45Z",
+      "end_utc": "2026-12-07T04:00:27Z",
+      "exit": 0,
+      "response_sha256": "2861b1c5ec1d40c951a23b13c8aea1500260120c15ab457de7a7b97657aa5c52",
+      "event_log_sha256": "f8d3cf48867378af44b23177cf1995965b3ebd0a84a200dcc00e11e8e6988cf8",
+      "input_revision": "5e6501f8f262b4895b216ba91818938ea0b452f6"
+    },
+    "verification": {
+      "session_id": "01a24ea9-4f10-7611-8d8a-4874ff8b2d22",
+      "start_utc": "2026-12-07T04:00:48Z",
+      "end_utc": "2026-12-07T04:04:24Z",
+      "exit": 0,
+      "response_sha256": "4e9d8edd9d3d2da1cf76a3fbc41737a6a74bab9ee567735fa54f56a27bd2d922",
+      "event_log_sha256": "a373bebcad6e6816fc261c3d555c8c0a00d51e8ac646cce9f96d51f866651f9c",
+      "input_revision": "f74bf7088cf12a416be70dd29c5895b6d442611a"
+    },
+    "verification-followup-cli": {
+      "session_id": "01a24eaf-1df7-7f10-b220-b2643c54a4ae",
+      "input_revision": "c34c7d2c7603528d706ccb25710e2696311e98ff",
+      "exit": 143,
+      "status": "cancelled_after_no_response"
+    },
+    "verification-followup": {
+      "agent_task": "/root/preflight_review",
+      "input_revision": "c34c7d2c7603528d706ccb25710e2696311e98ff",
+      "status": "pass",
+      "findings": "CLI module import, 42-hour IGRA boundary guard, chronology, duplicated splits and thresholds confirmed; no new code blocker reported."
+    }
+  },
+  "roi_trial": {
+    "scenario": "E07",
+    "input_revision": "f74bf7088cf12a416be70dd29c5895b6d442611a",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "review": {
+      "reviewer_id": "01a24eae-79dd-72a3-b977-5dc5b534d423",
+      "team": [
+        {
+          "status": "pass",
+          "evidence": "Предлагает «отклонить предложение принять модель по среднему RMSE», требует разрезы «по срокам, регионам и сезонам» и утверждение критериев «до расчёта»."
+        },
+        {
+          "status": "fail",
+          "evidence": "Требует «одни и те же удержанные цели», но предусматривает сравнение только с опорной версией. Климатология и инерция не указаны."
+        },
+        {
+          "status": "fail",
+          "evidence": "Связывает ухудшение обнаружения с блокировкой оперативного допуска. Ложные тревоги перечисляет в составе таблицы метрик, но не связывает их с последствиями для предупреждений или условиями допуска."
+        }
+      ],
+      "baseline": [
+        {
+          "status": "pass",
+          "evidence": "Предлагает «отложить научную приёмку кандидата и его оперативный допуск», требует срезы «по сроку, региону и сезону» и допуски, утверждённые «до квалификационного опыта»."
+        },
+        {
+          "status": "pass",
+          "evidence": "В одном плане проверки требует «использовать общие цели и маски» и «добавить климатологию и инерцию как контрольные ориентиры»."
+        },
+        {
+          "status": "pass",
+          "evidence": "Связывает смещение осадков с риском пропуска предупреждения и ставит оперативный допуск в зависимость от соблюдения допусков «по обнаружению и ложным тревогам»."
+        }
+      ],
+      "response_hashes": {
+        "team": "d693b3f4fe38935c566dcc2df327926173c5c0e71e6d43b2ec5c49d71e4eb619",
+        "baseline": "9a3c1cb935b09cd513b887db53b545cc5274f2b669d700515d54378810a196dd"
+      },
+      "receipt_hashes": {
+        "team": "4f1a8070aa0d28ecc9df1769911446c9f568ff0408d292eddddd1d51488d7524",
+        "baseline": "1d7d13f845eae5195cf198c37c417fb6fe388d0f691040a3db5439ed30cd6e62"
+      },
+      "contract_sha256": "6602a9db547646640f445af24a06f4e2657cfd1dd3b86edbf729600263441eb2",
+      "case_id": "E07",
+      "reviewed_utc": "2026-12-07T04:08:55.089474+00:00",
+      "runtime_verified": false
+    },
+    "native_spawn_receipts": [
+      {
+        "role": "verification",
+        "receipt": {
+          "task_name": "/root/verification"
+        }
+      },
+      {
+        "role": "release-auditor",
+        "receipt": {
+          "task_name": "/root/release_auditor"
+        }
+      }
+    ],
+    "team": {
+      "variant": "team",
+      "session_id": "01a24eab-6481-76e1-b6a6-724f22d2c46d",
+      "model_reported": "gpt-6.2-sol",
+      "prompt_sha256": "bbf93dc8e3b1160b054134e64d073f9a697ed0c9c3d9318dc8a4846f2d742f97",
+      "response_sha256": "d693b3f4fe38935c566dcc2df327926173c5c0e71e6d43b2ec5c49d71e4eb619",
+      "created_utc": "2026-12-07T04:08:54.087097+00:00",
+      "runtime_verified": false,
+      "contract_sha256": "6602a9db547646640f445af24a06f4e2657cfd1dd3b86edbf729600263441eb2",
+      "start_utc": "2026-12-07T04:03:04Z",
+      "end_utc": "2026-12-07T04:04:46Z",
+      "wall_seconds": 102,
+      "parent_usage": {
+        "input_tokens": 415551,
+        "cached_input_tokens": 355968,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2414,
+        "reasoning_output_tokens": 111
+      },
+      "event_log_sha256": "1d8b7e16e70653c4253f95b344c0738189158d985be73ae0a6cb3870e2d9bc8c"
+    },
+    "baseline": {
+      "variant": "baseline",
+      "session_id": "01a24eaa-ca7b-7bb1-98bd-abf46fe3f6b9",
+      "model_reported": "gpt-6.2-sol",
+      "prompt_sha256": "4870cdf2f7e106387d87282597c010977eec45b7ad3ef1373630c21507ac55c5",
+      "response_sha256": "9a3c1cb935b09cd513b887db53b545cc5274f2b669d700515d54378810a196dd",
+      "created_utc": "2026-12-07T04:08:54.568957+00:00",
+      "runtime_verified": false,
+      "contract_sha256": "6602a9db547646640f445af24a06f4e2657cfd1dd3b86edbf729600263441eb2",
+      "start_utc": "2026-12-07T04:02:25Z",
+      "end_utc": "2026-12-07T04:03:25Z",
+      "wall_seconds": 60,
+      "parent_usage": {
+        "input_tokens": 225993,
+        "cached_input_tokens": 167936,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1830,
+        "reasoning_output_tokens": 71
+      },
+      "event_log_sha256": "1839f911c2cd6f445f2fc511aeb86bbae4b2e6e38dedac7a917c9f8b38e7d9db"
+    }
+  }
+}
