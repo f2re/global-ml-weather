@@ -2,9 +2,12 @@
 from __future__ import annotations
 import argparse
 import ast
+from hashlib import sha256
 import json
 from pathlib import Path
 import sys
+
+import scientific_preflight
 
 ROOT = Path(__file__).resolve().parents[1]
 LIFECYCLES = {"reference", "candidate", "component", "control", "historical", "synthetic-only"}
@@ -140,10 +143,24 @@ def main(argv=None):
     p.add_argument("--model", default="joint-physical")
     p.add_argument("--purpose", default="research", choices=sorted(PURPOSES))
     p.add_argument("--allow-legacy", action="store_true")
+    p = subs.add_parser("check-acceptance", help="Check the coupled research preregistration")
+    p.add_argument("passport", type=Path)
     a = parser.parse_args(argv)
     try:
         cat, models, skills, roles = load()
-        if a.cmd == "check":
+        if a.cmd == "check-acceptance":
+            payload = a.passport.read_bytes()
+            blockers = scientific_preflight.check(
+                json.loads(payload), mandate_revision=f"{cat['standard_id']}@{cat['version']}",
+            )
+            result = {
+                "status": "blocked" if blockers else "ready_for_independent_review",
+                "passport_sha256": sha256(payload).hexdigest(),
+                "blockers": blockers,
+                "execution_authorized": False,
+                "scientific_acceptance": False,
+            }
+        elif a.cmd == "check":
             result = {"valid": True, "version": cat["version"], "models": len(models),
                       "skills": len(skills), "agents": len(roles), "active": cat["active"],
                       "scientific_acceptance": False, "runtime_verified": False}
@@ -158,7 +175,7 @@ def main(argv=None):
         print(json.dumps({"valid": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 1
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 0
+    return 2 if a.cmd == "check-acceptance" and result["blockers"] else 0
 
 
 if __name__ == "__main__":

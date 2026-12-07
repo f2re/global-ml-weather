@@ -1,0 +1,98 @@
+{
+  "schema": "global-weather-experiment-1",
+  "experiment_id": "coupled-blind-72h-20261207",
+  "task_id": "SCI-20261207",
+  "model_id": "coupled",
+  "purpose": "research",
+  "hypothesis": "Замороженный coupled на 37 уровнях даёт воспроизводимое преимущество над joint-physical, климатологией и инерцией на общих независимых измерениях до +72 ч. Сравнение с отключённым мостом выделяет его вклад.",
+  "falsifying_observation": "После фиксации целевых порогов отстаёт хотя бы один обязательный контрольный срез, вклад моста не подтверждается или нарушен протокол причинности, общего покрытия либо происхождения целей.",
+  "baseline": "joint-physical",
+  "git_sha": "",
+  "mandate_revision": "GLOBAL-WEATHER-STD-1@1.0.0",
+  "data_sources": [],
+  "splits": {
+    "train": [],
+    "validation": [],
+    "test": [],
+    "guard": [],
+    "previously_seen": [
+      [
+        "2026-01-01T00:00:00Z",
+        "2026-10-01T00:00:00Z"
+      ]
+    ]
+  },
+  "normalization_sha256": "",
+  "checkpoint_sha256": "",
+  "config_sha256": "",
+  "seed": null,
+  "resources": {
+    "gpu_type": "NVIDIA GeForce RTX 4090",
+    "gpu_count": null,
+    "vram_gib": null,
+    "gpu_hours_limit": null,
+    "wall_seconds_limit": null,
+    "network_authorized": false
+  },
+  "thresholds": {
+    "skill_climatology": null,
+    "skill_persistence": null,
+    "cycle_latency_seconds": null,
+    "availability": null,
+    "extreme_event_metrics": [],
+    "skill_joint_physical": null,
+    "skill_without_bridge": null,
+    "minimum_episodes": null,
+    "minimum_issuance_coverage": null
+  },
+  "degradation_cases": [
+    "Холодный старт с замороженным 12-часовым причинным снимком.",
+    "Циклический анализ с новыми и повторно представленными версиями наблюдений.",
+    "Отдельный прогноз без новых наблюдений с последующей проверкой восстановления.",
+    "Пропуски 25/50/75/95 процентов, пространственные пропуски, выпадение источника и задержка."
+  ],
+  "stop_conditions": [
+    "Не заданы SHA256 кандидата, опорной модели, конфигураций, норм, входов и слепых целей.",
+    "Не подтверждены непересечение окон и происхождение контрольной выборки.",
+    "Нет документа отбора станций с совпадающим SHA256 и периодом внутри совместного train либо неполна линия родительских весов.",
+    "Нет утверждённых численных критериев, объёма выборки и бюджета запуска.",
+    "Нарушены причинность, идентичность наблюдений или общая опора сравнений."
+  ],
+  "approval": {
+    "principal": "",
+    "authorized": false
+  },
+  "evidence": [],
+  "status": "planned",
+  "scientific_acceptance": false,
+  "control_artifacts": {
+    "joint-physical": {
+      "checkpoint_sha256": "",
+      "config_sha256": "",
+      "normalization_sha256": ""
+    },
+    "climatology": {
+      "artifact_sha256": "",
+      "policy_sha256": ""
+    },
+    "persistence": {
+      "policy_sha256": ""
+    },
+    "coupled_without_bridge": {
+      "policy_sha256": ""
+    }
+  },
+  "scoring_support": {
+    "target_manifest_sha256": "",
+    "target_mask_policy": "Фактическая опора измерений, единый QC и ограничения целевого времени.",
+    "paired_metrics": "Парные ошибки на общих целях с фиксированной опорой наблюдений.",
+    "issuance_coverage": "Покрытие выдачи отдельно по срокам и срезам, включая пропуски каждого контура.",
+    "uncertainty_unit": "погодный эпизод",
+    "station_admission_manifest_sha256": "",
+    "scoring_protocol_sha256": "",
+    "arrival_time_basis": ""
+  },
+  "test_issue_periods": [],
+  "data_manifest_sha256": "",
+  "lineage_manifest_sha256": ""
+}
