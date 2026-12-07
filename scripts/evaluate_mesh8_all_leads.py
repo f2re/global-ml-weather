@@ -3,8 +3,9 @@
 Evaluates every 3-hour lead step:
   - Surface variables: t2m, td2m, u10, v10, surface_pressure, mslp
   - Profile variables: temperature, specific_humidity, u, v, geopotential
-Across validation and test splits with exact RMSE, MAE, Bias and observation counts.
-Computes persistence and climatology baselines and skill scores for each lead horizon.
+Across validation and test splits with RMSE, MAE, bias and observation counts.
+The controls can have different coverage. This evaluator supplies diagnostics,
+not an independent paired qualification.
 """
 from __future__ import annotations
 
@@ -14,29 +15,23 @@ import gc
 import json
 import math
 from pathlib import Path
-import sys
 
 import numpy as np
 import torch
 
 from global_weather.grid import unit_xyz
 from global_weather.joint_forecast_physics import enforce_global_mass_and_tendency_bounds
-from global_weather.joint_observation_data import JointObservationDataset
 from global_weather.joint_observation_training import (
-    _build,
-    _device,
-    _state,
+    _restore_joint_checkpoint,
     normalized_history,
     supported_issues,
 )
 from global_weather.observation_data import NATIVE_VARIABLES, UNITS
-from global_weather.observation_training import checkpoint_path
+from global_weather.observation_training import checkpoint_path, digest
 from global_weather.observations import utc
-from global_weather.profile_normalization import load_normalization
 from global_weather.profile_physics import screen_humidity
 from global_weather.profile_training import VARIABLES
 from global_weather.profile_training_v2 import _prediction
-from global_weather.station_climatology import StationClimatology
 from global_weather.vertical import PRESSURE_HPA, PROFILE_UNITS
 
 
@@ -59,40 +54,20 @@ def compute_skill_score(model_metric: dict, baseline_metric: dict, min_count: in
 
 def load_model_checkpoint(dataset_path, training, device='auto', checkpoint_ref='latest'):
     training = Path(training)
-    if (training / f'{checkpoint_ref}.json').exists():
-        ref = json.loads((training / f'{checkpoint_ref}.json').read_text())
-    elif (training / 'latest.json').exists():
-        ref = json.loads((training / 'latest.json').read_text())
-    elif (training / 'best.json').exists():
-        ref = json.loads((training / 'best.json').read_text())
-    else:
-        raise ValueError(f'No checkpoint reference found in {training}')
+    if checkpoint_ref not in {'latest', 'best'}:
+        raise ValueError('Choose latest or best checkpoint explicitly.')
+    reference = training / f'{checkpoint_ref}.json'
+    if not reference.is_file():
+        raise ValueError(f'Requested checkpoint reference {checkpoint_ref!r} is missing.')
+    ref = json.loads(reference.read_text())
 
     state = torch.load(checkpoint_path(training, ref), map_location='cpu', weights_only=True)
-    if (training / 'complete.json').exists():
-        completion = json.loads((training / 'complete.json').read_text())
-        expected = completion['identity']
-    else:
-        expected = state['identity']
-
-    dataset = JointObservationDataset(dataset_path)
-    norms = load_normalization(json.loads(Path(expected['norm_path']).read_text()))
-    station = StationClimatology.load(expected['station_climatology_path'])
-    dev = _device(device)
-    model = _build(dataset, norms, expected['config'], station, dev, expected['climatology_path'], expected.get('static_path'))
-    _state(model, state['model'])
-    model.eval()
-    for p in model.parameters():
-        p.requires_grad_(False)
-    model.trained_variable_mask = np.asarray(state['trained_variable_mask'], dtype=bool)
-    model.frozen_metadata = {
-        'config': expected['config'],
-        'epoch': state['epoch'],
-        'identity': expected,
-        'trained_variable_mask': state['trained_variable_mask'],
-    }
-    model.frozen_checkpoint_sha256 = ref['sha256']
-    return model, dataset
+    if state['epoch'] != ref['epoch']:
+        raise ValueError('Checkpoint epoch differs from the selected reference.')
+    completion_path = training / 'complete.json'
+    expected = (json.loads(completion_path.read_text())['identity']
+                if completion_path.is_file() else state['identity'])
+    return _restore_joint_checkpoint(dataset_path, expected, state, ref['sha256'], device)
 
 
 def frame_to_cpu(frame):
@@ -428,7 +403,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dataset', required=True, help="Path to observation dataset directory")
     parser.add_argument('--training', default="outputs/mesh8-500-run/training", help="Training root with checkpoints")
-    parser.add_argument('--checkpoint', default="latest", help="Checkpoint reference ('latest', 'best')")
+    parser.add_argument('--checkpoint', choices=('latest', 'best'), default='latest')
     parser.add_argument('--output', default="outputs/mesh8-500-run/evaluation_metrics_all_leads_epoch2000.json")
     parser.add_argument('--device', default="cuda:0")
     parser.add_argument('--horizon-hours', type=int, default=72)
@@ -445,6 +420,13 @@ def main(argv=None):
         'schema': 'mesh8-all-leads-physical-evaluation-1',
         'epoch': epoch,
         'checkpoint_sha256': sha256_hash,
+        'checkpoint_reference': args.checkpoint,
+        'model_source_sha256': model.frozen_metadata['identity']['joint_source_sha256'],
+        'evaluator_sha256': digest(Path(__file__)),
+        'diagnostic_only': True,
+        'scientific_acceptance': False,
+        'control_support': 'forecast and control scores can use different observations',
+        'station_postprocessing': 'native station pressure and temperature heuristic',
         'evaluated_at_utc': datetime.now(timezone.utc).isoformat(),
         'mesh_level': model.grid.level,
         'grid_cells': model.grid.n_cells,

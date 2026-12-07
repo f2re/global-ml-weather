@@ -7,6 +7,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+import torch
 
 from global_weather.joint_observation_model import ARCHITECTURE as JOINT_ARCHITECTURE
 from global_weather.mesh8_final_check import verify
@@ -168,3 +169,20 @@ def test_final_gate_rejects_surface_npz_that_violates_dewpoint_bound(tmp_path):
                                   'scientific_acceptance': False, 'products': [{'directory': issue.name}]})
     with pytest.raises(ValueError, match='station-native'):
         verify(tmp_path, revision)
+
+
+
+def test_all_lead_evaluation_rejects_unbound_weights_and_missing_requested_ref(tmp_path):
+    from scripts.evaluate_mesh8_all_leads import load_model_checkpoint
+
+    identity = {'architecture': JOINT_ARCHITECTURE, 'joint_source_sha256': {}}
+    directory = tmp_path / 'epoch-0001'
+    directory.mkdir()
+    state = directory / 'state.pt'
+    torch.save({'identity': identity, 'epoch': 1}, state)
+    write(tmp_path / 'latest.json', {'epoch': 1, 'directory': directory.name, 'sha256': sha(state)})
+
+    with pytest.raises(ValueError, match='reference .*best.* is missing'):
+        load_model_checkpoint(tmp_path / 'unused', tmp_path, checkpoint_ref='best')
+    with pytest.raises(ValueError, match='source'):
+        load_model_checkpoint(tmp_path / 'unused', tmp_path, checkpoint_ref='latest')

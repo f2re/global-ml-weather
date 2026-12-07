@@ -39,6 +39,8 @@ def test_old_short_window_cannot_be_reused_at_longer_horizon():
 
 def _adapter(profile):
     dataset = JointObservationDataset.__new__(JointObservationDataset)
+    dataset.boundaries = BOUNDARIES
+    dataset.surface_start = START
     dataset.horizon_hours = 72
     dataset.lead_hours = list(range(3, 73, 3))
     values = np.ones((200, 1, 6), dtype=np.float32)
@@ -95,3 +97,151 @@ def test_forecast_refuses_fractional_hour_instead_of_rounding():
     dataset = _adapter(None)
     with pytest.raises(ValueError, match='integer-hour'):
         dataset.forecast_history(START + timedelta(hours=60, minutes=17))
+
+
+@pytest.fixture
+def native_archive(tmp_path, monkeypatch):
+    from global_weather import joint_observation_data as joint
+    from global_weather.observation_data import campaign_bounds
+
+    def make(campaign='extended_2023_2026'):
+        surface_root = tmp_path / 'surface'
+        surface_root.mkdir(exist_ok=True)
+        (surface_root / 'dataset.json').write_text('{}')
+        start, _, _, _, hours = campaign_bounds(campaign)
+        values = np.zeros((hours, 1, 6), dtype=np.float32)
+        surface = SimpleNamespace(
+            root=surface_root, campaign=campaign, values=values,
+            mask=np.zeros_like(values, dtype=bool), available=np.zeros_like(values),
+            manifest={'hourly_sha256': 'surface-hours', 'norm_sha256': 'surface-norm',
+                      'operator': 'native', 'availability': 'recorded'},
+        )
+        profile = SimpleNamespace(root=tmp_path / 'profile', manifest_sha256='profile-manifest',
+                                  manifest={'database_sha256': 'profile-data'},
+                                  records=lambda *args, **kwargs: [])
+        monkeypatch.setattr(joint, 'ObservationDataset', lambda path: surface)
+        monkeypatch.setattr(joint, 'ProfileDataset', lambda path: profile)
+        monkeypatch.setattr(joint.JointObservationDataset, 'verify', lambda self: None)
+        return surface, profile, start
+
+    return make
+
+
+def _custom_boundaries():
+    return {
+        'train': (utc('2023-08-01T00:00:00Z'), utc('2024-07-01T00:00:00Z')),
+        'validation': (utc('2024-07-01T00:00:00Z'), utc('2025-07-01T00:00:00Z')),
+        'test': (utc('2025-07-01T00:00:00Z'), utc('2026-10-01T00:00:00Z')),
+    }
+
+
+@pytest.mark.parametrize('campaign', ['legacy_2021_2022', 'extended_2023_2026'])
+def test_dataset_defaults_follow_native_campaign(native_archive, campaign):
+    from global_weather.observation_data import campaign_bounds
+
+    surface, profile, start = native_archive(campaign)
+    _, train_end, _, _, _ = campaign_bounds(campaign)
+    dataset = JointObservationDataset(surface.root, profile.root)
+    provenance = dataset.station_climatology_provenance()
+    assert provenance['train_utc'] == [start.isoformat(), train_end.isoformat()]
+    assert provenance['native_rows'] == [0, (train_end - start) // timedelta(hours=1)]
+    assert dataset.fingerprint['boundaries_utc']['train'] == provenance['train_utc']
+
+
+def test_custom_split_uses_archive_indices_and_train_only_station_climatology(native_archive, tmp_path):
+    from global_weather.joint_observation_training import _station_climatology
+
+    surface, profile, archive_start = native_archive()
+    boundaries = _custom_boundaries()
+    dataset = JointObservationDataset(surface.root, profile.root, boundaries=boundaries)
+
+    def write(when, value):
+        index = (utc(when) - archive_start) // timedelta(hours=1)
+        surface.values[index] = value
+        surface.mask[index] = True
+
+    write('2023-08-01T00:00:00Z', 100)   # Trailing bin overlaps the pre-train period.
+    write('2023-08-05T00:00:00Z', 10)
+    write('2023-08-06T00:00:00Z', 12)
+    write('2024-07-01T00:00:00Z', 101)   # The shared cutoff belongs to validation.
+    write('2024-08-01T00:00:00Z', 30)    # Native campaign used this value to fit.
+    issue = utc('2023-08-05T00:00:00Z')
+    x, xm, *_ = dataset.sample(issue)
+    h, hm, _ = dataset.forecast_history(issue)
+    assert xm[-1].all() and hm[-1].all()
+    np.testing.assert_array_equal(x[-1], 10)
+    np.testing.assert_array_equal(h[-1], x[-1])
+    first = dataset.samples[0]
+    assert first['hour'] == (utc(first['issue']) - archive_start) // timedelta(hours=1)
+
+    path = tmp_path / 'station_climatology.npz'
+    climatology = _station_climatology(dataset, path, allow_fit=True)
+    assert climatology.monthly[7, 0, 0] == 11
+    np.testing.assert_array_equal(climatology.std, 1)
+    assert climatology.metadata['joint_train_provenance'] == dataset.station_climatology_provenance()
+
+    frozen = _station_climatology(dataset, path, allow_fit=False)
+    np.testing.assert_array_equal(frozen.monthly, climatology.monthly)
+    boundaries['train'] = (boundaries['train'][0], utc('2024-07-02T00:00:00Z'))
+    boundaries['validation'] = (boundaries['train'][1], boundaries['validation'][1])
+    changed = JointObservationDataset(surface.root, profile.root, boundaries=boundaries)
+    assert changed.fingerprint != dataset.fingerprint
+    with pytest.raises(ValueError, match='provenance'):
+        _station_climatology(changed, path, allow_fit=True)
+
+
+@pytest.mark.parametrize('change', ['overlap', 'fractional', 'outside', 'naive'])
+def test_dataset_rejects_invalid_splits(native_archive, change):
+    surface, profile, _ = native_archive()
+    boundaries = _custom_boundaries()
+    if change == 'overlap':
+        boundaries['validation'] = (utc('2024-06-30T00:00:00Z'), boundaries['validation'][1])
+    elif change == 'fractional':
+        boundaries['train'] = (utc('2023-08-01T00:30:00Z'), boundaries['train'][1])
+    elif change == 'outside':
+        boundaries['test'] = (boundaries['test'][0], utc('2026-10-01T01:00:00Z'))
+    else:
+        boundaries['train'] = ('2023-08-01T00:00:00', boundaries['train'][1])
+    with pytest.raises(ValueError, match='split|Timezone-aware'):
+        JointObservationDataset(surface.root, profile.root, boundaries=boundaries)
+
+
+def test_station_climatology_requires_provenance_for_reuse_and_frozen_load(native_archive, tmp_path):
+    from global_weather.joint_observation_training import _frozen_station_climatology, _station_climatology
+    from global_weather.station_climatology import StationClimatology
+
+    surface, profile, _ = native_archive()
+    dataset = JointObservationDataset(surface.root, profile.root)
+    path = tmp_path / 'station_climatology.npz'
+    with pytest.raises(ValueError, match='missing'):
+        _station_climatology(dataset, path, allow_fit=False)
+    StationClimatology(np.ones((12, 1, 6)), np.ones(6)).save(path)
+    with pytest.raises(ValueError, match='provenance'):
+        _station_climatology(dataset, path, allow_fit=True)
+    with pytest.raises(ValueError, match='provenance'):
+        _frozen_station_climatology(dataset, {'station_climatology_path': str(path)})
+
+
+def test_historical_dataset_manifest_still_loads_when_archive_indices_match(native_archive, tmp_path):
+    import json
+
+    from global_weather.joint_observation_data import prepare_joint
+
+    surface, profile, _ = native_archive('legacy_2021_2022')
+    bundle = tmp_path / 'bundle'
+    manifest = prepare_joint(surface.root, profile.root, bundle)
+    manifest['fingerprint'].pop('boundaries_utc')
+    (bundle / 'dataset.json').write_text(json.dumps(manifest))
+    restored = JointObservationDataset(bundle)
+    assert restored.fingerprint['boundaries_utc'] == manifest['boundaries']
+    assert prepare_joint(surface.root, profile.root, bundle) == manifest
+
+
+def test_frozen_joint_rejects_missing_and_unknown_source_paths():
+    from global_weather.joint_observation_model import ARCHITECTURE
+    from global_weather.joint_observation_training import _restore_joint_checkpoint
+
+    for sources in ({}, {'../outside.py': '0' * 64}):
+        identity = {'architecture': ARCHITECTURE, 'joint_source_sha256': sources}
+        with pytest.raises(ValueError, match='source map'):
+            _restore_joint_checkpoint('must-not-read-dataset', identity, {'identity': identity}, '0' * 64)

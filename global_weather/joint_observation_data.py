@@ -7,7 +7,8 @@ copies nor changes their observations or normalization statistics.
 from __future__ import annotations
 
 import argparse
-from datetime import timedelta
+from collections.abc import Mapping
+from datetime import datetime, timedelta
 import json
 from pathlib import Path
 import tempfile
@@ -24,6 +25,8 @@ from .observation_data import (
     EXTENDED_TRAIN_END,
     EXTENDED_VAL_END,
     EXTENDED_END,
+    UNITS as SURFACE_UNITS,
+    campaign_bounds,
 )
 from .observation_training import digest, save
 from .observations import utc
@@ -37,9 +40,30 @@ BOUNDARIES_2023_2026 = {
     'test': (EXTENDED_VAL_END, EXTENDED_END),
 }
 SCHEMA = 'joint-measured-observation-windows-1'
+HOUR = timedelta(hours=1)
 
 
-def common_windows(horizon_hours=72, issue_stride_hours=24, boundaries=None):
+def _archive_boundaries(boundaries, archive_start, archive_end):
+    if not isinstance(boundaries, Mapping) or set(boundaries) != set(BOUNDARIES):
+        raise ValueError('Expected train, validation and test splits.')
+    ordered = {}
+    previous_end = archive_start
+    for split in BOUNDARIES:
+        interval = boundaries[split]
+        if (not isinstance(interval, (tuple, list)) or len(interval) != 2
+                or not all(isinstance(value, (datetime, str)) for value in interval)):
+            raise ValueError('Each joint split needs two UTC endpoints.')
+        begin, end = map(utc, interval)
+        if not previous_end <= begin < end <= archive_end:
+            raise ValueError('Joint splits overlap, are empty, or leave the native archive.')
+        if (begin - archive_start) % HOUR or (end - archive_start) % HOUR:
+            raise ValueError('Joint split endpoints must align with native hourly bins.')
+        ordered[split] = (begin, end)
+        previous_end = end
+    return ordered
+
+
+def common_windows(horizon_hours=72, issue_stride_hours=24, boundaries=None, *, archive_start=None):
     """Keep entire histories/targets inside frozen parts and IGRA group guards."""
     if (type(horizon_hours) is not int or horizon_hours < 3 or horizon_hours > 240
             or horizon_hours % 3 or type(issue_stride_hours) is not int
@@ -47,25 +71,25 @@ def common_windows(horizon_hours=72, issue_stride_hours=24, boundaries=None):
         raise ValueError('Need a 3-hour horizon within 3..240 and positive issue stride.')
     if boundaries is None:
         boundaries = BOUNDARIES
-    start_time = boundaries['train'][0]
+    start_time = boundaries['train'][0] if archive_start is None else archive_start
     rows = []
     for split, (begin, end) in boundaries.items():
         # Existing IGRA admission excludes 42 hours beside every split boundary.
         issue = begin + timedelta(hours=54)
         while issue + timedelta(hours=horizon_hours + 42) < end:
             rows.append({'issue': issue.isoformat(), 'split': split,
-                         'hour': int((issue - start_time).total_seconds() / 3600)})
+                         'hour': (issue - start_time) // HOUR})
             issue += timedelta(hours=issue_stride_hours)
     return rows
 
 
-def _validate_issue(issue, horizon_hours, *, guarded=True, boundaries=None):
+def _validate_issue(issue, horizon_hours, *, guarded=True, boundaries=None, archive_start=None):
     if boundaries is None:
         boundaries = BOUNDARIES
     issue = utc(issue)
-    start_time = boundaries['train'][0]
-    seconds = (issue - start_time).total_seconds()
-    if seconds % 3600:
+    start_time = boundaries['train'][0] if archive_start is None else archive_start
+    offset = issue - start_time
+    if offset % HOUR:
         raise ValueError('Native hourly dataset requires an integer-hour issue.')
     for split, (begin, end) in boundaries.items():
         if begin <= issue < end:
@@ -73,7 +97,7 @@ def _validate_issue(issue, horizon_hours, *, guarded=True, boundaries=None):
             if (issue - timedelta(hours=12 + guard) < begin
                     or issue + timedelta(hours=horizon_hours + guard) >= end):
                 raise ValueError('Joint forecast window crosses split/group guard.')
-            return issue, split, int(seconds / 3600)
+            return issue, split, offset // HOUR
     raise ValueError('Issue lies outside frozen observation archive.')
 
 
@@ -94,18 +118,23 @@ class JointObservationDataset:
             issue_stride_hours = self.manifest['issue_stride_hours']
             path = self.manifest['surface_root']
             profile_root = self.manifest['profile_root']
-            if 'boundaries' in self.manifest:
-                boundaries = {k: (utc(v[0]), utc(v[1])) for k, v in self.manifest['boundaries'].items()}
+            if boundaries is not None:
+                raise ValueError('Cannot override the splits of a frozen joint manifest.')
+            boundaries = self.manifest.get('boundaries')
         else:
             self.manifest = None
+        self.surface = ObservationDataset(path)
+        self.surface_start, train_end, validation_end, archive_end, _ = campaign_bounds(self.surface.campaign)
         if boundaries is None:
-            boundaries = BOUNDARIES
-        self.boundaries = boundaries
-        self.samples = common_windows(horizon_hours, issue_stride_hours, boundaries=boundaries)
+            boundaries = {'train': (self.surface_start, train_end),
+                          'validation': (train_end, validation_end),
+                          'test': (validation_end, archive_end)}
+        self.boundaries = _archive_boundaries(boundaries, self.surface_start, archive_end)
+        self.samples = common_windows(horizon_hours, issue_stride_hours, boundaries=self.boundaries,
+                                      archive_start=self.surface_start)
         self.horizon_hours = horizon_hours
         self.lead_hours = list(range(3, horizon_hours + 1, 3))
         self.issue_stride_hours = issue_stride_hours
-        self.surface = ObservationDataset(path)
         self.profile = ProfileDataset(profile_root)
         self.fingerprint = {
             'surface_dataset_sha256': digest(self.surface.root / 'dataset.json'),
@@ -115,11 +144,37 @@ class JointObservationDataset:
             'profile_database_sha256': self.profile.manifest['database_sha256'],
             'horizon_hours': horizon_hours, 'issue_stride_hours': issue_stride_hours,
         }
+        legacy_fingerprint = dict(self.fingerprint)
+        self.fingerprint['boundaries_utc'] = {
+            split: [begin.isoformat(), end.isoformat()]
+            for split, (begin, end) in self.boundaries.items()
+        }
         if self.manifest is not None:
-            if (self.manifest.get('fingerprint') != self.fingerprint
+            if (self.manifest.get('fingerprint') not in (self.fingerprint, legacy_fingerprint)
                     or self.manifest.get('samples') != self.samples):
                 raise ValueError('Joint frozen identity or windows changed.')
         self.verify()
+
+    def station_climatology_provenance(self):
+        """Identify the exact eligible native hourly rows and their parent source."""
+        begin, end = self.boundaries['train']
+        first = (begin - self.surface_start) // HOUR
+        # A trailing bin ending at a shifted train start may mix pre-train data.
+        # At the native start, the archive has already dropped observations before it.
+        if first > 0:
+            first += 1
+        stop = (end - self.surface_start) // HOUR
+        if first >= stop:
+            raise ValueError('Joint train split has no complete hourly bins for station climatology.')
+        return {
+            'policy': 'joint-train-native-trailing-hourly-v1',
+            'train_utc': self.fingerprint['boundaries_utc']['train'],
+            'archive_origin_utc': self.surface_start.isoformat(),
+            'native_rows': [first, stop],
+            'surface_dataset_sha256': self.fingerprint['surface_dataset_sha256'],
+            'surface_hourly_sha256': self.fingerprint['surface_hourly_sha256'],
+            'units': list(SURFACE_UNITS),
+        }
 
     def verify(self):
         self.profile.verify()
@@ -139,8 +194,7 @@ class JointObservationDataset:
             raise ValueError('Joint manifest changed.')
 
     def issues(self, split, limit=None):
-        boundaries = getattr(self, 'boundaries', BOUNDARIES)
-        if split not in boundaries:
+        if split not in self.boundaries:
             raise ValueError('Unknown joint dataset split.')
         rows = [utc(row['issue']) for row in self.samples if row['split'] == split]
         if limit is not None:
@@ -155,12 +209,9 @@ class JointObservationDataset:
         if type(limit) is not int or limit < 1:
             raise ValueError('Profile scalar limit must be a positive integer.')
         issue = utc(issue)
-        boundaries = getattr(self, 'boundaries', BOUNDARIES)
-        start_time = boundaries['train'][0]
-        hour_float = (issue - start_time).total_seconds() / 3600
-        if hour_float % 1 or not 11 <= hour_float < len(self.surface.values):
+        hour, remainder = divmod(issue - self.surface_start, HOUR)
+        if remainder or not 11 <= hour < len(self.surface.values):
             raise ValueError('Forecast history requires a supported integer-hour issue.')
-        hour = int(hour_float)
         hours = np.arange(hour - 11, hour + 1)
         mask = self.surface.mask[hours] & (self.surface.available[hours] <= hour * 3600)
         values = np.where(mask, self.surface.values[hours], 0).astype(np.float32)
@@ -172,15 +223,17 @@ class JointObservationDataset:
         """Raw surface inputs/targets plus unmodified actual-pressure profile scalars."""
         if type(limit) is not int or limit < 1:
             raise ValueError('Profile scalar limit must be a positive integer.')
-        boundaries = getattr(self, 'boundaries', BOUNDARIES)
-        issue, split, hour = _validate_issue(issue, self.horizon_hours, boundaries=boundaries)
+        target_horizon = self.horizon_hours if target_horizon_hours is None else target_horizon_hours
+        if type(target_horizon) is not int or not 3 <= target_horizon <= self.horizon_hours or target_horizon % 3:
+            raise ValueError('Target horizon must fit the guarded joint forecast window.')
+        issue, split, hour = _validate_issue(issue, self.horizon_hours, boundaries=self.boundaries,
+                                             archive_start=self.surface_start)
         hours = np.arange(hour - 11, hour + 1)
         mask = self.surface.mask[hours] & (self.surface.available[hours] <= hour * 3600)
         inputs = np.where(mask, self.surface.values[hours], 0).astype(np.float32)
         target_hours = hour + np.asarray(self.lead_hours)
         targets = self.surface.values[target_hours].copy()
         target_mask = self.surface.mask[target_hours].copy()
-        target_horizon = self.horizon_hours if target_horizon_hours is None else target_horizon_hours
         profile_inputs = bounded_records(self.profile.records(issue - timedelta(hours=12), issue,
                                                               issue=issue, split=split), limit)
         profile_targets = bounded_records(self.profile.records(issue, issue + timedelta(hours=target_horizon),
@@ -197,7 +250,7 @@ def prepare_joint(surface_root, profile_root, output, *, horizon_hours=72, issue
                 'surface_root': str(dataset.surface.root.resolve()),
                 'profile_root': str(dataset.profile.root.resolve()),
                 'horizon_hours': horizon_hours, 'issue_stride_hours': issue_stride_hours,
-                'boundaries': {k: [v[0].isoformat(), v[1].isoformat()] for k, v in dataset.boundaries.items()},
+                'boundaries': dataset.fingerprint['boundaries_utc'],
                 'fingerprint': dataset.fingerprint, 'samples': dataset.samples,
                 'input_hours': 12, 'lead_hours': dataset.lead_hours,
                 'profile_operator': 'actual scalar pressure/location/time; no fabricated standard-level targets',
@@ -206,9 +259,11 @@ def prepare_joint(surface_root, profile_root, output, *, horizon_hours=72, issue
                 'scientific_acceptance': False, 'omega_supervision': False}
     if output.exists():
         existing = JointObservationDataset(output)
-        if existing.manifest != manifest:
+        comparable = {**existing.manifest, 'fingerprint': existing.fingerprint}
+        comparable.setdefault('boundaries', existing.fingerprint['boundaries_utc'])
+        if comparable != manifest:
             raise ValueError('Joint preparation differs; use a new dataset ID.')
-        return manifest
+        return existing.manifest
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.joint-prepare-', dir=output.parent) as temporary:
         stage = Path(temporary) / 'dataset'

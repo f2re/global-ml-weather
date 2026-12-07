@@ -206,7 +206,7 @@ Canonical issuance применяет `apply_forecast_physics` для профи
 - `ClimatologyAnomalyStepper`;
 - `StationMicroclimateCorrector`.
 
-Их статус различается. На текущем `main` глобальное mass/tendency bounding подключено в `scripts/evaluate_mesh8_all_leads.py` для surface rollout evaluation. `ClimatologyAnomalyStepper` и `StationMicroclimateCorrector` реализованы как классы, но не являются частью `JointObservationModel.forward()`. Terrain-anchored hydrostatic integration также не заменило canonical decoder path.
+Их статус различается. `scripts/evaluate_mesh8_all_leads.py` применяет эвристику стабилизации к выдаче на станциях и маркирует результаты как диагностику. Станционная выдача не подтверждает баланс массы атмосферы. `ClimatologyAnomalyStepper` и `StationMicroclimateCorrector` реализованы как классы, но не являются частью `JointObservationModel.forward()`. Terrain-anchored hydrostatic integration также не заменило canonical decoder path.
 
 Документация должна различать «реализовано в репозитории» и «подключено к canonical train/inference graph».
 

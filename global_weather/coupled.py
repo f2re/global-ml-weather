@@ -7,15 +7,38 @@ are not ingested a second time.
 """
 from __future__ import annotations
 
+from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import datetime
+import hashlib
 
 import torch
 from torch import nn
 
+from .joint_forecast_physics import apply_forecast_physics
+from .model import ForecastFrame
 from .observations import utc
+from .pipeline.io import digest
 
 ARCHITECTURE = "coupled-multimodal-hydrostatic-v1"
+CHECKPOINT_SCHEMA = 2
+FORECAST_INPUT_BUFFERS = (
+    "mean", "std", "norm_support", "pressure_pa", "log_pressure", "humidity_bias",
+    "surface_scales", "surface_monthly", "surface_vertical_weight",
+    "station_operator.cells", "station_operator.station_xyz",
+    "terrain_elevation_m", "terrain_land_fraction", "terrain_slope",
+)
+
+
+def _is_sha256(value: object) -> bool:
+    return isinstance(value, str) and len(value) == 64 and all(c in "0123456789abcdef" for c in value)
+
+
+def _buffer_digest(buffer: torch.Tensor) -> str:
+    values = buffer.detach().cpu().contiguous().reshape(-1).view(torch.uint8).numpy()
+    identity = hashlib.sha256(f"{buffer.dtype}:{tuple(buffer.shape)}:".encode())
+    identity.update(values)
+    return identity.hexdigest()
 
 
 @dataclass(frozen=True)
@@ -122,14 +145,40 @@ class CoupledAnalysisForecastModel(nn.Module):
                                              heads=bridge_heads,
                                              max_residual=bridge_max_residual)
 
+    def _forecast_buffers(self):
+        buffers = dict(self.forecast_model.named_buffers())
+        return {name: buffers[name] for name in FORECAST_INPUT_BUFFERS if name in buffers}
+
+    def _forecast_identity(self):
+        model = self.forecast_model
+        norms = getattr(model, "normalization", None)
+        if not isinstance(getattr(norms, "payload", None), dict):
+            raise ValueError("Coupled checkpoint requires a forecast normalization payload.")
+        climate = getattr(model, "climatology", None)
+        climate_fingerprint = getattr(climate, "fingerprint", None)
+        if climate is not None and not _is_sha256(climate_fingerprint):
+            raise ValueError("Coupled checkpoint requires a forecast climatology fingerprint.")
+        station_provenance = getattr(model, "station_climatology_provenance", None)
+        return {
+            "model": f"{type(model).__module__}.{type(model).__qualname__}",
+            "normalization_sha256": digest(norms.payload),
+            "humidity_transform": norms.humidity_transform,
+            "humidity_scale": getattr(norms, "q_scale", None),
+            "climatology_fingerprint": climate_fingerprint,
+            "station_provenance_sha256": digest(station_provenance) if station_provenance is not None else None,
+            "static_fingerprint": getattr(model, "static_fingerprint", None),
+            "fixed_inputs": {name: _buffer_digest(value) for name, value in self._forecast_buffers().items()},
+        }
+
     def get_extra_state(self):
         analysis_identity = (self.analysis_model.get_extra_state()
                              if hasattr(self.analysis_model, "get_extra_state") else None)
         return {
             "architecture": ARCHITECTURE,
+            "checkpoint_schema": CHECKPOINT_SCHEMA,
             "grid": self.grid_fingerprint,
             "analysis": analysis_identity,
-            "forecast": getattr(self.forecast_model, "ARCHITECTURE", None),
+            "forecast": self._forecast_identity(),
             "bridge": {
                 "source_hidden": self.bridge.source_hidden,
                 "target_hidden": self.bridge.target_hidden,
@@ -139,8 +188,23 @@ class CoupledAnalysisForecastModel(nn.Module):
         }
 
     def set_extra_state(self, state):
+        if not isinstance(state, dict) or state.get("checkpoint_schema") != CHECKPOINT_SCHEMA:
+            raise ValueError("Legacy coupled checkpoint lacks the required forecast input identity.")
         if state != self.get_extra_state():
-            raise ValueError("Coupled checkpoint architecture differs from the live model.")
+            raise ValueError("Coupled checkpoint identity differs from the live model.")
+
+    def _load_from_state_dict(self, state_dict, prefix, *args, **kwargs):
+        # This preflight covers nested module loads and accepts the same
+        # PyTorch versions as the rest of the model, including torch 2.2.
+        from .profile_verification import _exact_tensor_equal
+
+        self.set_extra_state(state_dict.get(prefix + "_extra_state"))
+        for name, expected in self.forecast_model.named_buffers():
+            restored = state_dict.get(prefix + "forecast_model." + name)
+            if (not isinstance(restored, torch.Tensor)
+                    or not _exact_tensor_equal(restored.to(expected.device), expected)):
+                raise ValueError(f"Coupled checkpoint fixed forecast input differs: {name}.")
+        super()._load_from_state_dict(state_dict, prefix, *args, **kwargs)
 
     def _pressure_features(self):
         model = self.forecast_model
@@ -169,7 +233,7 @@ class CoupledAnalysisForecastModel(nn.Module):
         hidden = self.bridge(analysed.latent, base)
         return CoupledAnalysisState(hidden, issue, analysed.evidence, analysed.schema)
 
-    def forecast_from_analysis(self, analysed: CoupledAnalysisState, *, horizon_hours: int = 72):
+    def _forecast_frames(self, analysed: CoupledAnalysisState, horizon_hours: int) -> Iterator[ForecastFrame]:
         if type(horizon_hours) is not int or not 0 <= horizon_hours <= 72 or horizon_hours % 3:
             raise ValueError("Coupled forecast horizon must be 0..72 hours in 3-hour steps.")
         model = self.forecast_model
@@ -179,11 +243,50 @@ class CoupledAnalysisForecastModel(nn.Module):
             raise ValueError("Coupled hydrostatic state has invalid shape or values.")
         pressure = self._pressure_features()
         issue = utc(analysed.valid_time)
-        frames = [model._decode(state, issue, 0)]
+        yield model._decode(state, issue, 0)
         for lead in range(3, horizon_hours + 1, 3):
             state = model._advance_state(state, pressure, issue, lead)
-            frames.append(model._decode(state, issue, lead))
-        return frames
+            yield model._decode(state, issue, lead)
+
+    def forecast_from_analysis(self, analysed: CoupledAnalysisState, *, horizon_hours: int = 72):
+        """Return differentiable model frames before product masking."""
+        return list(self._forecast_frames(analysed, horizon_hours))
+
+    @torch.inference_mode()
+    def issue_forecast_from_analysis(
+        self, analysed: CoupledAnalysisState, *, horizon_hours: int = 72,
+    ) -> Iterator[tuple[ForecastFrame, dict]]:
+        """Stream CPU profile products with independent terrain and pressure continuity.
+
+        Each diagnostic describes the current lead. Budget entries therefore
+        describe single-frame support. This path never masks a training target
+        or feeds issued fields back into the hidden-state rollout.
+        """
+        model = self.forecast_model
+        terrain_fingerprint = getattr(model, "static_fingerprint", None)
+        elevation = getattr(model, "terrain_elevation_m", None)
+        if elevation is None or not _is_sha256(terrain_fingerprint):
+            raise ValueError("Coupled issuance requires verified forecast terrain.")
+        elevation = elevation.detach().cpu().numpy()
+        for frame in self._forecast_frames(analysed, horizon_hours):
+            # Decoder masks can be expanded views with a shared cell stride.
+            # Materialize distinct per-cell entries before in-place issuance.
+            profile_mask = frame.profile_variable_mask.cpu().contiguous().numpy()
+            profiles, mask, diagnostics = apply_forecast_physics(
+                frame.profiles.to(device="cpu", dtype=torch.float32).numpy(),
+                profile_mask, model.grid, elevation, copy=False,
+            )
+            frame.profiles = torch.from_numpy(profiles)
+            frame.profile_variable_mask = torch.from_numpy(mask)
+            frame.profile_mask = frame.profile_variable_mask[..., :5].any(-1)
+            frame.surface = frame.surface.cpu()
+            frame.surface_mask = frame.surface_mask.cpu()
+            if hasattr(frame, "native_physical"):
+                frame.native_physical = frame.native_physical.cpu()
+                frame.native_normalized = frame.native_normalized.cpu()
+                frame.native_variable_mask = frame.native_variable_mask.cpu()
+            diagnostics.update(static_fingerprint=terrain_fingerprint, scientific_acceptance=False)
+            yield frame, diagnostics
 
     def forward(self, observations, elevation_m, land_fraction, *, horizon_hours: int = 72,
                 background=None):

@@ -16,6 +16,7 @@ import os
 from pathlib import Path
 import random
 import shutil
+import tempfile
 import time
 
 import numpy as np
@@ -24,7 +25,6 @@ import torch
 from .grid import build_grid, build_mesh8_grid, grid_cell_count, nominal_area_scale_km
 from .joint_observation_data import JointObservationDataset
 from .joint_observation_model import ARCHITECTURE, JointObservationModel
-from .observation_data import START, TRAIN_END, campaign_bounds
 from .observation_training import checkpoint_path, digest, save, sync_directory
 from .observations import utc
 from .profile_normalization import load_normalization
@@ -38,6 +38,17 @@ STATUS = 'joint_measured_observation_research_trained'
 MESH8_ROLE = 'mesh8_end_to_end_qualification'
 MESH8_TRAIN_ROLE = 'mesh8_research_training'
 MESH8_72H_RESUME_SOURCE_SHA256 = 'fdedba47d34338b1056889f73990a162d57725ded57b737b5e143818747a3f11'
+JOINT_SOURCE_FILES = (
+    'grid.py', 'joint_observation_model.py', 'joint_observation_training.py',
+    'joint_observation_data.py', 'mesh8_climatology.py', 'observation_data.py',
+    'profile_hydrostatic_model.py', 'profile_model_v2.py', 'profile_physics.py',
+    'profile_seasonal_model.py', 'station_climatology.py',
+)
+
+
+def _joint_source_hashes():
+    source = Path(__file__).parent
+    return {name: digest(source / name) for name in JOINT_SOURCE_FILES}
 
 
 def _is_authorized_mesh8_72h_resume(previous, ref, expected):
@@ -184,6 +195,7 @@ def _build(dataset, norms, config, station_climate, device, climate_path=None, s
                   'terrain_slope': loaded['slope'], 'fingerprint': loaded['static_sha256']}
     model = JointObservationModel(grid, norms, dataset.surface.latlon, station_climate.std,
                                   station_climate.monthly, config['hidden'], climate, static).to(device)
+    model.station_climatology_provenance = station_climate.metadata.get('joint_train_provenance')
     model.surface_bias_weight = config.get('surface_bias_weight', 0.5)
     model.static_path = static_path
     model.static_fingerprint = static.get('fingerprint') if static is not None else None
@@ -384,6 +396,38 @@ def _prune_intermediate_checkpoints(output, current_epoch, best_epoch):
                     pass
 
 
+def _station_climatology(dataset, path, *, allow_fit):
+    provenance = dataset.station_climatology_provenance()
+    if path.is_symlink():
+        raise ValueError('Joint station climatology symlink is forbidden.')
+    if path.exists():
+        station = StationClimatology.load(path)
+        if station.metadata.get('joint_train_provenance') != provenance:
+            raise ValueError('Joint station climatology train provenance differs or is missing.')
+        return station
+    if not allow_fit:
+        raise ValueError('Resume or frozen station climatology is missing.')
+    first, stop = provenance['native_rows']
+    times = [dataset.surface_start + timedelta(hours=hour) for hour in range(first, stop)]
+    station = StationClimatology.fit(dataset.surface.values[first:stop], dataset.surface.mask[first:stop],
+                                    times, np.ones(len(times), dtype=bool))
+    station.metadata['joint_train_provenance'] = provenance
+    with tempfile.TemporaryDirectory(prefix='.joint-climatology-', dir=path.parent) as tmp:
+        prepared = Path(tmp) / path.name
+        station.save(prepared)
+        with prepared.open('rb') as stream:
+            os.fsync(stream.fileno())
+        prepared.replace(path)
+        sync_directory(path.parent)
+    return station
+
+
+def _frozen_station_climatology(dataset, identity):
+    if identity.get('station_climatology_provenance') != dataset.station_climatology_provenance():
+        raise ValueError('Frozen joint station climatology train provenance differs or is missing.')
+    return _station_climatology(dataset, Path(identity['station_climatology_path']), allow_fit=False)
+
+
 def train(dataset_path, norm_path, output, config, climatology_path=None, static_path=None, warm_start=None):
     config = _config(config)
     dataset = JointObservationDataset(dataset_path)
@@ -412,17 +456,7 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
         torch.backends.cuda.matmul.allow_tf32 = False
         random.seed(config['seed']); np.random.seed(config['seed']); torch.manual_seed(config['seed'])
         station_path = output/'station_climatology.npz'
-        if station_path.exists():
-            station_climate = StationClimatology.load(station_path)
-        else:
-            if (output/'latest.json').exists():
-                raise ValueError('Resume station climatology is missing.')
-            campaign = dataset.surface.manifest.get('campaign', 'legacy_2021_2022')
-            start, train_end, val_end, end, hours = campaign_bounds(campaign)
-            timestamps = [start+timedelta(hours=h) for h in range(len(dataset.surface.values))]
-            station_climate = StationClimatology.fit(dataset.surface.values, dataset.surface.mask, timestamps,
-                                                    np.array([t < train_end for t in timestamps]))
-            station_climate.save(station_path)
+        station_climate = _station_climatology(dataset, station_path, allow_fit=not (output/'latest.json').exists())
         station_hash = digest(station_path)
         model = _build(dataset, norms, config, station_climate, device, climatology_path, static_path)
         optimizer = torch.optim.AdamW(model.parameters(), lr=config['learning_rate'], weight_decay=config['weight_decay'])
@@ -436,14 +470,12 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
                     'joint_dataset_path': str(Path(dataset_path).resolve()), 'joint_fingerprint': dataset.fingerprint,
                     'norm_path': str(norm_path), 'norm_sha256': norm_hash,
                     'station_climatology_path': str(station_path), 'station_climatology_sha256': station_hash,
+                    'station_climatology_provenance': station_climate.metadata['joint_train_provenance'],
                     'climatology_path': str(Path(climatology_path).resolve()) if climatology_path else None,
                     'climatology_sha256': model.climatology.fingerprint if climatology_path else None,
                     'static_path': str(Path(static_path).resolve()) if static_path else None,
                     'static_fingerprint': model.static_fingerprint,
-                    'joint_source_sha256': {name: digest(Path(__file__).parent/name) for name in
-                        ('grid.py', 'joint_observation_model.py', 'joint_observation_training.py', 'joint_observation_data.py',
-                         'mesh8_climatology.py', 'profile_hydrostatic_model.py', 'profile_model_v2.py',
-                         'profile_physics.py', 'profile_seasonal_model.py')}}
+                    'joint_source_sha256': _joint_source_hashes()}
         completed, best, best_epoch, stale = 0, float('inf'), None, 0
         best_ref = None
         trained = np.zeros((37, 5), dtype=bool)
@@ -506,6 +538,9 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
             trained = np.asarray(previous['trained_variable_mask'], dtype=bool)
         elif warm_start is not None and Path(warm_start).is_file():
             warm_state = torch.load(warm_start, map_location=device, weights_only=True)
+            if (warm_state.get('identity', {}).get('station_climatology_provenance')
+                    != expected['station_climatology_provenance']):
+                raise ValueError('Warm-start joint station climatology provenance differs or is missing.')
             _state(model, warm_state['model'])
             if 'trained_variable_mask' in warm_state:
                 trained = np.asarray(warm_state['trained_variable_mask'], dtype=bool)
@@ -602,21 +637,17 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
             'dataset_lead_hours': dataset.lead_hours})
 
 
-def load_frozen(dataset_path, training, device='auto'):
-    training = Path(training)
-    completion = json.loads((training/'complete.json').read_text())
-    if completion['status'] != STATUS: raise ValueError('Joint training is incomplete.')
-    ref = json.loads((training/'best.json').read_text())
-    state = torch.load(checkpoint_path(training, ref), map_location='cpu', weights_only=True)
-    expected = completion['identity']
-    if state['identity'] != expected or ref['epoch'] != completion['best_epoch']: raise ValueError('Joint best identity differs.')
-    if expected.get('joint_source_sha256') != {name: digest(Path(__file__).parent/name)
-                                              for name in expected.get('joint_source_sha256', {})}:
-        raise ValueError('Frozen joint model source changed.')
+def _restore_joint_checkpoint(dataset_path, expected, state, checkpoint_sha256, device='auto'):
+    """Restore a joint checkpoint already checked against its artifact digest."""
+    if state.get('identity') != expected or expected.get('architecture') != ARCHITECTURE:
+        raise ValueError('Frozen joint checkpoint identity differs.')
+    if expected.get('joint_source_sha256') != _joint_source_hashes():
+        raise ValueError('Frozen joint model source map is incomplete or changed.')
     dataset = JointObservationDataset(dataset_path)
-    if dataset.fingerprint != expected['joint_fingerprint']: raise ValueError('Frozen joint dataset changed.')
+    if dataset.fingerprint != expected['joint_fingerprint']:
+        raise ValueError('Frozen joint dataset changed.')
     norms = load_normalization(json.loads(Path(expected['norm_path']).read_text()))
-    station = StationClimatology.load(expected['station_climatology_path'])
+    station = _frozen_station_climatology(dataset, expected)
     model = _build(dataset, norms, expected['config'], station, _device(device), expected['climatology_path'], expected.get('static_path'))
     _verify(dataset, norms, expected['norm_path'], expected['norm_sha256'], model,
             expected['station_climatology_path'], expected['station_climatology_sha256'])
@@ -631,8 +662,20 @@ def load_frozen(dataset_path, training, device='auto'):
     model.trained_variable_mask = np.asarray(state['trained_variable_mask'], dtype=bool)
     model.frozen_metadata = {'config': expected['config'], 'epoch': state['epoch'],
                              'identity': expected, 'trained_variable_mask': state['trained_variable_mask']}
-    model.frozen_checkpoint_sha256 = ref['sha256']
+    model.frozen_checkpoint_sha256 = checkpoint_sha256
     return model, dataset
+
+
+def load_frozen(dataset_path, training, device='auto'):
+    training = Path(training)
+    completion = json.loads((training/'complete.json').read_text())
+    if completion['status'] != STATUS:
+        raise ValueError('Joint training is incomplete.')
+    ref = json.loads((training/'best.json').read_text())
+    state = torch.load(checkpoint_path(training, ref), map_location='cpu', weights_only=True)
+    if ref['epoch'] != completion['best_epoch'] or state['epoch'] != ref['epoch']:
+        raise ValueError('Joint best checkpoint epoch differs.')
+    return _restore_joint_checkpoint(dataset_path, completion['identity'], state, ref['sha256'], device)
 
 
 def main(argv=None):
