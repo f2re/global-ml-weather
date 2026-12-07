@@ -9,6 +9,7 @@ import re
 HISTORY = timedelta(hours=12)
 HORIZON = timedelta(hours=72)
 ISSUE_STEP = timedelta(hours=3)
+IGRA_SPLIT_GUARD = timedelta(hours=42)
 DIGEST_FIELDS = (
     "checkpoint_sha256",
     "config_sha256",
@@ -56,8 +57,10 @@ def _utc(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
-def _periods(record, field, blockers):
+def _periods(record, field, blockers, *, allow_empty=False):
     value = _get(record, field)
+    if allow_empty and value == []:
+        return []
     if not isinstance(value, list) or not value:
         blockers.append(f"{field}: expected a nonempty list of UTC intervals")
         return []
@@ -73,6 +76,9 @@ def _periods(record, field, blockers):
             result.append((start, end))
         except ValueError as exc:
             blockers.append(f"{field}[{index}]: {exc}")
+    result.sort()
+    if any(_overlap(a, b) for a, b in zip(result, result[1:])):
+        blockers.append(f"{field}: intervals overlap")
     return result
 
 
@@ -82,7 +88,14 @@ def _overlap(left, right):
 
 def _check_splits(record, blockers):
     names = ("train", "validation", "test", "guard", "previously_seen")
-    splits = {name: _periods(record, f"splits.{name}", blockers) for name in names}
+    splits = {
+        name: _periods(record, f"splits.{name}", blockers,
+                       allow_empty=name in ("guard", "previously_seen"))
+        for name in names
+    }
+    for left, right in (("train", "validation"), ("validation", "test")):
+        if splits[left] and splits[right] and splits[left][-1][1] > splits[right][0][0]:
+            blockers.append(f"splits.{left} must end before splits.{right} begins")
     for index, left in enumerate(names):
         for right in names[index + 1:]:
             # Earlier diagnostic use may also have overlapped development data.
@@ -91,23 +104,25 @@ def _check_splits(record, blockers):
             if any(_overlap(a, b) for a in splits[left] for b in splits[right]):
                 blockers.append(f"splits.{left} overlaps splits.{right}")
 
-    issues = sorted(_periods(record, "test_issue_periods", blockers))
-    if any(_overlap(a, b) for a, b in zip(issues, issues[1:])):
-        blockers.append("test_issue_periods: issuance intervals overlap")
+    issues = _periods(record, "test_issue_periods", blockers)
+    minimum_episodes = _get(record, "thresholds.minimum_episodes")
+    issue_count = sum((end - start) // ISSUE_STEP for start, end in issues)
+    if type(minimum_episodes) is int and minimum_episodes > issue_count:
+        blockers.append("thresholds.minimum_episodes exceeds the number of planned issues")
     for start, end in issues:
         if any(t.hour % 3 or t.minute or t.second for t in (start, end)):
             blockers.append("test_issue_periods: endpoints must align to the 3-hour UTC cycle")
             continue
         try:
-            first_input = start - HISTORY
-            last_target = end - ISSUE_STEP + HORIZON
+            first_input = start - HISTORY - IGRA_SPLIT_GUARD
+            last_target = end - ISSUE_STEP + HORIZON + IGRA_SPLIT_GUARD
         except OverflowError:
             blockers.append("test_issue_periods: history or horizon exceeds supported dates")
             continue
         if not any(a <= first_input and last_target < b for a, b in splits["test"]):
             blockers.append(
                 f"test_issue_periods: {start.isoformat()} to {end.isoformat()} exceeds test "
-                "support after applying the 12-hour history and 72-hour target horizon"
+                "support with 12-hour history, 72-hour horizon and 42-hour radiosonde boundary guard"
             )
 
 
@@ -127,8 +142,11 @@ def check(record, *, mandate_revision):
     for field, value in expected.items():
         if record.get(field) != value:
             blockers.append(f"{field}: expected {value}")
-    for field in ("experiment_id", "task_id", "hypothesis", "falsifying_observation"):
-        if not _nonblank(record.get(field)):
+    for field in ("experiment_id", "task_id", "hypothesis", "falsifying_observation",
+                  "resources.gpu_type", "approval.principal",
+                  "scoring_support.target_mask_policy", "scoring_support.paired_metrics",
+                  "scoring_support.issuance_coverage", "scoring_support.uncertainty_unit"):
+        if not _nonblank(_get(record, field)):
             blockers.append(f"{field}: required")
     for field in DIGEST_FIELDS:
         if not _digest(_get(record, field), 64):
@@ -136,9 +154,15 @@ def check(record, *, mandate_revision):
     if not _digest(record.get("git_sha"), 40):
         blockers.append("git_sha: expected full Git SHA")
 
-    sources = record.get("data_sources")
-    if not isinstance(sources, list) or not sources or not all(map(_nonblank, sources)):
-        blockers.append("data_sources: expected registered source identifiers")
+    for field in ("data_sources", "degradation_cases", "stop_conditions",
+                  "thresholds.extreme_event_metrics"):
+        values = _get(record, field)
+        if not isinstance(values, list) or not values or not all(map(_nonblank, values)):
+            blockers.append(f"{field}: specify a nonempty list")
+    if type(record.get("seed")) is not int or record["seed"] < 0:
+        blockers.append("seed: expected nonnegative integer")
+    if type(_get(record, "resources.network_authorized")) is not bool:
+        blockers.append("resources.network_authorized: expected boolean")
 
     _check_splits(record, blockers)
 
@@ -151,11 +175,13 @@ def check(record, *, mandate_revision):
         value = _get(record, field)
         if type(value) is not int or value <= 0:
             blockers.append(f"{field}: expected positive integer")
-    for field in ("resources.vram_gib", "resources.gpu_hours_limit",
-                  "thresholds.cycle_latency_seconds"):
+    for field in ("resources.vram_gib", "resources.gpu_hours_limit"):
         value = _get(record, field)
         if not _number(value) or value <= 0:
             blockers.append(f"{field}: expected positive finite value")
+    latency = _get(record, "thresholds.cycle_latency_seconds")
+    if not _number(latency) or not 0 < latency <= ISSUE_STEP.total_seconds():
+        blockers.append("thresholds.cycle_latency_seconds: limit must fit the 3-hour cycle")
     for field in ("thresholds.availability", "thresholds.minimum_issuance_coverage"):
         value = _get(record, field)
         if not _number(value) or not 0 < value <= 1:
@@ -163,13 +189,8 @@ def check(record, *, mandate_revision):
     for control in ("climatology", "persistence", "joint_physical", "without_bridge"):
         field = f"thresholds.skill_{control}"
         value = _get(record, field)
-        if not _number(value) or value > 1:
-            blockers.append(f"{field}: expected finite threshold at most 1")
-    extremes = _get(record, "thresholds.extreme_event_metrics")
-    if not isinstance(extremes, list) or not extremes or not all(map(_nonblank, extremes)):
-        blockers.append("thresholds.extreme_event_metrics: specify required extreme-event criteria")
-    if not _nonblank(_get(record, "approval.principal")):
-        blockers.append("approval.principal: required")
+        if not _number(value) or not 0 < value <= 1:
+            blockers.append(f"{field}: the superiority hypothesis requires skill in (0, 1]")
     if _get(record, "approval.authorized") is not True:
         blockers.append("approval.authorized: preregistration requires explicit approval")
     if record.get("scientific_acceptance") is not False:

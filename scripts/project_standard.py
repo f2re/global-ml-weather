@@ -7,7 +7,10 @@ import json
 from pathlib import Path
 import sys
 
-import scientific_preflight
+if __package__:
+    from . import scientific_preflight
+else:
+    import scientific_preflight
 
 ROOT = Path(__file__).resolve().parents[1]
 LIFECYCLES = {"reference", "candidate", "component", "control", "historical", "synthetic-only"}

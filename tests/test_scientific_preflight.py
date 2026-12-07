@@ -20,15 +20,16 @@ def complete_passport():
     passport = json.loads(DRAFT.read_text(encoding="utf-8"))
     passport.update(
         git_sha="a" * 40,
+        seed=0,
         data_sources=["synthetic-fixture"],
-        test_issue_periods=[["2026-10-02T12:00:00Z", "2026-10-02T15:00:00Z"]],
+        test_issue_periods=[["2026-10-04T06:00:00Z", "2026-10-04T09:00:00Z"]],
         approval={"principal": "synthetic-fixture", "authorized": True},
     )
     passport["splits"].update(
         train=[["2023-01-01T00:00:00Z", "2025-01-01T00:00:00Z"]],
         validation=[["2025-01-01T00:00:00Z", "2026-01-01T00:00:00Z"]],
         guard=[["2026-10-01T00:00:00Z", "2026-10-02T00:00:00Z"]],
-        test=[["2026-10-02T00:00:00Z", "2026-10-05T12:00:01Z"]],
+        test=[["2026-10-02T00:00:00Z", "2026-10-09T00:00:01Z"]],
     )
     passport["resources"].update(gpu_count=1, vram_gib=24, gpu_hours_limit=1, wall_seconds_limit=3600)
     passport["thresholds"].update(
@@ -77,7 +78,7 @@ class ScientificPreflightTests(unittest.TestCase):
         self.assertIn("splits.test overlaps splits.previously_seen", errors)
 
     def test_half_open_support_must_include_first_input_and_last_target(self):
-        for index, boundary in enumerate(("2026-10-02T00:00:01Z", "2026-10-05T12:00:00Z")):
+        for index, boundary in enumerate(("2026-10-02T00:00:01Z", "2026-10-09T00:00:00Z")):
             with self.subTest(boundary=boundary):
                 passport = complete_passport()
                 passport["splits"]["test"][0][index] = boundary
@@ -94,3 +95,27 @@ class ScientificPreflightTests(unittest.TestCase):
         for expected in ("test_issue_periods:", "splits.train[0]:", "thresholds.availability:",
                          "thresholds.skill_climatology:", "scientific_acceptance:"):
             self.assertTrue(any(item.startswith(expected) for item in errors), errors)
+
+    def test_rejects_late_training_duplicate_test_and_inconsistent_thresholds(self):
+        passport = complete_passport()
+        passport["splits"]["train"] = [["2026-11-01T00:00:00Z", "2026-11-02T00:00:00Z"]]
+        passport["splits"]["test"] *= 2
+        passport["thresholds"].update(
+            minimum_episodes=2, cycle_latency_seconds=14_400, skill_without_bridge=-0.1,
+        )
+        errors = self.check(passport)
+        for expected in ("splits.train must end", "splits.test: intervals overlap",
+                         "thresholds.minimum_episodes", "thresholds.cycle_latency_seconds",
+                         "thresholds.skill_without_bridge"):
+            self.assertTrue(any(item.startswith(expected) for item in errors), errors)
+
+    def test_explicitly_empty_exclusions_and_required_provenance_policies(self):
+        passport = complete_passport()
+        passport["splits"].update(guard=[], previously_seen=[])
+        self.assertEqual(self.check(passport), [])
+        del passport["scoring_support"]["paired_metrics"]
+        del passport["stop_conditions"]
+        self.assertEqual(self.check(passport), [
+            "scoring_support.paired_metrics: required",
+            "stop_conditions: specify a nonempty list",
+        ])
