@@ -195,14 +195,14 @@ def screen_humidity(records, policy: PhysicalPolicy):
                       'interpretation': 'gross_error_screen_not_sensor_failure_attribution'}
 
 
-def hydrostatic_projection(temperature, humidity, raw_geopotential, pressure_pa, weights=None,
-                           surface_geopotential=None):
-    """Hydrostatic least-squares projection with a freely learned column anchor or fixed terrain anchor.
+def hydrostatic_projection(temperature, humidity, raw_geopotential, pressure_pa, weights=None):
+    """Project a supported column onto discrete hydrostatic thicknesses.
 
     Phi[k+1]-Phi[k] = Rd * mean(Tv[k:k+2]) * log(p[k]/p[k+1]).
-    When surface_geopotential is provided (e.g. g * z_mesh), the column base is
-    pinned to physical terrain. Condensate loading is not represented.
-    Supported full columns are required by caller.
+    The least-squares fit to raw geopotential determines the absolute anchor
+    of the pressure column. A terrain elevation alone cannot supply this
+    anchor because the surface pressure is unknown. Condensate loading is
+    omitted.
     """
     if temperature.shape != humidity.shape or temperature.shape != raw_geopotential.shape:
         raise ValueError('T, q and geopotential shapes must match.')
@@ -217,13 +217,10 @@ def hydrostatic_projection(temperature, humidity, raw_geopotential, pressure_pa,
     tv = temperature * (1 + (1/EPSILON - 1)*humidity)
     thickness = RD * .5*(tv[..., :-1]+tv[..., 1:]) * torch.log(pressure_pa[:-1]/pressure_pa[1:])
     g = torch.cat((torch.zeros_like(temperature[..., :1]), thickness.cumsum(-1)), -1)
-    if surface_geopotential is not None:
-        anchor = surface_geopotential.unsqueeze(-1) if surface_geopotential.dim() == g.dim() - 1 else surface_geopotential
-    else:
-        w = torch.ones_like(pressure_pa) if weights is None else weights
-        if w.shape != pressure_pa.shape or not bool(torch.isfinite(w).all()) or not bool((w > 0).all()):
-            raise ValueError('Finite positive projection metric required.')
-        anchor = ((raw_geopotential-g)*w).sum(-1, keepdim=True)/w.sum()
+    w = torch.ones_like(pressure_pa) if weights is None else weights
+    if w.shape != pressure_pa.shape or not bool(torch.isfinite(w).all()) or not bool((w > 0).all()):
+        raise ValueError('Finite positive projection metric required.')
+    anchor = ((raw_geopotential-g)*w).sum(-1, keepdim=True)/w.sum()
     return anchor + g
 
 

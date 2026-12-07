@@ -113,3 +113,49 @@ def test_joint_profile_and_terrain_input_branches_are_active():
         assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in branch.parameters())
         assert sum(float(p.grad.abs().sum()) for p in branch.parameters()) > 0
     assert (net.terrain_elevation_m == -50.).all()
+
+
+
+def test_hydrostatic_profile_anchor_is_independent_of_the_issuance_terrain():
+    from global_weather.joint_forecast_physics import G0, apply_forecast_physics
+    from global_weather.profile_physics import EPSILON, RD
+    from global_weather.vertical import PRESSURE_HPA
+
+    grid = build_pyramid(0)[0]
+    elevation = np.full(grid.n_cells, 2000., dtype=np.float32)
+    static = {'terrain_elevation_m': elevation,
+              'terrain_land_fraction': np.ones(grid.n_cells),
+              'terrain_slope': np.zeros(grid.n_cells)}
+    pressures = np.array(PRESSURE_HPA) * 100
+    temperature, humidity = 280., .001
+    virtual_temperature = temperature * (1 + (1 / EPSILON - 1) * humidity)
+    # Analytic isothermal column through the terrain at surface pressure 800 hPa.
+    phi = G0 * elevation[0] + RD * virtual_temperature * np.log(80000 / pressures)
+
+    class AnalyticNorm(Norm):
+        def arrays(self):
+            mean, std, support = super().arrays()
+            mean[:, 0] = temperature
+            mean[:, 1] = humidity
+            mean[:, 4] = phi
+            return mean, std, support
+
+    net = JointObservationModel(grid, AnalyticNorm(), [[0., 0.]], np.ones(6),
+                                np.ones((12, 1, 6)), hidden=8, static=static)
+    with torch.no_grad():
+        net.head.weight.zero_()
+        issue = datetime(2021, 2, 5, tzinfo=timezone.utc)
+        history = torch.zeros(12, 1, 6)
+        frame, = net([], issue, surface_inputs=history,
+                     surface_mask=torch.zeros_like(history, dtype=torch.bool), horizon_hours=0)
+
+    raw = frame.profiles.numpy()
+    raw_mask = frame.profile_variable_mask.numpy()
+    np.testing.assert_allclose(raw[:, :, 4], np.broadcast_to(phi, raw[:, :, 4].shape),
+                               rtol=0, atol=.2)
+    _, issued, _ = apply_forecast_physics(raw, raw_mask, grid, elevation)
+    below = [PRESSURE_HPA.index(level) for level in (1000, 850)]
+    above = PRESSURE_HPA.index(700)
+    assert raw_mask[:, below, :5].all()
+    assert not issued[:, below].any()
+    assert issued[:, above, :5].all()
