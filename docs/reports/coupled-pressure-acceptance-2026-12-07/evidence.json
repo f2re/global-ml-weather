@@ -1,0 +1,314 @@
+{
+  "task_id": "SCI-PREFLIGHT-20261207",
+  "scientific_acceptance": false,
+  "forecast_skill": "unverified",
+  "profile_issuance_analytic_check": "pass",
+  "compute_host": "user@10.7.88.11",
+  "hostname": "astra-50",
+  "revision": "fa07a255af005d6ec703f2f4b08a37b1df1c6d37",
+  "validated_transfer": {
+    "17e73eb9eb891955b1d23ec2fa5e5b14ec64b27c": "3039a96b92277d52156b67359e38437a1016bf1781e53dfc30e4a14901bc6e87",
+    "fa07a255af005d6ec703f2f4b08a37b1df1c6d37": "b6372bbe81d5e5b0801d5850d421187bcae299a408772f12cd57715d12109583"
+  },
+  "device_context": "Python 3.10.20, torch 2.7.1+cu118; CUDA detected",
+  "environment": "/home/user/global-weather-scientific-preflight-final.9idRSiuc/lab-venv",
+  "preflight": {
+    "status": "blocked",
+    "passport_sha256": "fab3059299b30202505a21ff670c0deb4d308f79b22654e67162b82086572a28",
+    "blockers": [
+      "approval.principal: required",
+      "checkpoint_sha256: expected SHA256",
+      "config_sha256: expected SHA256",
+      "normalization_sha256: expected SHA256",
+      "data_manifest_sha256: expected SHA256",
+      "lineage_manifest_sha256: expected SHA256",
+      "control_artifacts.joint-physical.checkpoint_sha256: expected SHA256",
+      "control_artifacts.joint-physical.config_sha256: expected SHA256",
+      "control_artifacts.joint-physical.normalization_sha256: expected SHA256",
+      "control_artifacts.climatology.artifact_sha256: expected SHA256",
+      "control_artifacts.climatology.policy_sha256: expected SHA256",
+      "control_artifacts.persistence.policy_sha256: expected SHA256",
+      "control_artifacts.coupled_without_bridge.policy_sha256: expected SHA256",
+      "scoring_support.target_manifest_sha256: expected SHA256",
+      "scoring_support.station_admission_manifest_sha256: expected SHA256",
+      "scoring_support.scoring_protocol_sha256: expected SHA256",
+      "scoring_support.surface_pressure_manifest_sha256: expected SHA256",
+      "git_sha: expected full Git SHA",
+      "data_sources: specify a nonempty list",
+      "thresholds.extreme_event_metrics: specify a nonempty list",
+      "seed: expected nonnegative integer",
+      "splits.train: expected a nonempty list of UTC intervals",
+      "splits.validation: expected a nonempty list of UTC intervals",
+      "splits.test: expected a nonempty list of UTC intervals",
+      "test_issue_periods: expected a nonempty list of UTC intervals",
+      "scoring_support.arrival_time_basis: expected receipts or declared latency",
+      "resources.gpu_count: expected positive integer",
+      "resources.wall_seconds_limit: expected positive integer",
+      "thresholds.minimum_episodes: expected positive integer",
+      "resources.vram_gib: expected positive finite value",
+      "resources.gpu_hours_limit: expected positive finite value",
+      "thresholds.cycle_latency_seconds: limit must fit the 3-hour cycle",
+      "thresholds.availability: expected fraction in (0, 1]",
+      "thresholds.minimum_issuance_coverage: expected fraction in (0, 1]",
+      "thresholds.skill_climatology: the superiority hypothesis requires skill in (0, 1]",
+      "thresholds.skill_persistence: the superiority hypothesis requires skill in (0, 1]",
+      "thresholds.skill_joint_physical: the superiority hypothesis requires skill in (0, 1]",
+      "thresholds.skill_without_bridge: the superiority hypothesis requires skill in (0, 1]",
+      "approval.authorized: preregistration requires explicit approval"
+    ],
+    "execution_authorized": false,
+    "scientific_acceptance": false
+  },
+  "full_suite_summary": "1006 passed, 20 skipped, 4 warnings, 2 subtests passed in 213.69s (0:03:33)",
+  "analytic_probe": {
+    "cwd": "/home/user/global-weather-pressure-final.LCreojSz/code",
+    "start_utc": "2026-12-07T16:08:03Z",
+    "end_utc": "2026-12-07T16:08:06Z",
+    "command": "PYTHONPATH=. OMP_NUM_THREADS=1 python -B - (analytic fixture in tests/test_coupled.py)",
+    "exit": 0,
+    "sha256": "e20494ac911b49d0d5e342bff4c4b3f7c4024aaf72ba47a169fc3350cba37833",
+    "result": {
+      "data_kind": "synthetic_analytic_column",
+      "seed": 0,
+      "terrain_m": 2000,
+      "results": [
+        {
+          "pressure_support_hpa": 800,
+          "emitted_at_hpa": {
+            "1000": false,
+            "850": false,
+            "800": true,
+            "700": true
+          },
+          "geopotential_850_m2_s2": 8737.6953125,
+          "pressure_snapshot_sha256": "2a5890684b940c7451746296a8acfbef79f32935f34c34cd6278351e51d0236f"
+        },
+        {
+          "pressure_support_hpa": 800,
+          "emitted_at_hpa": {
+            "1000": false,
+            "850": false,
+            "800": true,
+            "700": true
+          },
+          "geopotential_850_m2_s2": 14737.6943359375,
+          "pressure_snapshot_sha256": "2a5890684b940c7451746296a8acfbef79f32935f34c34cd6278351e51d0236f"
+        },
+        {
+          "pressure_support_hpa": 800,
+          "emitted_at_hpa": {
+            "1000": false,
+            "850": false,
+            "800": true,
+            "700": true
+          },
+          "geopotential_850_m2_s2": 20737.693359375,
+          "pressure_snapshot_sha256": "2a5890684b940c7451746296a8acfbef79f32935f34c34cd6278351e51d0236f"
+        }
+      ],
+      "no_support_profile_cells": 0
+    }
+  },
+  "checks": [
+    {
+      "cwd": "/home/user/global-weather-pressure-acceptance.x26MPWBi/code",
+      "start": "2026-12-07T16:05:35Z",
+      "limit_seconds": 120,
+      "expected": 0,
+      "command": "/home/user/global-weather-scientific-preflight-final.9idRSiuc/lab-venv/bin/python -m pytest -q -rs tests/test_ecosystem.py tests/test_agent_contracts.py tests/test_pipeline.py tests/test_reference_assets.py",
+      "end": "2026-12-07T16:06:02Z",
+      "exit": 0,
+      "log": "outputs/scientific-acceptance-agent-runs/pressure-followup/evidence/compatibility.log",
+      "sha256": "132afbd69caf5d9f17446edaa057c42b26c19551aa2d7d87e0f01161e52b0641",
+      "revision": "17e73eb9eb891955b1d23ec2fa5e5b14ec64b27c"
+    },
+    {
+      "cwd": "/home/user/global-weather-pressure-acceptance.x26MPWBi/code",
+      "start": "2026-12-07T16:06:02Z",
+      "limit_seconds": 120,
+      "expected": 0,
+      "command": "/home/user/global-weather-scientific-preflight-final.9idRSiuc/lab-venv/bin/python -m global_weather.cli train-smoke --optimizer-steps 2 --horizon-hours 72 --output /home/user/global-weather-pressure-acceptance.x26MPWBi/baseline-check",
+      "end": "2026-12-07T16:06:06Z",
+      "exit": 0,
+      "log": "outputs/scientific-acceptance-agent-runs/pressure-followup/evidence/baseline.log",
+      "sha256": "aeda7dbf66695f3caaae9151144d7aa71788ae5b698e4334a9db9252e16bffd7",
+      "revision": "17e73eb9eb891955b1d23ec2fa5e5b14ec64b27c"
+    },
+    {
+      "cwd": "/home/user/global-weather-pressure-acceptance.x26MPWBi/code",
+      "start": "2026-12-07T16:06:06Z",
+      "limit_seconds": 120,
+      "expected": 0,
+      "command": "/home/user/global-weather-scientific-preflight-final.9idRSiuc/lab-venv/bin/python -m global_weather.adaptive_cli --horizon-hours 72 --output /home/user/global-weather-pressure-acceptance.x26MPWBi/adaptive-check",
+      "end": "2026-12-07T16:06:10Z",
+      "exit": 0,
+      "log": "outputs/scientific-acceptance-agent-runs/pressure-followup/evidence/adaptive.log",
+      "sha256": "0f44c06b0dd7cc5131dd41f873e0b61954881172f6282665ac2c499fa85878e8",
+      "revision": "17e73eb9eb891955b1d23ec2fa5e5b14ec64b27c"
+    },
+    {
+      "cwd": "/home/user/global-weather-pressure-acceptance.x26MPWBi/code",
+      "start": "2026-12-07T16:06:10Z",
+      "limit_seconds": 120,
+      "expected": 0,
+      "command": "/home/user/global-weather-scientific-preflight-final.9idRSiuc/lab-venv/bin/python -m global_weather.multimodal selftest --output /home/user/global-weather-pressure-acceptance.x26MPWBi/multimodal-check",
+      "end": "2026-12-07T16:06:13Z",
+      "exit": 0,
+      "log": "outputs/scientific-acceptance-agent-runs/pressure-followup/evidence/multimodal.log",
+      "sha256": "8f39683bf7716067ca3595768565bee9032a70696c8ab3dc780f6a6592862e73",
+      "revision": "17e73eb9eb891955b1d23ec2fa5e5b14ec64b27c"
+    },
+    {
+      "cwd": "/home/user/global-weather-pressure-acceptance.x26MPWBi/code",
+      "start": "2026-12-07T16:06:13Z",
+      "limit_seconds": 120,
+      "expected": 0,
+      "command": "/home/user/global-weather-scientific-preflight-final.9idRSiuc/lab-venv/bin/python scripts/pipeline-test.py",
+      "end": "2026-12-07T16:06:22Z",
+      "exit": 0,
+      "log": "outputs/scientific-acceptance-agent-runs/pressure-followup/evidence/pipeline.log",
+      "sha256": "a22ec4a3e3c6d89197f622be189db3c8a407722ab50e44837f6a9e5a883ac6c5",
+      "revision": "17e73eb9eb891955b1d23ec2fa5e5b14ec64b27c"
+    },
+    {
+      "cwd": "/home/user/global-weather-pressure-final.LCreojSz/code",
+      "start": "2026-12-07T16:07:15Z",
+      "limit_seconds": 120,
+      "expected": 0,
+      "command": "/home/user/global-weather-scientific-preflight-final.9idRSiuc/lab-venv/bin/python -m pytest -q tests/test_coupled.py tests/test_joint_forecast_physics.py tests/test_joint_observation_model.py tests/test_scientific_preflight.py",
+      "end": "2026-12-07T16:07:20Z",
+      "exit": 0,
+      "log": "outputs/scientific-acceptance-agent-runs/pressure-final/evidence/focused.log",
+      "sha256": "9a79d1779190fca133046caa00c223b5f6804f80891b450cb19e29d9cc137b3a",
+      "revision": "fa07a255af005d6ec703f2f4b08a37b1df1c6d37"
+    },
+    {
+      "cwd": "/home/user/global-weather-pressure-final.LCreojSz/code",
+      "start": "2026-12-07T16:07:20Z",
+      "limit_seconds": 30,
+      "expected": 0,
+      "command": "/home/user/global-weather-scientific-preflight-final.9idRSiuc/lab-venv/bin/python scripts/check_docs.py --strict",
+      "end": "2026-12-07T16:07:21Z",
+      "exit": 0,
+      "log": "outputs/scientific-acceptance-agent-runs/pressure-final/evidence/docs.log",
+      "sha256": "1ecf1ecad3496c9ed283608807eeb17f4d296886f84ef4a1db00686bb600be88",
+      "revision": "fa07a255af005d6ec703f2f4b08a37b1df1c6d37"
+    },
+    {
+      "cwd": "/home/user/global-weather-pressure-final.LCreojSz/code",
+      "start": "2026-12-07T16:07:21Z",
+      "limit_seconds": 30,
+      "expected": 2,
+      "command": "/home/user/global-weather-scientific-preflight-final.9idRSiuc/lab-venv/bin/python -m scripts.project_standard check-acceptance experiments/coupled-blind-72h-20261207.json",
+      "end": "2026-12-07T16:07:21Z",
+      "exit": 2,
+      "log": "outputs/scientific-acceptance-agent-runs/pressure-final/evidence/passport.log",
+      "sha256": "7215ec81d383c3c8a2b66afabef6e50a38b049f2d08e7a7a7ef2752002b3808a",
+      "revision": "fa07a255af005d6ec703f2f4b08a37b1df1c6d37"
+    },
+    {
+      "cwd": "/home/user/global-weather-pressure-final.LCreojSz/code",
+      "start": "2026-12-07T16:07:21Z",
+      "limit_seconds": 540,
+      "expected": 0,
+      "command": "/home/user/global-weather-scientific-preflight-final.9idRSiuc/lab-venv/bin/python -m pytest -q -rs",
+      "end": "2026-12-07T16:10:56Z",
+      "exit": 0,
+      "log": "outputs/scientific-acceptance-agent-runs/pressure-final/evidence/full.log",
+      "sha256": "4743bc281819240c87ffe7f0a00af71266b6b22c32f1f17797ce69e0d79f17b7",
+      "revision": "fa07a255af005d6ec703f2f4b08a37b1df1c6d37"
+    }
+  ],
+  "inventory": {
+    "sha256": "412001beb65e110d61b7116eba17c0912c5855bb83d62197f9f934906e4f5461",
+    "entries": [
+      {
+        "file": "/home/user/global-weather-coupled-batch-613b306/snapshot/forecasts/manifest.json",
+        "sha256": "bd2243cf9295526309d76abf567d52ad2b9b1b2aea1ba43c011e90ea972454b9",
+        "architecture": "joint-measured-coupled-trend-v1",
+        "experiment_role": null,
+        "schema": null,
+        "boundaries": null,
+        "used_independent_test": null,
+        "declares_pressure_support": false
+      },
+      {
+        "file": "/home/user/global-weather-coupled-batch-613b306/comparison/forecasts/manifest.json",
+        "sha256": "bd2243cf9295526309d76abf567d52ad2b9b1b2aea1ba43c011e90ea972454b9",
+        "architecture": "joint-measured-coupled-trend-v1",
+        "experiment_role": null,
+        "schema": null,
+        "boundaries": null,
+        "used_independent_test": null,
+        "declares_pressure_support": false
+      },
+      {
+        "file": "/home/user/global-weather-coupled-trend-75aa90d/snapshot/forecasts/manifest.json",
+        "sha256": "d651e5050943f4f9c5c780839b714e0ec61c1a7fc21033ca00b71fb44a0af7c6",
+        "architecture": "joint-measured-coupled-trend-v1",
+        "experiment_role": null,
+        "schema": null,
+        "boundaries": null,
+        "used_independent_test": null,
+        "declares_pressure_support": false
+      },
+      {
+        "file": "/home/user/global-ml-weather/data/mesh13-inputs/joint_dataset/dataset.json",
+        "sha256": "d0ba3f1e9e0f37bf62ab20882c52490259e5c32ae7afca8beb2ac47dceee5b38",
+        "architecture": null,
+        "experiment_role": null,
+        "schema": "joint-measured-observation-windows-1",
+        "boundaries": {
+          "train": [
+            "2023-01-01T00:00:00+00:00",
+            "2025-01-01T00:00:00+00:00"
+          ],
+          "validation": [
+            "2025-01-01T00:00:00+00:00",
+            "2026-01-01T00:00:00+00:00"
+          ],
+          "test": [
+            "2026-01-01T00:00:00+00:00",
+            "2026-10-01T00:00:00+00:00"
+          ]
+        },
+        "used_independent_test": null,
+        "declares_pressure_support": false
+      },
+      {
+        "file": "/home/user/global-ml-weather/data/mesh4-balanced-igra/joint_dataset/dataset.json",
+        "sha256": "44a7ac9162e9dece647d3ae44a08ec168162e00d6d8b27797a4686f0b44fb7a6",
+        "architecture": null,
+        "experiment_role": null,
+        "schema": "joint-measured-observation-windows-1",
+        "boundaries": {
+          "train": [
+            "2023-01-01T00:00:00+00:00",
+            "2025-01-01T00:00:00+00:00"
+          ],
+          "validation": [
+            "2025-01-01T00:00:00+00:00",
+            "2026-01-01T00:00:00+00:00"
+          ],
+          "test": [
+            "2026-01-01T00:00:00+00:00",
+            "2026-10-01T00:00:00+00:00"
+          ]
+        },
+        "used_independent_test": null,
+        "declares_pressure_support": false
+      }
+    ]
+  },
+  "review": {
+    "task": "/root/pressure_review",
+    "revision": "fa07a255af005d6ec703f2f4b08a37b1df1c6d37",
+    "status": "pass_for_analytic_issuance_and_snapshot",
+    "remaining": "Independent qualification and provenance of the pressure source are unverified."
+  },
+  "provider_config": {
+    "sha256": "a7603a19b077b9548b8b47d9e41c47196d800741b96c6978ff372ec0e8db0aab",
+    "arktika-worker_sha": "4d744570653ac60c8fd059d10e617c3806a6bafc",
+    "satdump_release_1_2_2_sha": "394431e11d9fffe1a73d3e0670fb023ad7562241"
+  }
+}
