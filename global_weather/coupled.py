@@ -70,20 +70,35 @@ class SurfacePressureBoundary:
     support: np.ndarray
 
     def snapshot(self, issue, grid, terrain_fingerprint, shape):
-        if utc(self.issue_time) != issue or utc(self.input_cutoff) > issue:
+        cutoff = utc(self.input_cutoff)
+        if utc(self.issue_time) != issue or cutoff > issue:
             raise ValueError("Surface pressure boundary must match the issue and its causal cutoff.")
         if self.grid_fingerprint != grid or self.terrain_fingerprint != terrain_fingerprint:
             raise ValueError("Surface pressure boundary must match the forecast grid and terrain.")
         if not _is_sha256(self.artifact_sha256):
             raise ValueError("Surface pressure boundary requires an artifact SHA256.")
-        values, support = np.array(self.lower_bound_pa), np.array(self.support)
-        if (values.shape != shape or values.dtype.kind not in "fiu"
+        values = np.array(self.lower_bound_pa, order="C")
+        support = np.array(self.support, order="C")
+        if (values.shape != shape or values.dtype.kind not in "fiu" or values.dtype.itemsize > 8
                 or support.shape != shape or support.dtype != np.bool_):
             raise ValueError("Surface pressure boundary needs numeric Pa and boolean support by lead and cell.")
-        admitted = values[support]
-        if not np.isfinite(admitted).all() or (admitted <= 0).any():
+        if (support & (~np.isfinite(values) | (values <= 0))).any():
             raise ValueError("Supported surface pressure lower bounds must be finite and positive.")
-        return values, support
+        values[~support] = 0
+        values = values.astype(values.dtype.newbyteorder("<"), copy=False)
+        header = digest({
+            "schema": "surface-pressure-boundary-snapshot-v1",
+            "issue_utc": issue.isoformat(),
+            "input_cutoff_utc": cutoff.isoformat(),
+            "grid_fingerprint": grid,
+            "terrain_fingerprint": terrain_fingerprint,
+            "array_shape": shape,
+            "pressure_dtype": values.dtype.str,
+        })
+        snapshot_hash = hashlib.sha256(header.encode("ascii"))
+        snapshot_hash.update(memoryview(values).cast("B"))
+        snapshot_hash.update(memoryview(support).cast("B"))
+        return values, support, snapshot_hash.hexdigest()
 
 
 class LatentToPressureBridge(nn.Module):
@@ -316,10 +331,12 @@ class CoupledAnalysisForecastModel(nn.Module):
         levels_pa = np.asarray(PRESSURE_HPA) * 100
         if surface_pressure is None:
             bounds_pa, support = np.broadcast_to(0, shape), np.broadcast_to(False, shape)
+            artifact_sha256 = snapshot_sha256 = None
         else:
-            bounds_pa, support = surface_pressure.snapshot(
+            bounds_pa, support, snapshot_sha256 = surface_pressure.snapshot(
                 utc(analysed.valid_time), self.grid_fingerprint, terrain_fingerprint, shape,
             )
+            artifact_sha256 = surface_pressure.artifact_sha256
         for index, frame in enumerate(self._forecast_frames(analysed, horizon_hours)):
             pressure_support = support[index, :, None] & (levels_pa <= bounds_pa[index, :, None])
             # Decoder masks can be expanded views with a shared cell stride.
@@ -340,7 +357,8 @@ class CoupledAnalysisForecastModel(nn.Module):
                 frame.native_variable_mask = frame.native_variable_mask.cpu()
             diagnostics.update(
                 static_fingerprint=terrain_fingerprint,
-                surface_pressure_boundary_sha256=surface_pressure.artifact_sha256 if surface_pressure else None,
+                surface_pressure_artifact_sha256=artifact_sha256,
+                surface_pressure_snapshot_sha256=snapshot_sha256,
                 surface_pressure_supported_cells=int(support[index].sum()),
                 scientific_acceptance=False,
             )

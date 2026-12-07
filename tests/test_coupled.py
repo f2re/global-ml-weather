@@ -200,7 +200,7 @@ def test_coupled_issuance_streams_leads_and_leaves_training_profiles_unmasked():
         assert torch.isnan(frame.profiles[0, levels[:2], 0]).all()
         assert diagnostics["target_mask_modified"] is False
         assert diagnostics["static_fingerprint"] == "a" * 64
-        assert diagnostics["surface_pressure_boundary_sha256"] == boundary.artifact_sha256
+        assert diagnostics["surface_pressure_artifact_sha256"] == boundary.artifact_sha256
         assert diagnostics["surface_pressure_supported_cells"] == net.forecast_model.grid.n_cells
         assert diagnostics["scientific_acceptance"] is False
     assert raw[0].profile_variable_mask[..., 0].all()
@@ -260,7 +260,7 @@ def test_pressure_support_is_frozen_per_issue_and_missing_cells_do_not_issue():
     boundary.lower_bound_pa[1, -1] = np.nan
     boundary.support[1, -1] = False
     stream = net.issue_forecast_from_analysis(analysed, horizon_hours=3, surface_pressure=boundary)
-    now, _ = next(stream)
+    now, first_metadata = next(stream)
     boundary.lower_bound_pa[1, 0] = 70000
     boundary.support[1, -1] = True
     later, metadata = next(stream)
@@ -270,13 +270,14 @@ def test_pressure_support_is_frozen_per_issue_and_missing_cells_do_not_issue():
     assert not later.profile_variable_mask[-1].any()
     assert torch.isnan(later.profiles[-1]).all()
     assert metadata["surface_pressure_supported_cells"] == net.forecast_model.grid.n_cells - 1
+    assert metadata["surface_pressure_snapshot_sha256"] == first_metadata["surface_pressure_snapshot_sha256"]
 
     no_boundary, metadata = next(net.issue_forecast_from_analysis(analysed, horizon_hours=0))
     assert not no_boundary.profile_variable_mask.any()
     assert torch.isnan(no_boundary.profiles).all()
     assert torch.equal(no_boundary.native_physical, now.native_physical)
     assert metadata["surface_pressure_supported_cells"] == 0
-    assert metadata["surface_pressure_boundary_sha256"] is None
+    assert metadata["surface_pressure_artifact_sha256"] is None
 
 
 @pytest.mark.parametrize(("field", "invalid", "match"), [
@@ -296,3 +297,26 @@ def test_pressure_boundary_rejects_inconsistent_input_before_emitting(field, inv
     boundary = replace(surface_boundary(net, issue), **{field: invalid})
     with pytest.raises(ValueError, match=match):
         next(net.issue_forecast_from_analysis(analysed, horizon_hours=0, surface_pressure=boundary))
+
+
+def test_pressure_snapshot_hash_identifies_values_and_support_independently_of_artifact_claim():
+    net = coupled()
+    issue = utc("2024-06-01T00:00:00Z")
+    analysed = net.analysis_state(issue, None, None)
+    boundary = surface_boundary(net, issue)
+
+    def identity():
+        _, metadata = next(net.issue_forecast_from_analysis(analysed, horizon_hours=0, surface_pressure=boundary))
+        assert metadata["surface_pressure_artifact_sha256"] == boundary.artifact_sha256
+        return metadata["surface_pressure_snapshot_sha256"]
+
+    base = identity()
+    boundary.lower_bound_pa[0, 0] = 85000
+    assert identity() != base
+    boundary.support[0, 0] = False
+    unavailable = identity()
+    boundary.support[0, 0] = True
+    assert identity() != unavailable
+    boundary.support[0, 0] = False
+    boundary.lower_bound_pa[0, 0] = np.nan
+    assert identity() == unavailable
