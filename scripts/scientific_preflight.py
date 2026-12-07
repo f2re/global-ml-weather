@@ -26,6 +26,7 @@ DIGEST_FIELDS = (
     "scoring_support.target_manifest_sha256",
     "scoring_support.station_admission_manifest_sha256",
     "scoring_support.scoring_protocol_sha256",
+    "scoring_support.surface_pressure_manifest_sha256",
 )
 
 

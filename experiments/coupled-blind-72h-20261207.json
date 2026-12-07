@@ -90,7 +90,8 @@
     "uncertainty_unit": "погодный эпизод",
     "station_admission_manifest_sha256": "",
     "scoring_protocol_sha256": "",
-    "arrival_time_basis": ""
+    "arrival_time_basis": "",
+    "surface_pressure_manifest_sha256": ""
   },
   "test_issue_periods": [],
   "data_manifest_sha256": "",

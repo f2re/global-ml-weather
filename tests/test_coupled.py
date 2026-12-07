@@ -1,3 +1,4 @@
+from dataclasses import replace
 from datetime import timedelta
 from types import SimpleNamespace
 
@@ -6,7 +7,9 @@ import pytest
 import torch
 from torch import nn
 
-from global_weather.coupled import CoupledAnalysisForecastModel, LatentToPressureBridge
+from global_weather.coupled import (
+    CoupledAnalysisForecastModel, LatentToPressureBridge, SurfacePressureBoundary,
+)
 from global_weather.grid import build_grid
 from global_weather.joint_observation_model import JointObservationModel
 from global_weather.observations import utc
@@ -103,6 +106,16 @@ def coupled(*, norm_source="synthetic-column", scale=1.0, climate=None, terrain=
     return CoupledAnalysisForecastModel(AnalysisFixture(grid), model)
 
 
+def surface_boundary(net, issue, *, horizon_hours=0):
+    values = np.full((horizon_hours // 3 + 1, net.forecast_model.grid.n_cells), 80000.0)
+    values[:, -1] = 102000
+    return SurfacePressureBoundary(
+        issue_time=issue, input_cutoff=issue, grid_fingerprint=net.grid_fingerprint,
+        terrain_fingerprint=net.forecast_model.static_fingerprint, artifact_sha256="b" * 64,
+        lower_bound_pa=values, support=np.ones_like(values, dtype=bool),
+    )
+
+
 @pytest.mark.parametrize("difference", ["profile_provenance", "station_scales", "station_split", "climatology"])
 def test_coupled_checkpoint_identity_rejects_input_drift(difference):
     climate = SimpleNamespace(fingerprint="b" * 64)
@@ -171,7 +184,8 @@ def test_coupled_issuance_streams_leads_and_leaves_training_profiles_unmasked():
     assert not raw[0].profile_variable_mask[..., 5].any()
 
     levels = [PRESSURE_HPA.index(value) for value in [1000, 850, 700]]
-    emitted = net.issue_forecast_from_analysis(analysed, horizon_hours=6)
+    boundary = surface_boundary(net, issue, horizon_hours=6)
+    emitted = net.issue_forecast_from_analysis(analysed, horizon_hours=6, surface_pressure=boundary)
     assert torch.is_grad_enabled()
     first_frame, first_diagnostics = next(emitted)
     assert torch.is_grad_enabled()
@@ -186,6 +200,8 @@ def test_coupled_issuance_streams_leads_and_leaves_training_profiles_unmasked():
         assert torch.isnan(frame.profiles[0, levels[:2], 0]).all()
         assert diagnostics["target_mask_modified"] is False
         assert diagnostics["static_fingerprint"] == "a" * 64
+        assert diagnostics["surface_pressure_boundary_sha256"] == boundary.artifact_sha256
+        assert diagnostics["surface_pressure_supported_cells"] == net.forecast_model.grid.n_cells
         assert diagnostics["scientific_acceptance"] is False
     assert raw[0].profile_variable_mask[..., 0].all()
 
@@ -212,8 +228,71 @@ def test_coupled_issues_from_real_multimodal_cold_start_on_synthetic_inputs():
     net = CoupledAnalysisForecastModel(analysis, forecast).eval()
     with torch.inference_mode():
         analysed = net.analysis_state(observations, torch.zeros(12), torch.zeros(12))
-        issued = list(net.issue_forecast_from_analysis(analysed, horizon_hours=72))
+        boundary = surface_boundary(net, observations.issue_time, horizon_hours=72)
+        issued = list(net.issue_forecast_from_analysis(analysed, surface_pressure=boundary))
     assert analysed.evidence
     assert [frame.lead_hours for frame, _ in issued] == list(range(0, 73, 3))
     assert all(frame.valid_time == observations.issue_time + timedelta(hours=frame.lead_hours)
                for frame, _ in issued)
+
+
+@pytest.mark.parametrize("bias", [-0.6, 0.0, 0.6])
+def test_pressure_support_does_not_follow_absolute_geopotential_shift(bias):
+    net = coupled()
+    issue = utc("2024-06-01T00:00:00Z")
+    analysed = net.analysis_state(issue, None, None)
+    boundary = surface_boundary(net, issue)
+    with torch.no_grad():
+        net.forecast_model.head.bias[4] += bias
+
+    frame, _ = next(net.issue_forecast_from_analysis(analysed, horizon_hours=0, surface_pressure=boundary))
+    levels = [PRESSURE_HPA.index(value) for value in (1000, 850, 800, 700)]
+    assert frame.profile_variable_mask[0, levels, 0].tolist() == [False, False, True, True]
+    assert torch.isnan(frame.profiles[0, levels[:2]]).all()
+
+
+def test_pressure_support_is_frozen_per_issue_and_missing_cells_do_not_issue():
+    net = coupled()
+    issue = utc("2024-06-01T00:00:00Z")
+    analysed = net.analysis_state(issue, None, None)
+    boundary = surface_boundary(net, issue, horizon_hours=3)
+    boundary.lower_bound_pa[1, 0] = 85000
+    boundary.lower_bound_pa[1, -1] = np.nan
+    boundary.support[1, -1] = False
+    stream = net.issue_forecast_from_analysis(analysed, horizon_hours=3, surface_pressure=boundary)
+    now, _ = next(stream)
+    boundary.lower_bound_pa[1, 0] = 70000
+    boundary.support[1, -1] = True
+    later, metadata = next(stream)
+    i850 = PRESSURE_HPA.index(850)
+    assert not now.profile_variable_mask[0, i850, 0]
+    assert later.profile_variable_mask[0, i850, 0]
+    assert not later.profile_variable_mask[-1].any()
+    assert torch.isnan(later.profiles[-1]).all()
+    assert metadata["surface_pressure_supported_cells"] == net.forecast_model.grid.n_cells - 1
+
+    no_boundary, metadata = next(net.issue_forecast_from_analysis(analysed, horizon_hours=0))
+    assert not no_boundary.profile_variable_mask.any()
+    assert torch.isnan(no_boundary.profiles).all()
+    assert torch.equal(no_boundary.native_physical, now.native_physical)
+    assert metadata["surface_pressure_supported_cells"] == 0
+    assert metadata["surface_pressure_boundary_sha256"] is None
+
+
+@pytest.mark.parametrize(("field", "invalid", "match"), [
+    ("input_cutoff", "2024-06-01T03:00:00Z", "causal cutoff"),
+    ("issue_time", "2024-05-31T21:00:00Z", "causal cutoff"),
+    ("grid_fingerprint", "foreign-grid", "grid and terrain"),
+    ("terrain_fingerprint", "foreign-terrain", "grid and terrain"),
+    ("artifact_sha256", "unhashed", "artifact SHA256"),
+    ("support", np.ones((1, 12), dtype=np.int32), "boolean support"),
+    ("lower_bound_pa", np.full((1, 12), np.nan), "finite and positive"),
+    ("lower_bound_pa", np.full((2, 12), 80000), "by lead and cell"),
+])
+def test_pressure_boundary_rejects_inconsistent_input_before_emitting(field, invalid, match):
+    net = coupled()
+    issue = utc("2024-06-01T00:00:00Z")
+    analysed = net.analysis_state(issue, None, None)
+    boundary = replace(surface_boundary(net, issue), **{field: invalid})
+    with pytest.raises(ValueError, match=match):
+        next(net.issue_forecast_from_analysis(analysed, horizon_hours=0, surface_pressure=boundary))

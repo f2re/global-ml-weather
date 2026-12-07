@@ -276,13 +276,16 @@ def _common_support_budget(profiles, mask, grid, pressure):
 
 
 def apply_forecast_physics(profiles, profile_mask, grid, elevation_m, *, copy=None,
-                           edge_chunk=DEFAULT_EDGE_CHUNK, level_chunk=DEFAULT_LEVEL_CHUNK):
+                           pressure_support=None, edge_chunk=DEFAULT_EDGE_CHUNK,
+                           level_chunk=DEFAULT_LEVEL_CHUNK):
     """Apply issuance physics and return auditable diagnostics.
 
     Small-grid callers retain value semantics by default. Mesh8 defaults to
     in-place processing because inference has just created disposable stacked
     arrays and duplicating the profile tensor costs more than a gigabyte.
     Explicit ``copy=True/False`` always overrides this policy.
+    A supplied pressure support mask is authoritative for issuance.
+    With no mask, historical joint products use the geometric diagnostic.
     """
     profiles = np.asarray(profiles, dtype=np.float32)
     mask = np.asarray(profile_mask, dtype=bool)
@@ -296,10 +299,19 @@ def apply_forecast_physics(profiles, profile_mask, grid, elevation_m, *, copy=No
     if (profiles.shape != mask.shape or profiles.shape[-3:] != (grid.n_cells, 37, 6)
             or elevation.shape != (grid.n_cells,) or not np.isfinite(elevation).all()):
         raise ValueError('Need profiles (...,cell,37,6), masks and finite terrain metres.')
+    if pressure_support is not None:
+        pressure_support = np.asarray(pressure_support)
+        if pressure_support.shape != mask.shape[:-1] or pressure_support.dtype != np.bool_:
+            raise ValueError('Pressure issuance support must be boolean (...,cell,37).')
     mask &= np.isfinite(profiles)
     pressure = np.asarray(PRESSURE_HPA, np.float64)*100
-    # Product geometry mask only; training target masks remain untouched.
-    above_terrain = mask[..., 4] & (profiles[..., 4] >= G0*elevation[:, None])
+    # Product support only. Training target masks remain independent.
+    if pressure_support is None:
+        above_terrain = mask[..., 4] & (profiles[..., 4] >= G0*elevation[:, None])
+        issuance_rule = 'predicted geopotential >= g0 * independent land-aware point DEM height'
+    else:
+        above_terrain = pressure_support
+        issuance_rule = 'isobaric pressure <= supported surface pressure lower bound'
     wind_support = mask[..., 2] & mask[..., 3] & above_terrain
     divergence, divergence_mask = spherical_wind_divergence(
         profiles[..., 2], profiles[..., 3], wind_support, grid,
@@ -324,9 +336,9 @@ def apply_forecast_physics(profiles, profile_mask, grid, elevation_m, *, copy=No
         'omega_equation': 'div_h(V) + d(omega)/dp = 0',
         'omega_boundary': 'omega(p=100 Pa)=0 imposed; no lower boundary or mass correction',
         'omega_discretization': flux_geometry+' shared-edge flux; parallel-transported pair winds; vertical trapezoid',
-        'omega_support': 'both wind components and geometric support at every adjacent cell and top-to-level path',
+        'omega_support': 'both wind components and issuance support at every adjacent cell and top-to-level path',
         'edge_chunk': edge_chunk, 'pressure_level_chunk': level_chunk,
-        'issuance_mask': 'predicted geopotential >= g0 * independent land-aware point DEM height',
+        'issuance_mask': issuance_rule,
         'target_mask_modified': False,
         'hydrostatic_residual': hydrostatic,
         'continuity_residual': continuity,
@@ -337,9 +349,10 @@ def apply_forecast_physics(profiles, profile_mask, grid, elevation_m, *, copy=No
                         'finite-volume interpolation has truncation error',
                         'mesh8 uses barycentric rather than exact Voronoi control boundaries',
                         'imposed top boundary and absent lower mass correction may bias omega',
-                        'budget integrals use common pressure-level support and do not establish exact conservation',
-                        'geopotential/geometric DEM datum approximation'],
+                        'budget integrals use common pressure-level support and do not establish exact conservation'],
     }
+    if pressure_support is None:
+        metadata['limitations'].append('geopotential/geometric DEM datum approximation')
     return profiles, mask, metadata
 
 

@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from datetime import datetime
 import hashlib
 
+import numpy as np
 import torch
 from torch import nn
 
@@ -19,6 +20,7 @@ from .joint_forecast_physics import apply_forecast_physics
 from .model import ForecastFrame
 from .observations import utc
 from .pipeline.io import digest
+from .vertical import PRESSURE_HPA
 
 ARCHITECTURE = "coupled-multimodal-hydrostatic-v1"
 CHECKPOINT_SCHEMA = 2
@@ -49,6 +51,39 @@ class CoupledAnalysisState:
     valid_time: datetime
     evidence: tuple
     analysis_schema: dict
+
+
+@dataclass(frozen=True)
+class SurfacePressureBoundary:
+    """Frozen lower bounds in Pa on the attached forecast grid and terrain.
+
+    Rows correspond to +0, +3, … hours. The producer must use an autonomous
+    forecast with inputs available by the issue time. Missing bounds are masked.
+    """
+
+    issue_time: datetime
+    input_cutoff: datetime
+    grid_fingerprint: str
+    terrain_fingerprint: str
+    artifact_sha256: str
+    lower_bound_pa: np.ndarray
+    support: np.ndarray
+
+    def snapshot(self, issue, grid, terrain_fingerprint, shape):
+        if utc(self.issue_time) != issue or utc(self.input_cutoff) > issue:
+            raise ValueError("Surface pressure boundary must match the issue and its causal cutoff.")
+        if self.grid_fingerprint != grid or self.terrain_fingerprint != terrain_fingerprint:
+            raise ValueError("Surface pressure boundary must match the forecast grid and terrain.")
+        if not _is_sha256(self.artifact_sha256):
+            raise ValueError("Surface pressure boundary requires an artifact SHA256.")
+        values, support = np.array(self.lower_bound_pa), np.array(self.support)
+        if (values.shape != shape or values.dtype.kind not in "fiu"
+                or support.shape != shape or support.dtype != np.bool_):
+            raise ValueError("Surface pressure boundary needs numeric Pa and boolean support by lead and cell.")
+        admitted = values[support]
+        if not np.isfinite(admitted).all() or (admitted <= 0).any():
+            raise ValueError("Supported surface pressure lower bounds must be finite and positive.")
+        return values, support
 
 
 class LatentToPressureBridge(nn.Module):
@@ -235,9 +270,14 @@ class CoupledAnalysisForecastModel(nn.Module):
         hidden = self.bridge(analysed.latent, base)
         return CoupledAnalysisState(hidden, issue, analysed.evidence, analysed.schema)
 
-    def _forecast_frames(self, analysed: CoupledAnalysisState, horizon_hours: int) -> Iterator[ForecastFrame]:
+    @staticmethod
+    def _forecast_leads(horizon_hours: int) -> range:
         if type(horizon_hours) is not int or not 0 <= horizon_hours <= 72 or horizon_hours % 3:
             raise ValueError("Coupled forecast horizon must be 0..72 hours in 3-hour steps.")
+        return range(0, horizon_hours + 1, 3)
+
+    def _forecast_frames(self, analysed: CoupledAnalysisState, horizon_hours: int) -> Iterator[ForecastFrame]:
+        leads = self._forecast_leads(horizon_hours)
         model = self.forecast_model
         state = analysed.hidden
         expected = (model.grid.n_cells, 37, model.hidden)
@@ -246,7 +286,7 @@ class CoupledAnalysisForecastModel(nn.Module):
         pressure = self._pressure_features()
         issue = utc(analysed.valid_time)
         yield model._decode(state, issue, 0)
-        for lead in range(3, horizon_hours + 1, 3):
+        for lead in leads[1:]:
             state = model._advance_state(state, pressure, issue, lead)
             yield model._decode(state, issue, lead)
 
@@ -257,26 +297,37 @@ class CoupledAnalysisForecastModel(nn.Module):
     @torch.inference_mode()
     def issue_forecast_from_analysis(
         self, analysed: CoupledAnalysisState, *, horizon_hours: int = 72,
+        surface_pressure: SurfacePressureBoundary | None = None,
     ) -> Iterator[tuple[ForecastFrame, dict]]:
-        """Stream CPU profile products with independent terrain and pressure continuity.
+        """Stream CPU products on independent pressure support.
 
-        Each diagnostic describes the current lead. Budget entries therefore
-        describe single-frame support. This path never masks a training target
-        or feeds issued fields back into the hidden-state rollout.
+        Unsupported cells cannot issue pressure-level fields. The station
+        readout, training targets and hidden-state rollout are independent of
+        this mask. Each diagnostic describes the current lead.
         """
+        leads = self._forecast_leads(horizon_hours)
         model = self.forecast_model
         terrain_fingerprint = getattr(model, "static_fingerprint", None)
         elevation = getattr(model, "terrain_elevation_m", None)
         if elevation is None or not _is_sha256(terrain_fingerprint):
             raise ValueError("Coupled issuance requires verified forecast terrain.")
         elevation = elevation.detach().cpu().numpy()
-        for frame in self._forecast_frames(analysed, horizon_hours):
+        shape = (len(leads), model.grid.n_cells)
+        levels_pa = np.asarray(PRESSURE_HPA) * 100
+        if surface_pressure is None:
+            bounds_pa, support = np.broadcast_to(0, shape), np.broadcast_to(False, shape)
+        else:
+            bounds_pa, support = surface_pressure.snapshot(
+                utc(analysed.valid_time), self.grid_fingerprint, terrain_fingerprint, shape,
+            )
+        for index, frame in enumerate(self._forecast_frames(analysed, horizon_hours)):
+            pressure_support = support[index, :, None] & (levels_pa <= bounds_pa[index, :, None])
             # Decoder masks can be expanded views with a shared cell stride.
             # Materialize distinct per-cell entries before in-place issuance.
             profile_mask = frame.profile_variable_mask.cpu().contiguous().numpy()
             profiles, mask, diagnostics = apply_forecast_physics(
                 frame.profiles.to(device="cpu", dtype=torch.float32).numpy(),
-                profile_mask, model.grid, elevation, copy=False,
+                profile_mask, model.grid, elevation, pressure_support=pressure_support, copy=False,
             )
             frame.profiles = torch.from_numpy(profiles)
             frame.profile_variable_mask = torch.from_numpy(mask)
@@ -287,7 +338,12 @@ class CoupledAnalysisForecastModel(nn.Module):
                 frame.native_physical = frame.native_physical.cpu()
                 frame.native_normalized = frame.native_normalized.cpu()
                 frame.native_variable_mask = frame.native_variable_mask.cpu()
-            diagnostics.update(static_fingerprint=terrain_fingerprint, scientific_acceptance=False)
+            diagnostics.update(
+                static_fingerprint=terrain_fingerprint,
+                surface_pressure_boundary_sha256=surface_pressure.artifact_sha256 if surface_pressure else None,
+                surface_pressure_supported_cells=int(support[index].sum()),
+                scientific_acceptance=False,
+            )
             yield frame, diagnostics
 
     def forward(self, observations, elevation_m, land_fraction, *, horizon_hours: int = 72,
