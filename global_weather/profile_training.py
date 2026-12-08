@@ -81,28 +81,67 @@ def checked(record):
     return index, observed, available
 
 
-def bounded_records(records, limit):
+def bounded_records(records, limit, *, segment_origin=None, segment_hours=None):
     """Fixed bounded-pilot sampling by variable, actual pressure and identity.
 
     This computational limit is declared before model fitting and does not use
     errors, validation or ERA5. Original measured records remain in the archive.
     """
+    if segment_origin is not None or segment_hours is not None:
+        if segment_origin is None or type(segment_hours) is not int or segment_hours <= 0:
+            raise ValueError('Segmented bounded sampling requires segment_origin and positive integer segment_hours.')
     if len(records) <= limit:
         return records
     groups = {}
+    if segment_origin is None:
+        for record in records:
+            key = (record['variable'], int(np.log(record['pressure_pa']) * 3))
+            groups.setdefault(key, []).append(record)
+        for rows in groups.values():
+            rows.sort(key=lambda row: hashlib.sha256(row['observation_id'].encode()).hexdigest())
+        result = []
+        ordered = sorted(groups)
+        index = 0
+        while len(result) < limit:
+            added = False
+            for key in ordered:
+                if index < len(groups[key]):
+                    result.append(groups[key][index]); added = True
+                    if len(result) == limit: break
+            if not added: break
+            index += 1
+        return result
+
+    origin = utc(segment_origin)
+    step = timedelta(hours=segment_hours)
+    segments = {}
     for record in records:
+        seg = int((utc(record['observed_at']) - origin - timedelta(microseconds=1)) // step)
         key = (record['variable'], int(np.log(record['pressure_pa']) * 3))
-        groups.setdefault(key, []).append(record)
-    for rows in groups.values():
-        rows.sort(key=lambda row: hashlib.sha256(row['observation_id'].encode()).hexdigest())
+        segments.setdefault(seg, {}).setdefault(key, []).append(record)
+    per_segment = {}
+    for seg, seg_groups in segments.items():
+        for rows in seg_groups.values():
+            rows.sort(key=lambda row: hashlib.sha256(row['observation_id'].encode()).hexdigest())
+        ordered_keys = sorted(seg_groups)
+        flat = []
+        idx = 0
+        while True:
+            added = False
+            for key in ordered_keys:
+                if idx < len(seg_groups[key]):
+                    flat.append(seg_groups[key][idx]); added = True
+            if not added: break
+            idx += 1
+        per_segment[seg] = flat
     result = []
-    ordered = sorted(groups)
+    ordered_segs = sorted(per_segment)
     index = 0
     while len(result) < limit:
         added = False
-        for key in ordered:
-            if index < len(groups[key]):
-                result.append(groups[key][index]); added = True
+        for seg in ordered_segs:
+            if index < len(per_segment[seg]):
+                result.append(per_segment[seg][index]); added = True
                 if len(result) == limit: break
         if not added: break
         index += 1

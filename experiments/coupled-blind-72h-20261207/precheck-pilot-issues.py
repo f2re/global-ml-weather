@@ -57,7 +57,7 @@ def profile_support(database, split, issue, config, norms):
     limit = config["max_records_per_window"]
     policy = config["physical_policy"]
 
-    def retained_metadata(start, end, *, causal=False):
+    def retained_metadata(start, end, *, causal=False, segmented=False):
         query = PROFILE_METADATA
         args = [split, start.isoformat(), end.isoformat()]
         if causal:
@@ -70,13 +70,20 @@ def profile_support(database, split, issue, config, norms):
             for identity, observed, variable, pressure in database.execute(query, args)
         ]
         # Production bounds the sample before humidity screening.
-        return bounded_records(rows, limit)
+        sampled = bounded_records(
+            rows,
+            limit,
+            segment_origin=issue if segmented else None,
+            segment_hours=6 if segmented else None,
+        )
+        return rows, sampled
 
-    inputs = retained_metadata(issue - timedelta(hours=12), issue, causal=True)
-    targets = retained_metadata(issue, issue + timedelta(hours=72))
+    _, inputs = retained_metadata(issue - timedelta(hours=12), issue, causal=True)
+    raw_targets, targets = retained_metadata(issue, issue + timedelta(hours=72), segmented=True)
     admitted_inputs = np.zeros(len(VARIABLES), dtype=int)
     possible_targets = np.zeros((12, len(VARIABLES)), dtype=int)
     sampled_targets = np.zeros(12, dtype=int)
+    raw_per_segment = np.zeros(12, dtype=int)
 
     for row in inputs:
         variable = VARIABLES.index(row["variable"])
@@ -85,6 +92,11 @@ def profile_support(database, split, issue, config, norms):
             continue
         if bool(norms.at(variable, pressure)[2]):
             admitted_inputs[variable] += 1
+
+    for row in raw_targets:
+        elapsed = utc(row["observed_at"]) - issue
+        segment = (elapsed - timedelta(microseconds=1)) // timedelta(hours=6)
+        raw_per_segment[segment] += 1
 
     for row in targets:
         variable = VARIABLES.index(row["variable"])
@@ -97,7 +109,7 @@ def profile_support(database, split, issue, config, norms):
         if bool(norms.at(variable, pressure)[2]):
             possible_targets[segment, variable] += 1
 
-    return admitted_inputs, possible_targets, sampled_targets
+    return admitted_inputs, possible_targets, sampled_targets, raw_per_segment
 
 
 def inspect(dataset_path, norm_path, config_path):
@@ -162,13 +174,16 @@ def inspect(dataset_path, norm_path, config_path):
                 causal_surface = (mask[history] & (available[history] <= hour * 3600)).sum(axis=(0, 1))
                 target_hours = hour + np.asarray(joint["lead_hours"])
                 surface_targets = mask[target_hours].reshape(12, 2, shape[1], shape[2]).sum(axis=(1, 2))
-                profile_inputs, profile_targets, profile_sampled = profile_support(database, split, issue, config, norms)
+                profile_inputs, profile_targets, profile_sampled, profile_raw_targets = profile_support(
+                    database, split, issue, config, norms
+                )
 
                 output[split].append({
                     "utc": issue_utc,
                     "surface_inputs_by_channel": causal_surface.tolist(),
                     "profile_possible_inputs_by_channel": profile_inputs.tolist(),
                     "surface_targets_per_6h_segment": surface_targets.tolist(),
+                    "profile_raw_targets_per_6h_segment": profile_raw_targets.tolist(),
                     "profile_metadata_targets_per_6h_segment": profile_sampled.tolist(),
                     "profile_possible_targets_per_6h_segment": profile_targets.tolist(),
                 })
@@ -186,6 +201,10 @@ def inspect(dataset_path, norm_path, config_path):
                         risk("empty_surface_training_segment", end_leads_hours=((empty_segments + 1) * 6).tolist())
                 elif not surface_targets.any() or not profile_targets.any():
                     risk("validation_missing_branch_support")
+                starved_profile = np.flatnonzero((profile_raw_targets > 0) & (profile_sampled == 0))
+                if starved_profile.size:
+                    risk("profile_segment_starved_by_limit",
+                         end_leads_hours=((starved_profile + 1) * 6).tolist())
                 no_possible_profile = np.flatnonzero((profile_sampled > 0) & ~profile_targets.any(axis=1))
                 if no_possible_profile.size:
                     risk("profile_segments_without_potential_target",

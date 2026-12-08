@@ -286,3 +286,68 @@ def test_joint_warm_start_binds_checkpoint_and_rejects_other_training_lineage(tm
         torch.save({'identity': {**expected, key: {}}, 'epoch': 4}, path)
         with pytest.raises(ValueError, match='Warm-start joint source, data or normalization'):
             _load_joint_warm_start(path, expected, 'cpu')
+
+
+def test_dataset_sample_segments_profile_targets_over_multi_segment_horizon():
+    issue = START + timedelta(hours=60)
+    dense = [{'pressure_pa': 50000.0, 'variable': 'temperature', 'observation_id': f'dense-{i}',
+              'observed_at': (issue + timedelta(hours=1)).isoformat()} for i in range(60)]
+    sparse = [{'pressure_pa': 50000.0, 'variable': 'temperature', 'observation_id': 'rare-seg5',
+               'observed_at': (issue + timedelta(hours=33)).isoformat()}]
+
+    class Profile:
+        def records(self, begin, end, **kwargs):
+            return [] if kwargs.get('issue') else dense + sparse
+
+    dataset = _adapter(Profile())
+    *_, profile_targets = dataset.sample(issue, limit=10)
+    assert len(profile_targets) == 10
+    assert any(r['observation_id'] == 'rare-seg5' for r in profile_targets)
+
+
+def test_segmented_rollout_loss_averages_active_profile_segments(monkeypatch):
+    import torch
+    from global_weather import joint_observation_training as jtrain
+    from global_weather.grid import build_pyramid
+    from global_weather.joint_observation_model import JointObservationModel
+    from global_weather.profile_physics import parse_policy
+
+    class Norm:
+        humidity_transform = 'identity'
+        def arrays(self):
+            return np.tile([270., .003, 0., 0., 30000.], (37, 1)), np.tile([10., .003, 10., 10., 10000.], (37, 1)), np.ones((37, 5), bool)
+        def at(self, variable, pressure):
+            return 0., 1., True
+        def normalize(self, variable, value, pressure):
+            return np.asarray(float(value) / 100.)
+
+    net = JointObservationModel(build_pyramid(0)[0], Norm(), [[0., 0.]], np.ones(6), np.ones((12, 1, 6)), hidden=8)
+    net.physical_policy = parse_policy({'architecture': 'hydrostatic_flow'})
+    net.train()
+    issue = START + timedelta(hours=60)
+    target_seg0 = [{'variable': 'temperature', 'pressure_pa': 85000., 'value': 270.,
+                    'latitude': 0., 'longitude': 0., 'observed_at': (issue + timedelta(hours=3)).isoformat(),
+                    'available_at': issue.isoformat()}]
+    target_seg1 = [{'variable': 'temperature', 'pressure_pa': 85000., 'value': 271.,
+                    'latitude': 0., 'longitude': 0., 'observed_at': (issue + timedelta(hours=9)).isoformat(),
+                    'available_at': issue.isoformat()}]
+
+    class StubDataset:
+        def __init__(self, t_list):
+            self.t_list = t_list
+        def sample(self, *args, **kwargs):
+            x = np.zeros((12, 1, 6), np.float32); m = np.ones_like(x, bool)
+            y = np.zeros((24, 1, 6), np.float32); ym = np.ones_like(y, bool)
+            return x, m, y, ym, [], self.t_list
+
+    monkeypatch.setattr(
+        jtrain, 'objective',
+        lambda m, frames, rows: (
+            frames[-1].profiles[..., :5].sum() * 0 + (2.0 if rows[0]['value'] == 270. else 4.0),
+            [1, 0, 0, 0, 0],
+        ),
+    )
+    p_single, *_ = jtrain._batch(net, StubDataset(target_seg0), issue, 100, 12, do_backward=True)
+    p_both, *_ = jtrain._batch(net, StubDataset(target_seg0 + target_seg1), issue, 100, 12, do_backward=True)
+    assert float(p_single) == pytest.approx(2.0, abs=1e-6)
+    assert float(p_both) == pytest.approx(3.0, abs=1e-6)

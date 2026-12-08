@@ -235,8 +235,12 @@ class JointObservationDataset:
         target_mask = self.surface.mask[target_hours].copy()
         profile_inputs = bounded_records(self.profile.records(issue - timedelta(hours=12), issue,
                                                               issue=issue, split=split), limit)
-        profile_targets = bounded_records(self.profile.records(issue, issue + timedelta(hours=target_horizon),
-                                                               split=split), limit)
+        profile_targets = bounded_records(
+            self.profile.records(issue, issue + timedelta(hours=target_horizon), split=split),
+            limit,
+            segment_origin=issue if target_horizon > 6 else None,
+            segment_hours=6 if target_horizon > 6 else None,
+        )
         return inputs, mask.copy(), targets, target_mask, profile_inputs, profile_targets
 
 

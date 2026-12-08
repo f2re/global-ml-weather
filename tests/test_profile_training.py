@@ -116,6 +116,22 @@ def test_fixed_bounded_sampling_and_limits():
     with pytest.raises(ValueError): configuration({'unknown':True})
 
 
+def test_bounded_records_preserves_sparse_segments_when_segmented():
+    origin=START+timedelta(days=2)
+    dense=[{'observation_id':f'dense-{i}','observed_at':(origin+timedelta(hours=1,minutes=i%50)).isoformat(),
+            'variable':VARIABLES[i%len(VARIABLES)],'pressure_pa':50000.} for i in range(200)]
+    sparse=[{'observation_id':f'sparse-{i}','observed_at':(origin+timedelta(hours=19,minutes=i)).isoformat(),
+             'variable':VARIABLES[i%len(VARIABLES)],'pressure_pa':70000.} for i in range(3)]
+    combined=dense+sparse
+    sampled=bounded_records(combined,20,segment_origin=origin,segment_hours=6)
+    assert len(sampled)==20
+    assert sampled==bounded_records(list(reversed(combined)),20,segment_origin=origin,segment_hours=6)
+    sparse_ids={r['observation_id'] for r in sampled if r['observation_id'].startswith('sparse-')}
+    assert sparse_ids=={'sparse-0','sparse-1','sparse-2'}
+    with pytest.raises(ValueError):
+        bounded_records(combined,20,segment_origin=origin,segment_hours=0)
+
+
 def test_variable_pressure_support_does_not_hide_supported_temperature():
     bounds=[[100,100000],[70000,90000],[100,100000],[100,100000],[100,100000]]
     model=ProfileObservationModel(build_pyramid(0)[0],[260,.003,5,-2,40000],[20,.001,10,10,20000],hidden=8,pressure_bounds=bounds)

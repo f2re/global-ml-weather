@@ -169,3 +169,34 @@ def test_chunked_flow_exchange_matches_historical_full_edge_result():
     expected = full._flow_neighbours(state, frame)
     actual = chunked._flow_neighbours(state, frame)
     assert torch.allclose(actual, expected, rtol=2e-6, atol=2e-7)
+
+
+def test_mesh8_research_training_accepts_campaign_issue_bounds_and_keep_every(tmp_path):
+    from global_weather.joint_observation_training import _prune_intermediate_checkpoints
+
+    cfg = json.loads((ROOT / 'experiments/coupled-blind-72h-20261207/joint-physical-pilot.config.json').read_text())
+    baseline = _config(cfg)
+    assert 'checkpoint_keep_every' not in baseline
+
+    campaign = _config({**cfg, 'max_train_issues': 100, 'max_validation_issues': 40, 'max_test_issues': 40,
+                        'checkpoint_keep_every': 5})
+    assert campaign['max_train_issues'] == 100
+    assert campaign['max_validation_issues'] == 40
+    assert campaign['checkpoint_keep_every'] == 5
+
+    for patch in ({'max_train_issues': 257}, {'max_validation_issues': 129}, {'max_test_issues': 129},
+                  {'checkpoint_keep_every': 0}, {'checkpoint_keep_every': True}):
+        with pytest.raises(ValueError):
+            _config({**cfg, **patch})
+
+    for e in (1, 2, 3, 4, 5, 6):
+        d = tmp_path / f'epoch-{e:04d}'
+        d.mkdir()
+        (d / 'state.pt').write_bytes(b'weights')
+        (d / 'metrics.json').write_text('{}')
+    _prune_intermediate_checkpoints(tmp_path, current_epoch=6, best_epoch=3, keep_every=5)
+    for retained in (3, 5, 6):
+        assert (tmp_path / f'epoch-{retained:04d}' / 'state.pt').exists()
+    for pruned in (1, 2, 4):
+        assert not (tmp_path / f'epoch-{pruned:04d}' / 'state.pt').exists()
+        assert (tmp_path / f'epoch-{pruned:04d}' / 'metrics.json').exists()

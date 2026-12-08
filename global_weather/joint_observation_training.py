@@ -116,6 +116,7 @@ def _config(value):
         raise ValueError('surface_bias_weight must be a finite float >= 0.')
     rollout_hours = value.pop('rollout_hours', 72)
     edge_chunk_size = value.pop('edge_chunk_size', None)
+    checkpoint_keep_every = value.pop('checkpoint_keep_every', None)
     experiment_id = value.pop('experiment_id', 'joint-measured-observation-pilot')
     experiment_role = value.pop('experiment_role', 'joint_measured_science_pilot')
     scientific_acceptance = value.pop('scientific_acceptance', False)
@@ -124,6 +125,8 @@ def _config(value):
         raise ValueError('Joint rollout_hours must be a 3-hour step within 3..72.')
     if edge_chunk_size is not None and (type(edge_chunk_size) is not int or edge_chunk_size < 1):
         raise ValueError('edge_chunk_size must be a positive integer or null.')
+    if checkpoint_keep_every is not None and (type(checkpoint_keep_every) is not int or checkpoint_keep_every < 1):
+        raise ValueError('checkpoint_keep_every must be a positive integer or null.')
     if not isinstance(experiment_id, str) or not experiment_id.strip():
         raise ValueError('A nonempty experiment_id is required.')
     if not isinstance(experiment_role, str) or not experiment_role.strip():
@@ -152,7 +155,7 @@ def _config(value):
                 raise ValueError('Mesh-8 research training hidden width is capped at 4 from measured 24 GiB VRAM.')
             if result['epochs'] < 1 or result['epochs'] > 8000:
                 raise ValueError('Mesh-8 research training epochs must be within 1..8000.')
-            if result['max_train_issues'] > 9 or result['max_validation_issues'] > 13 or result['max_test_issues'] > 13:
+            if result['max_train_issues'] > 256 or result['max_validation_issues'] > 128 or result['max_test_issues'] > 128:
                 raise ValueError('Mesh-8 research training issue counts exceed supported dataset issues.')
         else:
             raise ValueError('mesh_level=8 requires a supported mesh8 role (qualification or research training).')
@@ -167,6 +170,8 @@ def _config(value):
                   rollout_hours=rollout_hours, edge_chunk_size=edge_chunk_size,
                   experiment_id=experiment_id, experiment_role=experiment_role,
                   scientific_acceptance=False)
+    if checkpoint_keep_every is not None:
+        result['checkpoint_keep_every'] = checkpoint_keep_every
     return result
 
 
@@ -263,6 +268,14 @@ def _batch(model, dataset, issue, limit, rollout_hours, *, do_backward=False, su
         segment_steps = 2
         num_segments = steps // segment_steps
         issue_dt = utc(issue)
+        seg_target_lists = [
+            [
+                r for r in targets
+                if issue_dt + timedelta(hours=seg * segment_steps * 3) < utc(r['observed_at']) <= issue_dt + timedelta(hours=(seg + 1) * segment_steps * 3)
+            ]
+            for seg in range(num_segments)
+        ]
+        active_profile_segments = sum(1 for rows in seg_target_lists if rows)
         state = None
         total_p = 0.0
         total_s = 0.0
@@ -280,12 +293,12 @@ def _batch(model, dataset, issue, limit, rollout_hours, *, do_backward=False, su
             else:
                 seg_frames = model(inputs, issue, horizon_hours=end_hour, start_lead=start_hour, initial_state=state)
 
-            seg_targets = [r for r in targets if issue_dt + timedelta(hours=start_hour) < utc(r['observed_at']) <= issue_dt + timedelta(hours=end_hour)]
+            seg_targets = seg_target_lists[seg]
             if seg_targets:
                 loss_p, cov = objective(model, seg_frames, seg_targets)
                 total_coverage += np.asarray(cov, dtype=int)
             else:
-                loss_p = torch.tensor(0.0, device=model.xyz.device)
+                loss_p = None
 
             pred = torch.stack([f.native_normalized for f in seg_frames[1:]])
             y_seg = torch.as_tensor(target[start_step:end_step], dtype=torch.float32, device=model.xyz.device)
@@ -295,12 +308,15 @@ def _batch(model, dataset, issue, limit, rollout_hours, *, do_backward=False, su
             bias_weight = getattr(model, 'surface_bias_weight', 0.5)
             loss_s = anomaly_loss(pred, anom_seg, ym_seg, bias_weight=bias_weight)
 
-            seg_loss = (1.0 / num_segments) * ((1.0 - surface_weight) * loss_p + surface_weight * loss_s)
+            seg_loss = (1.0 / num_segments) * surface_weight * loss_s
+            if loss_p is not None:
+                seg_loss = seg_loss + (1.0 / active_profile_segments) * (1.0 - surface_weight) * loss_p
             if not torch.isfinite(seg_loss):
                 raise FloatingPointError('Nonfinite joint loss in segmented rollout.')
             seg_loss.backward()
 
-            total_p += float(loss_p.detach()) / num_segments
+            if loss_p is not None:
+                total_p += float(loss_p.detach()) / active_profile_segments
             total_s += float(loss_s.detach()) / num_segments
 
             state = model._final_state.detach().requires_grad_(True)
@@ -382,13 +398,18 @@ def _verify(dataset, norms, norm_path, norm_hash, model, station_path, station_h
             raise ValueError('Immutable terrain changed.')
 
 
-def _prune_intermediate_checkpoints(output, current_epoch, best_epoch):
-    """Retain milestone checkpoints (every 50 epochs), latest, and best; prune intermediate state.pt to preserve disk space."""
-    free_bytes = shutil.disk_usage(output).free
-    low_disk = free_bytes < 30 * (1024**3)
-    start_k = 1 if low_disk else 2001
+def _prune_intermediate_checkpoints(output, current_epoch, best_epoch, *, keep_every=None):
+    """Retain milestone checkpoints (every 50 epochs or configured stride), latest, and best; prune intermediate state.pt to preserve disk space."""
+    if keep_every is not None:
+        stride = keep_every
+        start_k = 1
+    else:
+        free_bytes = shutil.disk_usage(output).free
+        low_disk = free_bytes < 30 * (1024**3)
+        stride = 50
+        start_k = 1 if low_disk else 2001
     for k in range(start_k, current_epoch):
-        if k % 50 != 0 and k != best_epoch:
+        if k % stride != 0 and k != best_epoch:
             state_file = output / f'epoch-{k:04d}' / 'state.pt'
             if state_file.is_file():
                 try:
@@ -506,7 +527,7 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
             if ancestor is not None:
                 expected['warm_start'] = ancestor
             rollout_transition = _is_authorized_mesh8_72h_resume(previous, ref, expected)
-            schedule_keys = {'epochs', 'patience', 'experiment_id', 'surface_bias_weight'}
+            schedule_keys = {'epochs', 'patience', 'experiment_id', 'surface_bias_weight', 'checkpoint_keep_every'}
             if rollout_transition:
                 schedule_keys.update({'rollout_hours', 'learning_rate', 'edge_chunk_size'})
             policy_schedule_keys = {'bias_weight', 'bias_mode', 'quadrature_mode', 'coupled_wind_loss', 'bias_gate_min_count'}
@@ -640,7 +661,7 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
             if improved:
                 best_ref = ref
                 save(output/'best.json', best_ref)
-            _prune_intermediate_checkpoints(output, epoch, best_epoch)
+            _prune_intermediate_checkpoints(output, epoch, best_epoch, keep_every=config.get('checkpoint_keep_every'))
             print(json.dumps(metrics), flush=True)
             if stale >= config['patience']: break
         save(output/'complete.json', {'identity': expected, 'status': STATUS, 'best_epoch': best_epoch,

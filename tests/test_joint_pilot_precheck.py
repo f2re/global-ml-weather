@@ -145,3 +145,38 @@ def test_precheck_rejects_surface_support_beyond_development(pilot):
     pilot.save_masks()
     with pytest.raises(ValueError, match="extends beyond development"):
         pilot.precheck.inspect(pilot.dataset, pilot.norm, pilot.config)
+
+
+def test_precheck_preserves_rare_segment_under_limit_and_flags_starved_segment(pilot, tmp_path, monkeypatch):
+    issue = pilot.eligible["train"][0]
+    with sqlite3.connect(pilot.dataset.parent / "profile" / "observations.sqlite") as db:
+        for i in range(120):
+            db.execute(
+                "INSERT INTO records VALUES (?, ?, ?, ?, ?, ?)",
+                (f"dense-extra-{i}", (issue + timedelta(hours=1)).isoformat(), issue.isoformat(),
+                 "train", i % len(VARIABLES), json.dumps({"pressure_pa": 50000.0})),
+            )
+        db.execute(
+            "INSERT INTO records VALUES (?, ?, ?, ?, ?, ?)",
+            ("rare-seg3", (issue + timedelta(hours=20)).isoformat(), issue.isoformat(),
+             "train", 0, json.dumps({"pressure_pa": 50000.0})),
+        )
+    cfg = json.loads(pilot.config.read_text(encoding="utf-8"))
+    cfg["max_records_per_window"] = 30
+    pilot.config.write_text(json.dumps(cfg), encoding="utf-8")
+
+    report = pilot.precheck.inspect(pilot.dataset, pilot.norm, pilot.config)
+    assert report["status"] == "structural_pass"
+    train0 = report["selected"]["train"][0]
+    assert train0["profile_raw_targets_per_6h_segment"][3] == 1
+    assert train0["profile_metadata_targets_per_6h_segment"][3] == 1
+
+    monkeypatch.setattr(pilot.precheck, "bounded_records", lambda rows, limit, **kw: rows[:limit])
+    out = tmp_path / "starved.json"
+    assert pilot.precheck.main([
+        "--dataset", str(pilot.dataset), "--norm", str(pilot.norm), "--config", str(pilot.config),
+        "--output", str(out),
+    ]) == 2
+    starved = json.loads(out.read_text(encoding="utf-8"))
+    assert any(r["reason"] == "profile_segment_starved_by_limit" and 24 in r["end_leads_hours"]
+               for r in starved["risks"])
