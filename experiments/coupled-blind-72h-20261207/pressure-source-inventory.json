@@ -38,6 +38,21 @@
     "errors": []
   },
   "archive_inspection": "ZIP central directory only",
+  "expanded_inventory_2026_12_08": {
+    "host": "astra-50",
+    "sidecar_scan_utc": "2026-12-08T05:29:04.883895+00:00",
+    "project_roots_checked": 49,
+    "named_json_sidecars_checked": 118,
+    "npz_central_directories_checked": 676,
+    "netcdf_headers_checked": 342,
+    "prepared_split_files_excluded_entirely": 4,
+    "netcdf_header_scan_exact_utc_recorded": false,
+    "netcdf_pressure_matches": "scalar GraphCast normalization statistics",
+    "nearest_real_forecast": "station pressure for 25 leads; same artifact as in manifest_matches",
+    "compatible_frozen_gridded_pressure_forecasts_found": 0,
+    "scope": "Named project-root metadata, ZIP central directories and NetCDF variable headers; no observational or forecast values read.",
+    "agent_evidence_sha256": "e248d24fc2a770838242bb3825259f723f6e4205db7772859703345cf31263dd"
+  },
   "asset_presence": {
     "joint_manifest": {
       "path": "/home/user/global-ml-weather/data/mesh13-inputs/joint_dataset/dataset.json",
