@@ -5,7 +5,7 @@
     "path": "experiments/coupled-blind-72h-20261207.json",
     "sha256": "fab3059299b30202505a21ff670c0deb4d308f79b22654e67162b82086572a28"
   },
-  "stage": "initial_development_pilot_series_completed_scientific_acceptance_blocked",
+  "stage": "wave2_development_pilots_completed_scientific_acceptance_blocked",
   "scientific_acceptance": false,
   "blind_target_values_opened": false,
   "blind_run_started": false,
@@ -92,7 +92,7 @@
     "expanded_inventory_utc": "2026-12-08T05:29:04.883895+00:00",
     "next_decision": "decide_on_separate_autonomous_branch_if_no_candidate_is_supplied"
   },
-  "updated_utc": "2026-12-08T06:34:41.440138+00:00",
+  "updated_utc": "2026-12-08T18:05:00+00:00",
   "development_threshold_draft": {
     "agreed_for_development_check": true,
     "skill_climatology": 0.03,
@@ -127,7 +127,7 @@
     "request_sha256": "c8eed4938874e990aedcd58173bd2c2a0309abacc04c2a38fe180d5010faedb8"
   },
   "baseline_pilot_program": {
-    "status": "initial_three_development_pilots_completed",
+    "status": "wave2_five_additional_development_pilots_completed_total_eight",
     "pilot_count_limit": null,
     "stages": [
       "startup_and_memory",
@@ -139,8 +139,10 @@
     "plan_sha256": "827cd0d77d537a7ae712dd7777336e5d471723486adc7d2e4e88b1ce7bdea1b9",
     "initial_profile_path": "experiments/coupled-blind-72h-20261207/joint-physical-pilot.config.json",
     "initial_profile_sha256": "3de2c16116d93236f932f7fe244974a303f8c7f393aa6889149528e943eaa8e2",
-    "main_campaign_budget_status": "requires_separate_approval_after_campaign_sizing",
+    "main_campaign_budget_status": "requires_separate_approval_after_pipeline_fixes_and_campaign_sizing",
     "tested_source_revision": "444b4133c2e5a6a18b38167bad4902b1438d9a67",
+    "wave2_source_revision": "fc27a65acae11867349a5d0cbc15328659556023",
+    "wave2_remote_run_path": "/home/user/global-weather-sci20261207-pilot-wave2.du2o7e",
     "selected_development_manifest_sha256": "88dc510fde0b9ca614943872388911295ba030d8fb75c4ab11b3b847bda63b9c",
     "report_path": "experiments/coupled-blind-72h-20261207/pilot-results-2026-12-08.md",
     "cold_checkpoint_sha256": [
@@ -151,6 +153,38 @@
     "scale_support_sha256": "4d96dbd7d6fc1a19f6ae0c620e388d998452b1a612f4d72dbbeb2a2c905a19ab",
     "scale_checkpoint_sha256": "9497845054c7c0ca22566eef03cd62b49e95ab111f5acd5650d8b14215640445",
     "scale_peak_device_memory_sample_mib": 23838,
-    "report_sha256": "71c14454c7518284940bcd85fa427d277b10241bb41316a333840f7bfd473143"
+    "wave2_configs_sha256": {
+      "seed-45": "cb5b9d1a7f808bb516e58835249b514e8d56ae09c845726160429beb7347cdd6",
+      "val-02": "cf593fd831c108ada81c1d25f74d88a91d0cd93745468e31a7beb76393fc1d61",
+      "stab-05-s44": "f14590ad154d8dd433d21b98aacfe10e6b612c05f7205649f29ef3304407f5c8",
+      "scale-08": "0ef06077970f0c2f34e514c8413f3b7f1ce81cba04799bdf243911b90aad3008",
+      "stab-05-s45": "e2b355dfbf22114d85eb4c3f8d3867f2ff060afcf68dd94f823a3ad449ef434e"
+    },
+    "wave2_supports_sha256": {
+      "seed-45": "47c5d35e043009b1efbe93631132982dc25a69f16f1be597f1a03ad78f1a56ea",
+      "val-02": "7c4070736630d0f359ff3f7d41db7acf12ebcc203c069082c804fc44dc9c33ef",
+      "stab-05-s44": "5dea77c1f3601cb18f542969658e3ac4ad5336ef093adddbc8035fdbef8ca595",
+      "scale-08": "b4b9dfe97f30fdcae33bbe33da67a101c72e5a07f30b2ec4b1b6895ca11b1c0b",
+      "stab-05-s45": "073b2045ffd0f01f0fa272b99cd47d77537c471762e4a82b20916500e6940ebc"
+    },
+    "wave2_best_checkpoints_sha256": {
+      "seed-45": "53e3a8f97c843905112a6640b8bd088586061fe847d434c06f8497dde03e2621",
+      "val-02": "a1e8d926b0eeda3810f9ceb3bc55935eff556fc5a71c2dff2ccd4e61d871ad02",
+      "stab-05-s44": "0496ddb99465c411a776bd8fb4d1d1073a08efa1efa0dcdcb159e482ee6d78db",
+      "scale-08": "d46e61ed541c945fd22cf5d36c32111939ad916b06caaa6bd41e5a0a87b0af2d",
+      "stab-05-s45": "f25bfc7d12fc165bd9833d522380a08961d4703b5aac8198e87bf7d20d2e0beb"
+    },
+    "wave2_gpu_hours": 3.2025,
+    "total_series_gpu_hours": 3.9235,
+    "wave2_peak_device_memory_sample_mib": 24063,
+    "wave2_peak_reserved_bytes": 24532484096,
+    "verification_findings": [
+      "scale_08_has_3_empty_00_06_utc_profile_segments_under_2000_cap_masked_by_precheck",
+      "seed_44_vs_45_init_variance_0.03426_exceeds_5_epoch_lr5e5_delta_0.00062",
+      "wave1_system_cpu_spike_doubled_epoch_time_and_external_485_mib_alloc_on_gpu0",
+      "15_epoch_horizon_and_early_stopping_remain_unverified",
+      "full_archive_blocked_by_9_train_13_val_code_limits_and_214_gpuh_per_epoch_estimate"
+    ],
+    "report_sha256": "0a0dc5e801932ce1439ea5e52044428fedf27448cf2e6b5d51c2b41724a42343"
   }
 }
