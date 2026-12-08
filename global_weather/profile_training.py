@@ -29,6 +29,7 @@ from torch.nn import functional as F
 from .analysis.observation_operator import _prediction, predict_observations
 from .grid import build_pyramid, unit_xyz
 from .model import ForecastFrame, GraphOps
+from .observation_data import campaign_bounds
 from .observation_training import checkpoint_path, digest, save, sync_directory
 from .observations import utc
 from .vertical import PRESSURE_HPA, PROFILE_VARIABLES, PROFILE_UNITS
@@ -38,6 +39,9 @@ START = utc('2021-01-01T00:00:00Z')
 TRAIN_END = utc('2022-01-01T00:00:00Z')
 VAL_END = utc('2022-07-01T00:00:00Z')
 END = utc('2023-01-01T00:00:00Z')
+_PROFILE_HISTORY = timedelta(hours=12)
+_PROFILE_HORIZON = timedelta(hours=72)
+_PROFILE_SPLIT_GUARD = timedelta(hours=42)
 DEFAULT_CONFIG = {'mesh_level': 1, 'hidden': 16, 'epochs': 20, 'patience': 5,
                   'threads': 4, 'seed': 29, 'learning_rate': 1e-4,
                   'weight_decay': .01, 'gradient_clip': 1.,
@@ -202,8 +206,18 @@ class ProfileDataset:
         self.manifest = json.loads((self.root / 'dataset.json').read_text())
         if self.manifest.get('schema') != 'measured-profile-pilot-1' or self.manifest.get('data_kind')!='real':
             raise ValueError('Wrong profile dataset schema or source kind.')
-        if (self.manifest.get('source_roles')!={'input':'IGRA','target':'IGRA','normalization':'train IGRA','static':None}
-                or self.manifest.get('norm_period')!=[START.isoformat(),TRAIN_END.isoformat()]):
+        self.campaign = self.manifest.get('campaign', 'legacy_2021_2022')
+        if not isinstance(self.campaign, str):
+            raise ValueError('Profile campaign must be a string.')
+        start, train_end, validation_end, end, _ = campaign_bounds(self.campaign)
+        self.boundaries = {
+            'train': (start, train_end),
+            'validation': (train_end, validation_end),
+            'test': (validation_end, end),
+        }
+        if (self.manifest.get('source_roles') != {'input': 'IGRA', 'target': 'IGRA',
+                                                  'normalization': 'train IGRA', 'static': None}
+                or self.manifest.get('norm_period') != [start.isoformat(), train_end.isoformat()]):
             raise ValueError('Profile source roles or norm period differ.')
         statistics=self.manifest.get('statistics')
         if (not isinstance(statistics,list) or len(statistics)!=5
@@ -240,20 +254,26 @@ class ProfileDataset:
             return [json.loads(row[0]) for row in database.execute(query, parameters)]
 
     def issues(self, split, limit):
-        boundaries = {'train': (START, TRAIN_END), 'validation': (TRAIN_END, VAL_END), 'test': (VAL_END, END)}
-        start, end = boundaries[split]
-        # All 12-hour inputs and +72-hour targets stay within their own part.
-        rows = []; issue = start + timedelta(hours=54)
-        while issue + timedelta(hours=114) < end:
-            rows.append(issue); issue += timedelta(days=1)
+        start, end = self.boundaries[split]
+        rows = []
+        issue = start + _PROFILE_HISTORY + _PROFILE_SPLIT_GUARD
+        while issue + _PROFILE_HORIZON + _PROFILE_SPLIT_GUARD < end:
+            rows.append(issue)
+            issue += timedelta(days=1)
         if len(rows) > limit:
             rows = [rows[i] for i in np.linspace(0, len(rows)-1, limit, dtype=int)]
         return rows
 
     def sample(self, issue, limit):
-        split='train' if issue<TRAIN_END else 'validation' if issue<VAL_END else 'test'
-        return (bounded_records(self.records(issue-timedelta(hours=12), issue, issue=issue, split=split), limit),
-                bounded_records(self.records(issue, issue+timedelta(hours=72), split=split), limit))
+        issue = utc(issue)
+        start = issue - _PROFILE_HISTORY
+        end = issue + _PROFILE_HORIZON
+        for split, (begin, stop) in self.boundaries.items():
+            if begin <= start - _PROFILE_SPLIT_GUARD and end + _PROFILE_SPLIT_GUARD < stop:
+                inputs = self.records(start, issue, issue=issue, split=split)
+                targets = self.records(issue, end, split=split)
+                return bounded_records(inputs, limit), bounded_records(targets, limit)
+        raise ValueError('Profile forecast window crosses split guard or archive bounds.')
 
 
 class ProfileObservationModel(nn.Module):

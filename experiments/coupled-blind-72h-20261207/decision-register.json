@@ -1,0 +1,142 @@
+{
+  "task_id": "SCI-20261207",
+  "source_revision": "be80341b2f9da6d9cc6314026111a3af5969d66a",
+  "passport": {
+    "path": "experiments/coupled-blind-72h-20261207.json",
+    "sha256": "fab3059299b30202505a21ff670c0deb4d308f79b22654e67162b82086572a28"
+  },
+  "stage": "development_threshold_draft_recorded_pilot_program_prepared",
+  "scientific_acceptance": false,
+  "blind_target_values_opened": false,
+  "blind_run_started": false,
+  "packages": [
+    {
+      "id": "weights",
+      "path": "experiments/coupled-blind-72h-20261207/weights.md",
+      "sha256": "6c2a90bad3fb102468881135ccee7afebd606817956db79f15c4f82ce76078ae",
+      "evidence_status": "unverified",
+      "approval_status": "route_approved",
+      "recommended_route": "prepare_matched_pair_if_no_verified_checkpoint",
+      "approved_route": "prepare_new_joint_physical_from_fixed_revision_subject_to_budget",
+      "decisions_to_record": [
+        "target_grid",
+        "baseline_and_candidate_provenance",
+        "training_scope_and_resource_limits"
+      ]
+    },
+    {
+      "id": "holdout",
+      "path": "experiments/coupled-blind-72h-20261207/holdout.md",
+      "sha256": "30670df63c98969546d6d5be4d7108a3eeee7aeb009240d3866f04530a878e3a",
+      "evidence_status": "unverified",
+      "approval_status": "route_approved",
+      "recommended_route": "archive_metadata_check_then_prospective_if_needed",
+      "approved_route": "prospective_collection_after_freezing_weights_and_thresholds",
+      "decisions_to_record": [
+        "final_utc_intervals_and_published_split_metadata",
+        "sources_and_minimum_coverage",
+        "sealed_data_custodian",
+        "download_limits_if_needed"
+      ]
+    },
+    {
+      "id": "pressure",
+      "path": "experiments/coupled-blind-72h-20261207/pressure.md",
+      "sha256": "c2cbebb0c1e5fce720e58fd8af71f95ff5adf18be26b96f1e9e6db675c52be01",
+      "evidence_status": "unverified",
+      "approval_status": "route_approved",
+      "recommended_route": "qualify_autonomous_surface_pressure_branch",
+      "approved_route": "search_existing_internal_forecast_and_require_verified_compatibility",
+      "decisions_to_record": [
+        "pressure_producer",
+        "vertical_operator",
+        "upper_risk_limit",
+        "minimum_coverage_by_lead_and_stratum",
+        "development_budget_if_needed"
+      ]
+    },
+    {
+      "id": "thresholds",
+      "path": "experiments/coupled-blind-72h-20261207/thresholds.md",
+      "sha256": "bf0d441ee0a8cbb13bf390d50081b723e059e698a37f311e9d5e047852f3fb5f",
+      "evidence_status": "development_check_blocked",
+      "approval_status": "development_draft_values_agreed",
+      "recommended_route": "check_proposed_thresholds_on_development",
+      "approved_route": "check_agreed_draft_thresholds_on_development_before_passport",
+      "decisions_to_record": [
+        "final_metric_matrix",
+        "freeze_thresholds_after_development_check",
+        "episode_count_and_uncertainty_rule",
+        "availability_and_latency",
+        "degradation_requirements"
+      ]
+    }
+  ],
+  "recorded_utc": "2026-12-07T17:36:20.161399+00:00",
+  "prior_thresholds_proposal": {
+    "skill_climatology": 0.05,
+    "skill_persistence": 0.05,
+    "skill_joint_physical": 0.02,
+    "skill_without_bridge": 0.01,
+    "minimum_issuance_coverage": 0.9,
+    "minimum_episodes_floor": 30,
+    "maximum_extreme_error_rate_increase_percentage_points": 5,
+    "cycle_latency_seconds": 10800,
+    "availability": 0.95
+  },
+  "prior_thresholds_proposal_status": "superseded_by_operator_draft",
+  "pressure_search": {
+    "status": "no_compatible_internal_pressure_forecast_confirmed",
+    "evidence_path": "experiments/coupled-blind-72h-20261207/pressure-source-inventory.json",
+    "evidence_sha256": "27ba8e9ab6b599b6673e6895af2b740ed75521eeb2f5fb6fd51b52b278dce446"
+  },
+  "updated_utc": "2026-12-07T17:45:33.281910+00:00",
+  "development_threshold_draft": {
+    "agreed_for_development_check": true,
+    "skill_climatology": 0.03,
+    "skill_persistence": 0.03,
+    "skill_joint_physical": 0.01,
+    "skill_without_bridge": 0.005,
+    "minimum_issuance_coverage": 0.95,
+    "required_lead_hours": [
+      24,
+      48,
+      72
+    ],
+    "coverage_scope": "common_eligible_targets_in_each_required_stratum",
+    "development_check": "blocked",
+    "blockers": [
+      "new_joint_physical_weights_not_trained",
+      "matching_coupled_weights_not_verified",
+      "compatible_internal_surface_pressure_forecast_not_verified"
+    ],
+    "final_passport_thresholds_approved": false
+  },
+  "superseded_single_pilot_budget_request": {
+    "status": "superseded_by_pilot_program",
+    "gpu_count": 1,
+    "gpu_hours_limit": 2,
+    "wall_seconds_limit": 7200,
+    "epochs_limit": 1,
+    "network_authorized": false,
+    "config_path": "experiments/coupled-blind-72h-20261207/joint-physical-pilot.config.json",
+    "config_sha256": "3de2c16116d93236f932f7fe244974a303f8c7f393aa6889149528e943eaa8e2",
+    "request_path": "experiments/coupled-blind-72h-20261207/baseline-budget.md",
+    "request_sha256": "c8eed4938874e990aedcd58173bd2c2a0309abacc04c2a38fe180d5010faedb8"
+  },
+  "baseline_pilot_program": {
+    "status": "planned",
+    "pilot_count_limit": null,
+    "stages": [
+      "startup_and_memory",
+      "reproducibility",
+      "72_hour_stability",
+      "training_and_validation_scaling"
+    ],
+    "plan_path": "experiments/coupled-blind-72h-20261207/baseline-budget.md",
+    "plan_sha256": "827cd0d77d537a7ae712dd7777336e5d471723486adc7d2e4e88b1ce7bdea1b9",
+    "initial_profile_path": "experiments/coupled-blind-72h-20261207/joint-physical-pilot.config.json",
+    "initial_profile_sha256": "3de2c16116d93236f932f7fe244974a303f8c7f393aa6889149528e943eaa8e2",
+    "main_campaign_budget_status": "awaiting_measurements"
+  }
+}

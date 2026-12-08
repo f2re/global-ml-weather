@@ -1,0 +1,108 @@
+{
+  "status": "no_compatible_internal_pressure_forecast_confirmed",
+  "host": "10.7.88.11",
+  "inventory": {
+    "host": "astra-50",
+    "start_utc": "2026-12-07T17:34:28.407044+00:00",
+    "end_utc": "2026-12-07T17:34:28.843613+00:00",
+    "scope": "project forecast metadata and ZIP directories; no data members or observation values",
+    "root_count": 50,
+    "counts": {
+      "manifests_checked": 92,
+      "archive_directories_checked": 26
+    },
+    "manifest_matches": [
+      {
+        "schema": "joint-observation-research-forecast-1",
+        "architecture": "joint-measured-hydrostatic-v1",
+        "data_kind": "real_observations_research_forecast",
+        "status": "research_dense_neural_fields_unaccepted",
+        "surface_dimensions": [
+          "lead",
+          "station",
+          "variable"
+        ],
+        "pressure_fields": [
+          "station_pressure"
+        ],
+        "pressure_provenance_fields": [],
+        "has_input_cutoff": false,
+        "has_terrain_fingerprint": true,
+        "has_grid_fingerprint": true,
+        "steps": 25,
+        "path": "/home/user/global-weather-station-weather-20261201/humidity-input/forecast.json",
+        "sha256": "fa937ca25aa90b7b11680380315e2b8df9a929424013c61474bc5fe541952677"
+      }
+    ],
+    "archive_matches": [],
+    "errors": []
+  },
+  "archive_inspection": "ZIP central directory only",
+  "asset_presence": {
+    "joint_manifest": {
+      "path": "/home/user/global-ml-weather/data/mesh13-inputs/joint_dataset/dataset.json",
+      "exists": true,
+      "sha256": "d0ba3f1e9e0f37bf62ab20882c52490259e5c32ae7afca8beb2ac47dceee5b38",
+      "schema": "joint-measured-observation-windows-1",
+      "data_kind": "real"
+    },
+    "graphcast_norm": {
+      "path": "/home/user/global-ml-weather/data/mesh13-inputs/graphcast-norms.json",
+      "exists": true,
+      "sha256": "09c58349d083dc679974a3fdcf933d3d955b299218d10b676d8b8c7750cb8234",
+      "schema": "graphcast-pressure-normalization-1"
+    },
+    "climatology_manifest": {
+      "path": "/home/user/global-ml-weather/outputs/climatology-mesh4/manifest.json",
+      "exists": true,
+      "sha256": "d6543647483f0d470c8923e26ad8a4a33e3caaeb0843027032a7a49e9cef3589",
+      "schema": "ncep1-seasonal-context-1",
+      "grid_fingerprint": "8ea1d1646965e53b0c06aae97887fa00cdeb394ab8d8afd13ab1165fbed4c350"
+    },
+    "terrain_manifest": {
+      "path": "/home/user/global-weather-mesh8-v2-20261201/run-r4/static-mesh8/manifest.json",
+      "exists": true,
+      "sha256": "3517e643e932094af27e9759b7e5490cb2d4e8e7afcacc47762701a0ca5a26ac",
+      "schema": "joint-static-terrain-1",
+      "grid_fingerprint": "64c3e32f792a42ad7d363635e5217cd3c845743a9b92487fdc226da5f1937aa9"
+    },
+    "baseline_adaptive_report": {
+      "path": "/home/user/global-ml-weather/outputs/adaptive-check/report.json",
+      "exists": true,
+      "sha256": "4a4a7a1cbf9167ef3814eb4dd5baf8b4f0c7f2c4e8de8e2b66da019aa9d7bb34",
+      "status": "synthetic_adaptive_smoke",
+      "cells": 42,
+      "scientifically_validated": false
+    },
+    "qualification_adaptive_report": {
+      "path": "/home/user/global-weather-pressure-acceptance.x26MPWBi/adaptive-check/report.json",
+      "exists": true,
+      "sha256": "4a4a7a1cbf9167ef3814eb4dd5baf8b4f0c7f2c4e8de8e2b66da019aa9d7bb34",
+      "status": "synthetic_adaptive_smoke",
+      "cells": 42,
+      "scientifically_validated": false
+    }
+  },
+  "historical_training_artifact_hints": {
+    "historical_manifest": "/home/user/global-weather-mesh8-batch-196f6af/training/complete.json",
+    "manifest_sha256": "ea7fccc1807455fcc3365e8ba433e423be2b9a770ac5d8d352679df7ef85d7bb",
+    "prepared_artifact_hints": {
+      "joint_dataset_path": "/home/user/global-ml-weather/data/mesh13-inputs/joint_dataset",
+      "norm_path": "/home/user/global-ml-weather/data/mesh13-inputs/graphcast-norms.json",
+      "norm_sha256": "09c58349d083dc679974a3fdcf933d3d955b299218d10b676d8b8c7750cb8234",
+      "climatology_path": "/home/user/global-ml-weather/outputs/climatology-mesh4",
+      "climatology_sha256": "fe5c724f8784d32ea302fa5df2310e80d0445cb37f86a1cc6f9b3443fefe44ef",
+      "static_path": "/home/user/global-weather-mesh8-v2-20261201/run-r4/static-mesh8",
+      "static_fingerprint": "1401aa5c0fce86c8b5dec2b72dca90fded432eb51640623d5376044ae9e7ebfb",
+      "grid_fingerprint": "64c3e32f792a42ad7d363635e5217cd3c845743a9b92487fdc226da5f1937aa9",
+      "rollout_hours": 3,
+      "commit": "196f6af6293c021d2a7e52a1b43168ecb6a415d4"
+    }
+  },
+  "evidence": {
+    "inventory.py": "f4374f6b5f7e189450c6cd5c9ed0bfa1c91856551157493595417fd2f572470d",
+    "inventory.json": "b86461e4b9c37421bba55e5762bcca0c6fe46e3aa7a378335106e70b383b0901",
+    "asset-presence.json": "ef7ef51a810326b47196570d32267d6fb76043e91f056e4b7f85e4464d77abc6",
+    "asset-hints.json": "c78cd75f1e7b2542f93a6964acaa4586be67d2e061b5df972e5587b75cfed898"
+  }
+}
