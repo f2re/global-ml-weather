@@ -37,6 +37,7 @@ class PhysicalPolicy:
     bias_gate_min_count: int = 3
     quadrature_mode: str = 'mass'  # 'mass' (legacy) or 'hybrid'
     coupled_wind_loss: bool = False
+    batched_profile_operator: bool = False
     hydrostatic_thickness_weight: float = 0.0
 
     def __post_init__(self):
@@ -64,14 +65,16 @@ class PhysicalPolicy:
             raise ValueError('bias_gate_min_count must be a positive integer.')
         if self.quadrature_mode not in ('mass', 'hybrid'):
             raise ValueError('quadrature_mode must be mass or hybrid.')
-        if type(self.coupled_wind_loss) is not bool:
-            raise ValueError('coupled_wind_loss must be Boolean.')
+        if type(self.coupled_wind_loss) is not bool or type(self.batched_profile_operator) is not bool:
+            raise ValueError('Wind coupling and batched profile selection must be Boolean.')
 
     def payload(self):
         value = asdict(self)
         value['variable_weights'] = list(value['variable_weights'])
         if not self.hydrostatic_thickness_weight:
             value.pop('hydrostatic_thickness_weight')
+        if not self.batched_profile_operator:
+            value.pop('batched_profile_operator')
         return value
 
 
@@ -323,7 +326,7 @@ def physical_objective(model, frames, targets, policy: PhysicalPolicy):
     bins, counts, physical_errors = defaultdict(list), [0]*5, defaultdict(list)
     residuals_by_var = defaultdict(list)
     residuals_by_var_level = defaultdict(list)
-    linear_counts = [0]*5
+    linear_flags = defaultdict(list)
     p = np.array(PRESSURE_HPA, dtype=float)*100
     accepted_by_level = np.zeros((len(p), len(VARIABLES)), dtype=np.int64)
     w_levels = compute_vertical_quadrature_weights(p, policy.quadrature_mode)
@@ -336,17 +339,30 @@ def physical_objective(model, frames, targets, policy: PhysicalPolicy):
                       or (getattr(model, 'diagnose_measured_layers', False) and not model.training))
     pressure_axis = model.pressure_pa.detach().cpu().numpy()
 
-    for r in targets:
-        v = VARIABLES.index(r['variable'])
-        _, std, supported = model.normalization.at(v, r['pressure_pa'])
-        if not supported:
-            continue
-        result = _prediction(frames, model.grid, r, pressure_axis, 3)
-        if result is None:
-            continue
-        predicted = result[0]
-        if not bool(torch.isfinite(predicted)):
-            raise FloatingPointError('Nonfinite supported physical prediction.')
+    candidates = []
+    for record in targets:
+        variable = VARIABLES.index(record['variable'])
+        _, std, supported = model.normalization.at(variable, record['pressure_pa'])
+        if supported:
+            candidates.append((record, variable, std))
+
+    if policy.batched_profile_operator and candidates:
+        from .analysis.batched_profile_operator import predict_profiles_batched
+        values, paired = predict_profiles_batched(frames, model.grid, pressure_axis,
+                                                  [record for record, _, _ in candidates])
+        paired = paired.cpu().tolist()
+    for index, (r, v, std) in enumerate(candidates):
+        if policy.batched_profile_operator:
+            if not paired[index]:
+                continue
+            predicted = values[index]
+        else:
+            result = _prediction(frames, model.grid, r, pressure_axis, 3)
+            if result is None:
+                continue
+            predicted = result[0]
+            if not bool(torch.isfinite(predicted)):
+                raise FloatingPointError('Nonfinite supported physical prediction.')
         truth = float(r['value'])
         if not math.isfinite(truth):
             raise ValueError('Nonfinite observed target.')
@@ -376,7 +392,7 @@ def physical_objective(model, frames, targets, policy: PhysicalPolicy):
         else:
             term = _huber_magnitude(absolute, delta)
             bins[(v, lead, level, provider, group)].append((term, float(quality)))
-            linear_counts[v] += int(bool(absolute.detach() > delta))
+            linear_flags[v].append(absolute.detach() > delta)
         if measure_layers and v == 4 and (key := _collocation(r)) is not None:
             _, _, when, pressure, latitude, longitude = key
             _, temp_sigma, temp_support = model.normalization.at(0, pressure)
@@ -393,7 +409,7 @@ def physical_objective(model, frames, targets, policy: PhysicalPolicy):
             quality = .5 * (q_first + q_second)
             for component in (2, 3):
                 bins[(component, lead, level, provider, group)].append((term, quality))
-                linear_counts[component] += int(bool(magnitude.detach() > delta))
+                linear_flags[component].append(magnitude.detach() > delta)
         else:
             # A missing component or an ambiguous duplicate cannot define a
             # vector. Every scalar retains its own loss and gradient.
@@ -401,7 +417,7 @@ def physical_objective(model, frames, targets, policy: PhysicalPolicy):
                 magnitude = residual.abs()
                 term = _huber_magnitude(magnitude, delta)
                 bins[(component, lead, level, provider, group)].append((term, quality))
-                linear_counts[component] += int(bool(magnitude.detach() > delta))
+                linear_flags[component].append(magnitude.detach() > delta)
 
     if not bins:
         raise ValueError('No supported observed targets for R9 objective.')
@@ -459,7 +475,7 @@ def physical_objective(model, frames, targets, policy: PhysicalPolicy):
               'variable_loss': {VARIABLES[v]: float(x.detach()) for v, x in terms.items()},
               'physical_rmse': {VARIABLES[v]: float(torch.stack(x).square().mean().sqrt())
                                 for v, x in physical_errors.items()},
-              'huber_linear_fraction': {VARIABLES[v]: linear_counts[v]/max(counts[v], 1) for v in terms},
+              'huber_linear_fraction': {VARIABLES[v]: float(torch.stack(linear_flags[v]).float().mean()) for v in terms},
               'unpenalized_loss': float(unpenalized_loss.detach()),
               'loss_without_thickness': float(loss.detach()),
               'hydrostatic_thickness_loss': 0.0,

@@ -45,7 +45,8 @@ JOINT_SOURCE_FILES = (
     'joint_observation_data.py', 'mesh8_climatology.py', 'observation_data.py',
     'profile_hydrostatic_model.py', 'profile_model_v2.py', 'profile_physics.py',
     'profile_seasonal_model.py', 'station_climatology.py',
-    'analysis/observation_operator.py', 'profile_training.py', 'vertical.py',
+    'analysis/observation_operator.py', 'analysis/batched_profile_operator.py',
+    'profile_training.py', 'vertical.py',
 )
 
 

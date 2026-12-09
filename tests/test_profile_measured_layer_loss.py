@@ -147,3 +147,36 @@ def test_pressure_coverage_marks_only_pairs_accepted_by_operator(monkeypatch):
     _, _, report = physical_objective(model, [SIX_HOUR_FRAME], rows, PhysicalPolicy())
     assert report['accepted_by_level'][PRESSURE_HPA.index(975)] == [0, 0, 1, 0, 0]
     assert report['accepted_by_level'][PRESSURE_HPA.index(200)] == [0, 0, 0, 0, 0]
+
+
+def test_batched_profile_loss_matches_scalar_and_gradient():
+    from global_weather.grid import build_grid
+    from global_weather.vertical import PROFILE_UNITS, PROFILE_VARIABLES
+
+    grid = build_grid(0)
+    model = SimpleNamespace(normalization=FixedNorms(), grid=grid, pressure_pa=AXIS_PA)
+    generator = torch.Generator().manual_seed(20261209)
+    fields = torch.randn((2, grid.n_cells, 37, 6), dtype=torch.float64, generator=generator,
+                         requires_grad=True)
+    frames = [
+        SimpleNamespace(valid_time=ISSUE + timedelta(hours=3 * index), profiles=values,
+                        profile_mask=torch.ones(values.shape[:2], dtype=torch.bool),
+                        profile_variable_mask=torch.ones(values.shape, dtype=torch.bool),
+                        wind_basis='local_enu_vector')
+        for index, values in enumerate(fields)
+    ]
+    rows = [
+        measured(variable, variable, pressure=91_700., units=PROFILE_UNITS[PROFILE_VARIABLES.index(variable)])
+        for variable in ('temperature', 'u', 'v', 'geopotential')
+    ]
+    policy = PhysicalPolicy(coupled_wind_loss=True)
+    scalar, scalar_counts, scalar_report = physical_objective(model, frames, rows, policy)
+    batch, batch_counts, batch_report = physical_objective(
+        model, frames, rows, replace(policy, batched_profile_operator=True),
+    )
+    reference, = torch.autograd.grad(scalar, fields, retain_graph=True)
+    actual, = torch.autograd.grad(batch, fields)
+    assert batch_counts == scalar_counts
+    assert batch_report['accepted_by_level'] == scalar_report['accepted_by_level']
+    torch.testing.assert_close(batch, scalar)
+    torch.testing.assert_close(actual, reference)
