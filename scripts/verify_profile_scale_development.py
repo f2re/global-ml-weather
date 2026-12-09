@@ -17,11 +17,13 @@ import torch
 
 from global_weather.analysis.batched_profile_operator import predict_profiles_batched
 from global_weather.grid import build_grid
+from global_weather.joint_monthly_verification import _climate_frame, persistence_profiles
 from global_weather.joint_observation_training import _config
 from global_weather.observations import utc
 from global_weather.pipeline.io import artifact, atomic_json, local_path, read_arrays, read_json, sha256
 from global_weather.profile_layer_verification import MAX_PROFILE_ROWS, verify_pairs
 from global_weather.profile_physics import parse_policy, screen_humidity
+from global_weather.seasonal_climatology import SeasonalClimatology
 from global_weather.vertical import PRESSURE_HPA, PROFILE_UNITS, PROFILE_VARIABLES
 
 ISSUES = tuple(map(utc, ("2025-08-10T00:00:00Z", "2025-11-21T00:00:00Z")))
@@ -92,7 +94,7 @@ def _reference_rows(database, issue):
             yield rows
 
 
-def score(control, layer, dataset, preflight, output):
+def score(control, layer, dataset, preflight, climatology, output):
     if output.exists() or output.is_symlink():
         raise FileExistsError("A new paired forecast output is required.")
     manifest = read_json(local_path(dataset, "dataset.json"))
@@ -109,6 +111,9 @@ def score(control, layer, dataset, preflight, output):
         "path": "observations.sqlite", "sha256": fingerprint["profile_database_sha256"],
     })
     grid = build_grid(4)
+    climate = SeasonalClimatology(climatology, grid=grid)
+    climate_model = SimpleNamespace(climatology=climate)
+    roots = dict(zip(VARIANTS, (control, layer)))
     scope = {}
     checkpoints = {}
     configs = {name: _checkpoint_config(name) for name in VARIANTS}
@@ -120,11 +125,26 @@ def score(control, layer, dataset, preflight, output):
         with sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True) as connection, torch.inference_mode():
             for issue in ISSUES:
                 forecasts = {name: _issue_forecast(root, issue, grid, fingerprint, configs[name], norm_sha)
-                             for name, root in zip(VARIANTS, (control, layer))}
+                             for name, root in roots.items()}
+                controls = {}
                 for name, (_, receipt) in forecasts.items():
                     ref = (receipt["checkpoint_sha256"], receipt["checkpoint_epoch"])
                     if checkpoints.setdefault(name, ref) != ref:
                         raise ValueError("A variant must use the same frozen checkpoint for both issues.")
+                    if receipt["identity"]["climatology_sha256"] != climate.fingerprint:
+                        raise ValueError("Seasonal control differs from the frozen NOAA climatology.")
+                    issue_dir = local_path(roots[name], issue.strftime("%Y%m%dT%H%M%SZ"))
+                    controls[name] = artifact(issue_dir, {
+                        "path": "profile_inputs.json", "sha256": receipt["input_provenance"]["profile_input_sha256"],
+                    }, limit=16 * 1024**2)
+                if sha256(controls["control"]) != sha256(controls["layer"]):
+                    raise ValueError("Both variants must receive identical causal profile inputs.")
+                history = read_json(controls["control"])
+                if any(not (issue - timedelta(hours=12) < utc(row["observed_at"]) <= issue
+                            and utc(row["available_at"]) <= issue) for row in history):
+                    raise ValueError("Persistence input falls outside causal initialization history.")
+                persistence = persistence_profiles(history)
+                last_time = None
                 n_measured = n_shared = 0
                 with ExitStack() as stack:
                     writers = {name: stack.enter_context(gzip.open(
@@ -136,12 +156,24 @@ def score(control, layer, dataset, preflight, output):
                         common = predictions["control"][1] & predictions["layer"][1]
                         n_measured += len(rows)
                         n_shared += int(common.sum())
+                        if not common.any():
+                            continue
+                        when = utc(rows[0]["observed_at"])
+                        if when != last_time:
+                            climate_frame = _climate_frame(climate_model, when)
+                            last_time = when
+                        ltm, ltm_mask = predict_profiles_batched([climate_frame], grid, PRESSURE_PA, rows)
                         for index in np.flatnonzero(common.numpy()):
                             row = rows[index]
                             keys = ("observation_id", "profile_id", "provider", "observed_at",
                                     "latitude", "longitude", "pressure_pa", "variable", "units")
                             pair = {key: row[key] for key in keys}
                             pair.update(kind="profile", issue_time=issue.isoformat(), observed=row["value"])
+                            key = tuple(row[k] for k in ("variable", "latitude", "longitude", "pressure_pa"))
+                            if key in persistence:
+                                pair["persistence"] = persistence[key]
+                            if ltm_mask[index]:
+                                pair["climatology"] = float(ltm[index])
                             for name in VARIANTS:
                                 writers[name].write(json.dumps(
                                     dict(pair, predicted=float(predictions[name][0][index])), allow_nan=False,
@@ -153,6 +185,7 @@ def score(control, layer, dataset, preflight, output):
                     "forecast_sha256": {name: receipt["forecast_npz_sha256"] for name, (_, receipt) in forecasts.items()},
                     "checkpoint_sha256": {name: receipt["checkpoint_sha256"] for name, (_, receipt) in forecasts.items()},
                 }
+        climate.verify_sources()
         if sha256(database) != fingerprint["profile_database_sha256"]:
             raise ValueError("Profile database changed during matching.")
         for name in VARIANTS:
@@ -166,6 +199,9 @@ def score(control, layer, dataset, preflight, output):
             "preflight_sha256": sha256(preflight), "training_revision": TRAINING_REVISION,
             "protocol_config_sha256": {name: sha256(CONFIG_ROOT / f"{name}.json") for name in VARIANTS},
             "forecast_mask": "common geometric research issuance support",
+            "controls": {"persistence": "last causal initial measurement at identical position and pressure",
+                         "climatology": "NOAA interpolated 1991–2020 monthly climate with its own support"},
+            "climatology_sha256": climate.fingerprint,
             "diagnostic_only": True, "scientific_acceptance": False,
         })
         if output.exists() or output.is_symlink():
@@ -175,7 +211,7 @@ def score(control, layer, dataset, preflight, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("control", "layer", "dataset", "preflight", "output"):
+    for name in ("control", "layer", "dataset", "preflight", "climatology", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     args = parser.parse_args()
     score(args.control, args.layer, args.dataset, args.preflight, args.output)
