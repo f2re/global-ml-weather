@@ -1,0 +1,161 @@
+"""Compare the two scale-pilot forecasts on common observed profiles."""
+from __future__ import annotations
+
+import argparse
+from contextlib import ExitStack
+from datetime import timedelta
+import gzip
+from itertools import groupby, islice
+import json
+from pathlib import Path
+import sqlite3
+import tempfile
+from types import SimpleNamespace
+
+import numpy as np
+import torch
+
+from global_weather.analysis.batched_profile_operator import predict_profiles_batched
+from global_weather.grid import build_grid
+from global_weather.observations import utc
+from global_weather.pipeline.io import artifact, atomic_json, local_path, read_arrays, read_json, sha256
+from global_weather.profile_layer_verification import MAX_PROFILE_ROWS, verify_pairs
+from global_weather.profile_physics import parse_policy, screen_humidity
+from global_weather.vertical import PRESSURE_HPA, PROFILE_UNITS, PROFILE_VARIABLES
+
+ISSUES = tuple(map(utc, ("2025-08-10T00:00:00Z", "2025-11-21T00:00:00Z")))
+TRAINING_REVISION = "6d993be0ad168dacf174d87530c4f8b55374d4a8"
+LEADS = list(range(0, 73, 3))
+PRESSURE_PA = np.asarray(PRESSURE_HPA) * 100
+VARIANTS = ("control", "layer")
+
+
+def _issue_forecast(root, issue, grid, fingerprint, variant):
+    directory = local_path(root, issue.strftime("%Y%m%dT%H%M%SZ"))
+    receipt = read_json(local_path(directory, "completion.json"))
+    if (receipt["schema"] != "joint-observation-research-forecast-1"
+            or utc(receipt["issue_time"]) != issue or receipt["lead_hours"] != LEADS
+            or receipt["profile_variables"] != list(PROFILE_VARIABLES)
+            or receipt["profile_units"] != list(PROFILE_UNITS)
+            or receipt["pressure_pa"] != PRESSURE_PA.tolist()
+            or receipt["source_revision"] != TRAINING_REVISION
+            or receipt["identity"]["joint_fingerprint"] != fingerprint
+            or receipt["grid_fingerprint"] != grid.fingerprint
+            or receipt["future_targets_read"] is not False
+            or receipt["identity"]["experiment_id"] != f"measured-profile-scale-mesh4-{variant}-batched"
+            or receipt["mesh_level"] != 4):
+        raise ValueError("Development forecast metadata differs from the fixed protocol.")
+    forecast = artifact(directory, {"path": "forecast.npz", "sha256": receipt["forecast_npz_sha256"]},
+                        limit=256 * 1024**2)
+    arrays = read_arrays(forecast, limit=256 * 1024**2)
+    fields, mask = arrays["profiles"], arrays["profile_variable_mask"]
+    if (fields.shape != (25, grid.n_cells, 37, 6) or mask.shape != fields.shape or mask.dtype != np.bool_
+            or not np.array_equal(arrays["xyz"], grid.xyz) or not np.array_equal(arrays["pressure_pa"], PRESSURE_PA)
+            or not np.array_equal(arrays["lead_hours"], LEADS)):
+        raise ValueError("Development forecast geometry differs.")
+    frames = [SimpleNamespace(valid_time=issue + timedelta(hours=lead), profiles=torch.from_numpy(field),
+                              profile_mask=torch.from_numpy(mask[i, ..., :5].any(-1)),
+                              profile_variable_mask=torch.from_numpy(mask[i]), wind_basis="local_enu_vector")
+              for i, (lead, field) in enumerate(zip(LEADS, fields))]
+    return frames, receipt
+
+
+def _reference_rows(database, issue):
+    query = ("SELECT record FROM records WHERE split='validation' AND observed>? AND observed<=? "
+             "ORDER BY observed,json_extract(record,'$.profile_id'),id")
+    window = (issue.isoformat(), (issue + timedelta(hours=72)).isoformat())
+    policy = parse_policy({"architecture": "hydrostatic_flow", "humidity_min_pressure_pa": 30000.})
+    for _, group in groupby(
+        (json.loads(raw) for (raw,) in database.execute(query, window)),
+        key=lambda row: (row["observed_at"], row["profile_id"]),
+    ):
+        part = list(islice(group, MAX_PROFILE_ROWS + 1))
+        if len(part) > MAX_PROFILE_ROWS:
+            raise ValueError("A validation observation group exceeds its declared bound.")
+        rows, _ = screen_humidity(part, policy)
+        if rows:
+            if any(row.get("group_split") not in ("validation", "val") for row in rows):
+                raise ValueError("Target record has inconsistent validation provenance.")
+            yield rows
+
+
+def score(control, layer, dataset, preflight, output):
+    if output.exists() or output.is_symlink():
+        raise FileExistsError("A new paired forecast output is required.")
+    manifest = read_json(local_path(dataset, "dataset.json"))
+    evidence = read_json(preflight)
+    if evidence["status"] != "structural_pass" or evidence["manifest_sha256"]["joint"] != sha256(dataset / "dataset.json"):
+        raise ValueError("The fixed development selection failed its structural check.")
+    selection = [utc(row["utc"]) for row in evidence["selected"]["validation"]]
+    if any(abs(issue - prior) < timedelta(hours=84) for issue in ISSUES for prior in selection):
+        raise ValueError("An audit window overlaps the validation used to choose epochs.")
+    fingerprint = manifest["fingerprint"]
+    database = artifact(Path(manifest["profile_root"]), {
+        "path": "observations.sqlite", "sha256": fingerprint["profile_database_sha256"],
+    })
+    grid = build_grid(4)
+    scope = {}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".matched-validation-", dir=output.parent) as temporary:
+        stage = Path(temporary) / "profile-check"
+        stage.mkdir()
+        with sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True) as connection, torch.inference_mode():
+            for issue in ISSUES:
+                forecasts = {name: _issue_forecast(root, issue, grid, fingerprint, name)
+                             for name, root in zip(VARIANTS, (control, layer))}
+                n_measured = n_shared = 0
+                with ExitStack() as stack:
+                    writers = {name: stack.enter_context(gzip.open(
+                        stage / f"{name}-{issue:%Y%m%dT%H%M%SZ}.pairs.jsonl.gz", "wt", encoding="utf-8",
+                    )) for name in VARIANTS}
+                    for rows in _reference_rows(connection, issue):
+                        predictions = {name: predict_profiles_batched(frames, grid, PRESSURE_PA, rows)
+                                       for name, (frames, _) in forecasts.items()}
+                        common = predictions["control"][1] & predictions["layer"][1]
+                        n_measured += len(rows)
+                        n_shared += int(common.sum())
+                        for index in np.flatnonzero(common.numpy()):
+                            row = rows[index]
+                            keys = ("observation_id", "profile_id", "provider", "observed_at",
+                                    "latitude", "longitude", "pressure_pa", "variable", "units")
+                            pair = {key: row[key] for key in keys}
+                            pair.update(kind="profile", issue_time=issue.isoformat(), observed=row["value"])
+                            for name in VARIANTS:
+                                writers[name].write(json.dumps(
+                                    dict(pair, predicted=float(predictions[name][0][index])), allow_nan=False,
+                                ) + "\n")
+                if not n_shared:
+                    raise ValueError("No forecast-observation pairs shared by both experiments.")
+                scope[issue.isoformat()] = {
+                    "qc_admitted_measurements": n_measured, "common_pairs": n_shared,
+                    "forecast_sha256": {name: receipt["forecast_npz_sha256"] for name, (_, receipt) in forecasts.items()},
+                    "checkpoint_sha256": {name: receipt["checkpoint_sha256"] for name, (_, receipt) in forecasts.items()},
+                }
+        if sha256(database) != fingerprint["profile_database_sha256"]:
+            raise ValueError("Profile database changed during matching.")
+        for name in VARIANTS:
+            artifacts = list(sorted(stage.glob(f"{name}-*.pairs.jsonl.gz")))
+            summary = verify_pairs(artifacts)
+            for item in summary["inputs"]:
+                item["path"] = Path(item["path"]).name
+            atomic_json(stage / f"{name}-metrics.json", summary)
+        atomic_json(stage / "comparison.json", {
+            "scope": scope, "dataset_sha256": sha256(dataset / "dataset.json"),
+            "forecast_mask": "common geometric research issuance support",
+            "diagnostic_only": True, "scientific_acceptance": False,
+        })
+        if output.exists() or output.is_symlink():
+            raise FileExistsError("Output appeared during paired profile verification.")
+        stage.rename(output)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("control", "layer", "dataset", "preflight", "output"):
+        parser.add_argument(f"--{name}", type=Path, required=True)
+    args = parser.parse_args()
+    score(args.control, args.layer, args.dataset, args.preflight, args.output)
+
+
+if __name__ == "__main__":
+    main()
