@@ -213,8 +213,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("control", "layer", "dataset", "preflight", "climatology", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
-    args = parser.parse_args()
-    score(args.control, args.layer, args.dataset, args.preflight, args.output)
+    score(**vars(parser.parse_args()))
 
 
 if __name__ == "__main__":
