@@ -75,6 +75,13 @@ def forecast(dataset_path, training, output, device):
     output.mkdir(parents=True, exist_ok=False)
     issue_names = [issue.isoformat() for issue in DEVELOPMENT_ISSUES]
     limit = model.frozen_metadata["config"]["max_records_per_window"]
+    first, stop = model.frozen_metadata["identity"]["station_climatology_provenance"]["native_rows"]
+    train_months = np.array([(dataset.surface_start + timedelta(hours=hour)).month - 1
+                             for hour in range(first, stop)])
+    train_mask = dataset.surface.mask[first:stop, :, 0]
+    climate_support = np.stack([train_mask[train_months == month].any(axis=0)
+                                for month in range(12)])
+    temperature_climate = model.surface_monthly[..., 0].cpu().numpy()
     forecasts, persistence, climatology, support = [], [], [], []
     for issue in DEVELOPMENT_ISSUES:
         history, mask, profiles = dataset.forecast_history(issue, limit)
@@ -87,7 +94,7 @@ def forecast(dataset_path, training, output, device):
         forecasts.append(_rollout(model, history, mask, profiles, issue))
         persistence.append(persistence_surface(history, mask))
         months = [(issue + timedelta(hours=int(lead))).month - 1 for lead in LEADS]
-        climatology.append(model.surface_monthly[months].cpu().numpy())
+        climatology.append(np.where(climate_support[months], temperature_climate[months], np.nan))
         support.append({"surface_inputs": int(mask.sum()), "profile_inputs": len(profiles)})
     dataset.verify()
     result = output / "forecast.npz"
@@ -179,9 +186,11 @@ def score(dataset_path, training, output):
             raise ValueError("Station forecast leads differ.")
         metrics = score_temperature(arrays["forecast"][:, indices, :, :2],
                                     arrays["persistence"][..., 0],
-                                    arrays["climatology"][:, indices, :, 0],
+                                    arrays["climatology"][:, indices],
                                     np.asarray(target), np.asarray(masks))
     dataset.verify()
+    if receipt["forecast_sha256"] != sha256(source):
+        raise ValueError("Forecast arrays changed during scoring.")
     atomic_json(result, {"forecast_sha256": receipt["forecast_sha256"], "lead_hours": list(CHECK_LEADS),
                          "scientific_acceptance": False, **metrics})
     print(json.dumps(metrics, indent=2))
