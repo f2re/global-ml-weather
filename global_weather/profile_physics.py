@@ -40,6 +40,7 @@ class PhysicalPolicy:
     hydrostatic_thickness_weight: float = 0.0
 
     def __post_init__(self):
+        object.__setattr__(self, 'variable_weights', tuple(self.variable_weights))
         if self.schema != 'profile-physical-policy-1' or self.architecture not in ('legacy', 'hydrostatic_flow'):
             raise ValueError('Unknown physical profile policy or architecture.')
         if type(self.humidity_qc) is not bool:
