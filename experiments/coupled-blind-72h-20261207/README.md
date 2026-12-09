@@ -34,3 +34,5 @@
 [Реестр решений](decision-register.json) · [Порядок предрегистрации](../../standard/README.md).
 
 [Инженерная проверка P1](pressure-p1-engineering.md) описывает инерционный контроль и калибровку риска по эпизодам.
+
+[Проверка прогноза на development](development-forecast-verification.md) описывает проверку температуры и отображение профильных полей.
