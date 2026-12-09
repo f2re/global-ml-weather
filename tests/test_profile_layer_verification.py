@@ -131,3 +131,11 @@ def test_reject_unordered_profile_groups_duplicate_issues_and_observations(tmp_p
     path = archive(tmp_path / "once.pairs.jsonl.gz", [first])
     with pytest.raises(ValueError, match="Issue already supplied"):
         verify_pairs([path, path])
+
+
+def test_excludes_unstable_shear_at_nearly_equal_pressures(tmp_path):
+    rows = [pair("u", 70_000., 10., 11.), pair("u", 69_999.9, 8., 12.)]
+    report = verify_pairs([archive(tmp_path / "shear.pairs.jsonl.gz", rows)])
+    assert metrics(report, "u", pressure=700)["model"]["count"] == 2
+    assert report["counts"]["pressure_spans_outside_layer_bounds"] == 1
+    assert not report["layer_metrics"]

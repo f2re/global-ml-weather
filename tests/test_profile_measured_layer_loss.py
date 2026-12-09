@@ -136,3 +136,14 @@ def test_zero_layer_weight_preserves_original_policy_payload():
     for invalid in (-.01, 1.01, True, float('nan')):
         with pytest.raises(ValueError, match='hydrostatic_thickness_weight'):
             parse_policy({'hydrostatic_thickness_weight': invalid})
+
+
+def test_pressure_coverage_marks_only_pairs_accepted_by_operator(monkeypatch):
+    rows = [measured('u', 'accepted', pressure=97_500.), measured('v', 'outside', pressure=20_000.)]
+    monkeypatch.setattr(observation_operator, '_prediction',
+                        lambda frames, grid, row, axis, neighbours:
+                        (torch.tensor(2.), (0,)) if row['observation_id'] == 'accepted' else None)
+    model = SimpleNamespace(normalization=FixedNorms(), grid=None, pressure_pa=AXIS_PA)
+    _, _, report = physical_objective(model, [SIX_HOUR_FRAME], rows, PhysicalPolicy())
+    assert report['accepted_by_level'][PRESSURE_HPA.index(975)] == [0, 0, 1, 0, 0]
+    assert report['accepted_by_level'][PRESSURE_HPA.index(200)] == [0, 0, 0, 0, 0]

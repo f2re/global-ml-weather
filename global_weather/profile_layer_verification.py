@@ -12,7 +12,7 @@ import math
 from pathlib import Path
 
 from .pipeline.io import atomic_json, sha256
-from .profile_physics import EPSILON, RD
+from .profile_physics import EPSILON, MAX_LAYER_LOG_PRESSURE_SPAN, MIN_LAYER_LOG_PRESSURE_SPAN, RD
 from .vertical import PRESSURE_HPA, PROFILE_UNITS, PROFILE_VARIABLES
 
 PRESSURES_PA = tuple(p * 100 for p in PRESSURE_HPA)
@@ -203,6 +203,9 @@ def _add_layers(levels, lead, layers, counts):
     pressures = sorted(levels, reverse=True)
     for lower, upper in zip(pressures, pressures[1:]):
         dlnp = math.log1p((lower - upper) / upper)
+        if not MIN_LAYER_LOG_PRESSURE_SPAN <= dlnp <= MAX_LAYER_LOG_PRESSURE_SPAN:
+            counts["pressure_spans_outside_layer_bounds"] += 1
+            continue
         bottom, top = levels[lower], levels[upper]
         phi = None
         for quantity, field, scale in (
@@ -304,6 +307,7 @@ def verify_pairs(paths):
             "error": "forecast minus observation",
             "density": "derived proxy on exactly collocated T/q, rho = p/[Rd*T*(1+(1/epsilon-1)*q)]",
             "layers": "adjacent measured pressures in the same provider/launch/time/location",
+            "layer_log_pressure_span_bounds": [MIN_LAYER_LOG_PRESSURE_SPAN, MAX_LAYER_LOG_PRESSURE_SPAN],
             "shear": "(upper wind minus lower wind) / ln(lower pressure / upper pressure)",
             "hydrostatic_residual": "difference of model and observational residuals, "
                                     "R=delta(Phi)-Rd*mean(Tv)*ln(lower pressure / upper pressure)",

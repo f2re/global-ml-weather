@@ -325,19 +325,23 @@ def physical_objective(model, frames, targets, policy: PhysicalPolicy):
     residuals_by_var_level = defaultdict(list)
     linear_counts = [0]*5
     p = np.array(PRESSURE_HPA, dtype=float)*100
+    accepted_by_level = np.zeros((len(p), len(VARIABLES)), dtype=np.int64)
     w_levels = compute_vertical_quadrature_weights(p, policy.quadrature_mode)
     origin = utc(frames[0].valid_time)
 
     wind_pairs = defaultdict(list)
     layer_columns = defaultdict(lambda: defaultdict(list))
     delta = policy.huber_delta
+    measure_layers = (policy.hydrostatic_thickness_weight > 0
+                      or (getattr(model, 'diagnose_measured_layers', False) and not model.training))
+    pressure_axis = model.pressure_pa.detach().cpu().numpy()
 
     for r in targets:
         v = VARIABLES.index(r['variable'])
         _, std, supported = model.normalization.at(v, r['pressure_pa'])
         if not supported:
             continue
-        result = _prediction(frames, model.grid, r, model.pressure_pa, 3)
+        result = _prediction(frames, model.grid, r, pressure_axis, 3)
         if result is None:
             continue
         predicted = result[0]
@@ -365,6 +369,7 @@ def physical_objective(model, frames, targets, policy: PhysicalPolicy):
 
         provider = str(r.get('provider'))
         counts[v] += 1
+        accepted_by_level[level, v] += 1
         physical_errors[v].append(predicted.detach() - truth)
         if policy.coupled_wind_loss and v in (2, 3) and (key := _collocation(r)) is not None:
             wind_pairs[(lead, level, provider, group, key)].append((v, residual, quality))
@@ -372,7 +377,7 @@ def physical_objective(model, frames, targets, policy: PhysicalPolicy):
             term = _huber_magnitude(absolute, delta)
             bins[(v, lead, level, provider, group)].append((term, float(quality)))
             linear_counts[v] += int(bool(absolute.detach() > delta))
-        if policy.hydrostatic_thickness_weight and v == 4 and (key := _collocation(r)) is not None:
+        if measure_layers and v == 4 and (key := _collocation(r)) is not None:
             _, _, when, pressure, latitude, longitude = key
             _, temp_sigma, temp_support = model.normalization.at(0, pressure)
             if temp_support and math.isfinite(temp_sigma) and temp_sigma > 0:
@@ -449,6 +454,7 @@ def physical_objective(model, frames, targets, policy: PhysicalPolicy):
                            for v in variables) / sum(policy.variable_weights[v] for v in variables)
 
     report = {'schema': 'profile-physical-objective-report-1', 'accepted': counts,
+              'accepted_by_level': accepted_by_level.tolist(),
               'profile_pressure_lead_groups': len(bins),
               'variable_loss': {VARIABLES[v]: float(x.detach()) for v, x in terms.items()},
               'physical_rmse': {VARIABLES[v]: float(torch.stack(x).square().mean().sqrt())
@@ -460,7 +466,7 @@ def physical_objective(model, frames, targets, policy: PhysicalPolicy):
               'hydrostatic_thickness_pairs': 0,
               'hydrostatic_thickness_rmse_k': None,
               'normalization_changed': False}
-    if policy.hydrostatic_thickness_weight:
+    if measure_layers:
         thickness, pair_count, rmse_k = _observed_layer_objective(layer_columns, delta)
         if thickness is not None:
             loss = loss + policy.hydrostatic_thickness_weight * thickness

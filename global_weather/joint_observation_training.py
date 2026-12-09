@@ -34,6 +34,7 @@ from .profile_training import DEFAULT_CONFIG as PROFILE_DEFAULT_CONFIG, identity
 from .profile_training_v2 import objective
 from .station_anomaly_model import anomaly_loss
 from .station_climatology import StationClimatology
+from .vertical import PRESSURE_HPA, PROFILE_VARIABLES
 
 STATUS = 'joint_measured_observation_research_trained'
 MESH8_ROLE = 'mesh8_end_to_end_qualification'
@@ -44,6 +45,7 @@ JOINT_SOURCE_FILES = (
     'joint_observation_data.py', 'mesh8_climatology.py', 'observation_data.py',
     'profile_hydrostatic_model.py', 'profile_model_v2.py', 'profile_physics.py',
     'profile_seasonal_model.py', 'station_climatology.py',
+    'analysis/observation_operator.py', 'profile_training.py', 'vertical.py',
 )
 
 
@@ -224,6 +226,7 @@ def _build(dataset, norms, config, station_climate, device, climate_path=None, s
     model.static_fingerprint = static.get('fingerprint') if static is not None else None
     model.physical_policy = parse_policy(config['physical_policy'])
     model.edge_chunk_size = config.get('edge_chunk_size')
+    model.diagnose_measured_layers = config.get('validation_reduction') == 'segmented'
     return model
 
 
@@ -301,7 +304,10 @@ def _batch(model, dataset, issue, limit, rollout_hours, *, do_backward=False, su
         base_profile = 0.0
         thickness_loss = 0.0
         thickness_pairs = 0
+        thickness_squares = 0.0
+        squared_profile_errors = np.zeros(5)
         total_coverage = np.zeros(5, dtype=int)
+        accepted_by_level = np.zeros((len(PRESSURE_HPA), 5), dtype=int)
         ym_sum = target_mask.sum((0, 1))
 
         for seg, (start_step, end_step) in enumerate(segments):
@@ -323,7 +329,16 @@ def _batch(model, dataset, issue, limit, rollout_hours, *, do_backward=False, su
                 base_profile += float(objective_report.get(
                     'loss_without_thickness', loss_p.detach())) / active_profile_segments
                 thickness_loss += objective_report.get('hydrostatic_thickness_loss', 0.) / active_profile_segments
-                thickness_pairs += objective_report.get('hydrostatic_thickness_pairs', 0)
+                n_layers = objective_report.get('hydrostatic_thickness_pairs', 0)
+                thickness_pairs += n_layers
+                if n_layers:
+                    thickness_squares += n_layers * objective_report['hydrostatic_thickness_rmse_k'] ** 2
+                for index, variable in enumerate(PROFILE_VARIABLES[:5]):
+                    rmse = objective_report.get('physical_rmse', {}).get(variable)
+                    if rmse is not None:
+                        squared_profile_errors[index] += cov[index] * rmse ** 2
+                if 'accepted_by_level' in objective_report:
+                    accepted_by_level += np.asarray(objective_report['accepted_by_level'])
             else:
                 loss_p = None
 
@@ -362,6 +377,10 @@ def _batch(model, dataset, issue, limit, rollout_hours, *, do_backward=False, su
             'loss_without_thickness': base_profile,
             'hydrostatic_thickness_loss': thickness_loss,
             'hydrostatic_thickness_pairs': thickness_pairs,
+            'hydrostatic_thickness_rmse_k': (thickness_squares / thickness_pairs) ** .5 if thickness_pairs else None,
+            'physical_rmse': {variable: float((squared_profile_errors[index] / total_coverage[index]) ** .5)
+                              for index, variable in enumerate(PROFILE_VARIABLES[:5]) if total_coverage[index]},
+            'accepted_by_level': accepted_by_level.tolist(),
         }
         p_tensor = torch.tensor(total_p, device=model.xyz.device)
         s_tensor = torch.tensor(total_s, device=model.xyz.device)
@@ -390,11 +409,14 @@ def score(model, dataset, config, split, issues=None):
     raw_profile_rows = []
     augmented_profile_rows = []
     thickness_pairs = 0
+    thickness_squares = 0.0
+    paired_counts = np.zeros(5, dtype=int)
+    squared_profile_errors = np.zeros(5)
     with torch.no_grad():
         if issues is None:
             issues = supported_issues(dataset, split, config['max_'+split+'_issues'], config['rollout_hours'])
         for issue in issues:
-            p, s, *_ = _batch(model, dataset, issue, config['max_records_per_window'], config['rollout_hours'],
+            p, s, coverage, *_ = _batch(model, dataset, issue, config['max_records_per_window'], config['rollout_hours'],
                               target_limit=config.get('max_profile_targets_per_window'),
                               segment_hours=config.get('segment_hours', 6),
                               segmented_validation=config.get('validation_reduction') == 'segmented')
@@ -402,7 +424,15 @@ def score(model, dataset, config, split, issues=None):
             rows.append((float(report.get('loss_without_thickness', p)), float(s)))
             raw_profile_rows.append(float(report.get('unpenalized_loss', p)))
             augmented_profile_rows.append(float(p))
-            thickness_pairs += report.get('hydrostatic_thickness_pairs', 0)
+            n_layers = report.get('hydrostatic_thickness_pairs', 0)
+            thickness_pairs += n_layers
+            if n_layers:
+                thickness_squares += n_layers * report['hydrostatic_thickness_rmse_k'] ** 2
+            for index, variable in enumerate(PROFILE_VARIABLES[:5]):
+                rmse = report.get('physical_rmse', {}).get(variable)
+                if rmse is not None:
+                    paired_counts[index] += coverage[index]
+                    squared_profile_errors[index] += coverage[index] * rmse ** 2
     if not rows:
         raise ValueError('No joint '+split+' support.')
     means = np.mean(rows, axis=0)
@@ -412,6 +442,10 @@ def score(model, dataset, config, split, issues=None):
             'profile_raw': raw_p_mean,
             'profile_augmented': float(np.mean(augmented_profile_rows)),
             'hydrostatic_thickness_pairs': thickness_pairs,
+            'hydrostatic_thickness_rmse_k': (thickness_squares / thickness_pairs) ** .5 if thickness_pairs else None,
+            'profile_physical': {variable: {'rmse': float((squared_profile_errors[index] / paired_counts[index]) ** .5),
+                                            'count': int(paired_counts[index])}
+                                 for index, variable in enumerate(PROFILE_VARIABLES[:5]) if paired_counts[index]},
             'issues': len(rows), 'rollout_hours': config['rollout_hours'],
             'reduction': config.get('validation_reduction', 'full_window'),
             'dataset_horizon_hours': dataset.horizon_hours}
@@ -652,14 +686,14 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
             for issue in issues:
                 optimizer.zero_grad(set_to_none=True)
                 if config['rollout_hours'] > 3:
-                    p, s, coverage, targets, nc, qc = _batch(
+                    p, s, coverage, _, nc, qc = _batch(
                         model, dataset, issue, config['max_records_per_window'], config['rollout_hours'],
                         do_backward=True, surface_weight=config['surface_weight'],
                         target_limit=config.get('max_profile_targets_per_window'),
                         segment_hours=config.get('segment_hours', 6))
                     loss = (1-config['surface_weight'])*p+config['surface_weight']*s
                 else:
-                    p, s, coverage, targets, nc, qc = _batch(
+                    p, s, coverage, _, nc, qc = _batch(
                         model, dataset, issue, config['max_records_per_window'], config['rollout_hours'],
                         target_limit=config.get('max_profile_targets_per_window'))
                     loss = (1-config['surface_weight'])*p+config['surface_weight']*s
@@ -672,11 +706,8 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
                 for name, param in model.named_parameters():
                     if param.grad is not None and not torch.isfinite(param.grad).all(): raise FloatingPointError('Nonfinite gradient: '+name)
                     gradients[name] = gradients.get(name, False) or (param.grad is not None and bool(param.grad.abs().sum() > 0))
-                from .profile_training import VARIABLES
-                for target in targets:
-                    index = VARIABLES.index(target['variable'])
-                    level = int(np.abs(np.log(norms.pressure_pa)-np.log(target['pressure_pa'])).argmin())
-                    trained[level, index] = True
+                if 'accepted_by_level' in objective_report:
+                    trained |= np.asarray(objective_report['accepted_by_level']) > 0
                 torch.nn.utils.clip_grad_norm_(model.parameters(), config['gradient_clip'], error_if_nonfinite=True)
                 optimizer.step(); losses.append(float(loss.detach()))
                 save(output/'progress.json', {'epoch': epoch, 'optimizer_steps': len(losses), 'train_issues': len(issues),
