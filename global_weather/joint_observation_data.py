@@ -218,10 +218,13 @@ class JointObservationDataset:
                                                          issue=issue), limit)
         return values, mask.copy(), profiles
 
-    def sample(self, issue, limit=2000, *, target_horizon_hours=None):
+    def sample(self, issue, limit=2000, *, target_horizon_hours=None, target_limit=None):
         """Raw surface inputs/targets plus unmodified actual-pressure profile scalars."""
         if type(limit) is not int or limit < 1:
             raise ValueError('Profile scalar limit must be a positive integer.')
+        target_limit = limit if target_limit is None else target_limit
+        if type(target_limit) is not int or target_limit < 1:
+            raise ValueError('Profile target limit must be a positive integer.')
         target_horizon = self.horizon_hours if target_horizon_hours is None else target_horizon_hours
         if type(target_horizon) is not int or not 3 <= target_horizon <= self.horizon_hours or target_horizon % 3:
             raise ValueError('Target horizon must fit the guarded joint forecast window.')
@@ -237,7 +240,7 @@ class JointObservationDataset:
                                                               issue=issue, split=split), limit)
         profile_targets = bounded_records(
             self.profile.records(issue, issue + timedelta(hours=target_horizon), split=split),
-            limit,
+            target_limit,
             segment_origin=issue if target_horizon > 6 else None,
             segment_hours=6 if target_horizon > 6 else None,
         )

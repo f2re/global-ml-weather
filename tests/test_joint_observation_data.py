@@ -300,7 +300,7 @@ def test_dataset_sample_segments_profile_targets_over_multi_segment_horizon():
             return [] if kwargs.get('issue') else dense + sparse
 
     dataset = _adapter(Profile())
-    *_, profile_targets = dataset.sample(issue, limit=10)
+    *_, profile_targets = dataset.sample(issue, limit=1, target_limit=10)
     assert len(profile_targets) == 10
     assert any(r['observation_id'] == 'rare-seg5' for r in profile_targets)
 
@@ -348,6 +348,13 @@ def test_segmented_rollout_loss_averages_active_profile_segments(monkeypatch):
         ),
     )
     p_single, *_ = jtrain._batch(net, StubDataset(target_seg0), issue, 100, 12, do_backward=True)
-    p_both, *_ = jtrain._batch(net, StubDataset(target_seg0 + target_seg1), issue, 100, 12, do_backward=True)
+    p_both, _, counts, *_ = jtrain._batch(net, StubDataset(target_seg0 + target_seg1), issue, 100, 9,
+                                        do_backward=True)
     assert float(p_single) == pytest.approx(2.0, abs=1e-6)
     assert float(p_both) == pytest.approx(3.0, abs=1e-6)
+    assert counts.tolist() == [2, 0, 0, 0, 0]
+    net.eval()
+    with torch.no_grad():
+        p_eval, *_ = jtrain._batch(net, StubDataset(target_seg0 + target_seg1), issue, 100, 9,
+                                  segmented_validation=True)
+    assert float(p_eval) == pytest.approx(float(p_both), abs=1e-6)
