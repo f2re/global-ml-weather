@@ -14,7 +14,7 @@ from global_weather.joint_monthly_verification import persistence_surface
 from global_weather.joint_observation_inference import validate_history
 from global_weather.joint_observation_training import load_frozen, normalized_history
 from global_weather.observations import utc
-from global_weather.pipeline.io import atomic_json, sha256
+from global_weather.pipeline.io import artifact, atomic_json, local_path, read_arrays, read_json, sha256
 from global_weather.profile_physics import screen_humidity
 
 
@@ -23,6 +23,7 @@ PILOT_WEIGHT = "f25bfc7d12fc165bd9833d522380a08961d4703b5aac8198e87bf7d20d2e0beb
 DEVELOPMENT_ISSUES = tuple(utc(f"2025-{month}-15T00:00:00Z") for month in ("01", "04", "07", "10"))
 LEADS = np.arange(3, 73, 3)
 CHECK_LEADS = (24, 48, 72)
+FORECAST_BYTE_LIMIT = 16 * 1024**2
 
 
 def _asof_model(dataset_path, training, device):
@@ -31,6 +32,8 @@ def _asof_model(dataset_path, training, device):
         ["git", "status", "--porcelain", "--untracked-files=no"], text=True,
     ).strip():
         raise ValueError("Run from the exact joint-physical pilot source checkout.")
+    if read_json(local_path(training, "best.json"))["sha256"] != PILOT_WEIGHT:
+        raise ValueError("The preregistered checkpoint is required.")
     model, dataset = load_frozen(dataset_path, training, device=device)
     if (model.frozen_checkpoint_sha256 != PILOT_WEIGHT or model.grid.level != 8
             or model.frozen_metadata["config"]["rollout_hours"] != 72):
@@ -107,7 +110,7 @@ def forecast(dataset_path, training, output, device):
         "forecast_sha256": sha256(result), "forecast_device": str(model.xyz.device),
         "torch_peak_reserved_bytes": (torch.cuda.max_memory_reserved(model.xyz.device)
                                       if model.xyz.device.type == "cuda" else None),
-        "future_targets_read": False, "scientific_acceptance": False,
+        "target_windows_queried": False, "scientific_acceptance": False,
     })
 
 
@@ -156,20 +159,24 @@ def score_temperature(forecast_values, persistence, climatology, target, target_
     }
 
 
-def score(dataset_path, training, output):
-    receipt = json.loads((output / "forecast.json").read_text())
-    source = output / "forecast.npz"
+def score(dataset_path, training, output, forecast_protocol_sha256=None):
+    protocol = sha256(Path(__file__))
+    receipt = read_json(local_path(output, "forecast.json"))
     result = output / "scores.json"
     if result.exists():
         raise FileExistsError("Development comparison already exists.")
     if (receipt.get("schema") != "joint-development-temperature-forecast-1"
             or receipt.get("checkpoint_sha256") != PILOT_WEIGHT
             or receipt.get("source_revision") != PILOT_SOURCE
-            or receipt.get("protocol_sha256") != sha256(Path(__file__))
-            or receipt.get("forecast_sha256") != sha256(source)
+            or receipt.get("protocol_sha256") != (forecast_protocol_sha256 or protocol)
             or receipt.get("issue_times_utc") != [issue.isoformat() for issue in DEVELOPMENT_ISSUES]
-            or receipt.get("future_targets_read") is not False):
+            or receipt.get("target_windows_queried", receipt.get("future_targets_read")) is not False):
         raise ValueError("Frozen development forecasts or their protocol changed.")
+    source = artifact(output, {"path": "forecast.npz", "sha256": receipt["forecast_sha256"]},
+                      limit=FORECAST_BYTE_LIMIT)
+    arrays = read_arrays(source, limit=FORECAST_BYTE_LIMIT)
+    if not np.array_equal(arrays["leads"], LEADS):
+        raise ValueError("Station forecast leads differ.")
     _, dataset = _asof_model(dataset_path, training, "cpu")
     if receipt.get("dataset") != dataset.fingerprint:
         raise ValueError("Forecast and score datasets differ.")
@@ -181,17 +188,15 @@ def score(dataset_path, training, output):
         _, _, native, native_mask, _, _ = dataset.sample(issue, limit=1)
         target.append(native[indices, :, 0])
         masks.append(native_mask[indices, :, 0])
-    with np.load(source, allow_pickle=False) as arrays:
-        if not np.array_equal(arrays["leads"], LEADS):
-            raise ValueError("Station forecast leads differ.")
-        metrics = score_temperature(arrays["forecast"][:, indices, :, :2],
-                                    arrays["persistence"][..., 0],
-                                    arrays["climatology"][:, indices],
-                                    np.asarray(target), np.asarray(masks))
+    metrics = score_temperature(arrays["forecast"][:, indices, :, :2],
+                                arrays["persistence"][..., 0],
+                                arrays["climatology"][:, indices],
+                                np.asarray(target), np.asarray(masks))
     dataset.verify()
     if receipt["forecast_sha256"] != sha256(source):
         raise ValueError("Forecast arrays changed during scoring.")
     atomic_json(result, {"forecast_sha256": receipt["forecast_sha256"], "lead_hours": list(CHECK_LEADS),
+                         "forecast_protocol_sha256": receipt["protocol_sha256"], "score_protocol_sha256": protocol,
                          "scientific_acceptance": False, **metrics})
     print(json.dumps(metrics, indent=2))
 
@@ -203,12 +208,15 @@ def main():
     parser.add_argument("--training", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--device", default="auto", choices=("auto", "cpu", "cuda:0"))
+    parser.add_argument("--forecast-protocol-sha256", help="Expected hash of a separately frozen forecast script.")
     args = parser.parse_args()
+    if args.mode == "forecast" and args.forecast_protocol_sha256 is not None:
+        parser.error("--forecast-protocol-sha256 is for scoring a prior forecast")
     torch.set_num_threads(8)
     if args.mode == "forecast":
         forecast(args.dataset, args.training, args.output, args.device)
     else:
-        score(args.dataset, args.training, args.output)
+        score(args.dataset, args.training, args.output, args.forecast_protocol_sha256)
 
 
 if __name__ == "__main__":

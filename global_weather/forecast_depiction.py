@@ -2,14 +2,16 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import numpy as np
 
 from .grid import build_grid, build_mesh8_grid, grid_cell_count, unit_xyz
-from .pipeline.io import artifact, atomic_json, local_path, read_json, sha256
+from .pipeline.io import MAX_JSON, artifact, atomic_json, local_path, parse_json, sha256
 from .vertical import PRESSURE_HPA, PROFILE_UNITS, PROFILE_VARIABLES
 
 _LEADS = tuple(range(0, 73, 3))
@@ -33,12 +35,21 @@ def _utc(text):
     return issue.astimezone(timezone.utc)
 
 
+def _bounded_manifest(path):
+    if not path.is_file() or path.stat().st_size > MAX_JSON:
+        raise ValueError("Forecast manifest must be a bounded regular file.")
+    with path.open("rb") as handle:
+        raw = handle.read(MAX_JSON + 1)
+    if len(raw) > MAX_JSON:
+        raise ValueError("Forecast manifest has exceeded its size limit.")
+    return parse_json(raw.decode("utf-8")), hashlib.sha256(raw).hexdigest()
+
+
 def _source_bundle(source, issue):
     """Recognise an issued joint product or the explicitly identified legacy snapshot."""
     current = local_path(source, "forecast.json")
     if current.exists():
-        manifest_sha = sha256(current)
-        metadata = read_json(current)
+        metadata, manifest_sha = _bounded_manifest(current)
         if (metadata["schema"] != "joint-observation-research-forecast-1"
                 or _utc(metadata["issue_time"]) != issue
                 or metadata["lead_hours"] != list(_LEADS)
@@ -55,8 +66,7 @@ def _source_bundle(source, issue):
                 mesh, "profile_variable_mask")
 
     legacy = local_path(source, "manifest.json")
-    manifest_sha = sha256(legacy)
-    metadata = read_json(legacy)
+    metadata, manifest_sha = _bounded_manifest(legacy)
     if metadata["architecture"] != "joint-measured-coupled-trend-v1" or metadata["horizon_hours"] != 72:
         raise ValueError("Unknown historical snapshot or incomplete forecast horizon.")
     windows = [window for window in metadata["windows"] if _utc(window["issue"]) == issue]
@@ -236,11 +246,17 @@ def depict_forecast(source, issue_time, output, *, variable="temperature", press
     if output.exists() or output.is_symlink() or any(parent.is_symlink() for parent in output.parents):
         raise FileExistsError("Choose a new depiction directory without symlink parents.")
     fields, report = read_forecast_maps(source, issue_time, variable=variable, pressure_hpa=pressure_hpa)
-    output.mkdir(parents=True)
-    png = output / "forecast.png"
-    render_maps(fields, report, png)
-    report["figure"] = {"path": png.name, "sha256": sha256(png)}
-    atomic_json(output / "depiction.json", report)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".depiction-", dir=output.parent) as temporary:
+        stage = Path(temporary) / "product"
+        stage.mkdir()
+        png = stage / "forecast.png"
+        render_maps(fields, report, png)
+        report["figure"] = {"path": png.name, "sha256": sha256(png)}
+        atomic_json(stage / "depiction.json", report)
+        if output.exists() or output.is_symlink():
+            raise FileExistsError("Depiction output appeared during rendering.")
+        stage.rename(output)
     return report
 
 

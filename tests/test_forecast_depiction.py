@@ -117,3 +117,25 @@ def test_cli_records_figure_hash_and_refuses_to_overwrite(tmp_path, monkeypatch)
     assert metadata["figure"]["sha256"] == sha256(output / "forecast.png")
     with pytest.raises(FileExistsError):
         depiction.main(args)
+
+
+def test_manifest_validation_happens_before_reading_a_nonregular_path(tmp_path):
+    import os
+
+    os.mkfifo(tmp_path / "forecast.json")
+    with pytest.raises(ValueError, match="bounded regular file"):
+        depiction.read_forecast_maps(tmp_path, ISSUE.isoformat())
+
+
+def test_render_failure_leaves_the_requested_destination_free(tmp_path, monkeypatch):
+    write_joint_forecast(tmp_path)
+    output = tmp_path / "depiction"
+
+    def interrupted_render(fields, report, path):
+        path.write_bytes(b"partial")
+        raise OSError("render failed")
+
+    monkeypatch.setattr(depiction, "render_maps", interrupted_render)
+    with pytest.raises(OSError, match="render failed"):
+        depiction.depict_forecast(tmp_path, ISSUE.isoformat(), output)
+    assert not output.exists()
