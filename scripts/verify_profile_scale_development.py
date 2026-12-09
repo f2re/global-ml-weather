@@ -17,6 +17,7 @@ import torch
 
 from global_weather.analysis.batched_profile_operator import predict_profiles_batched
 from global_weather.grid import build_grid
+from global_weather.joint_observation_training import _config
 from global_weather.observations import utc
 from global_weather.pipeline.io import artifact, atomic_json, local_path, read_arrays, read_json, sha256
 from global_weather.profile_layer_verification import MAX_PROFILE_ROWS, verify_pairs
@@ -28,21 +29,33 @@ TRAINING_REVISION = "6d993be0ad168dacf174d87530c4f8b55374d4a8"
 LEADS = list(range(0, 73, 3))
 PRESSURE_PA = np.asarray(PRESSURE_HPA) * 100
 VARIANTS = ("control", "layer")
+CONFIG_ROOT = Path(__file__).resolve().parents[1] / "experiments" / "measured-profile-scale"
 
 
-def _issue_forecast(root, issue, grid, fingerprint, variant):
+def _checkpoint_config(variant):
+    config = read_json(CONFIG_ROOT / f"{variant}.json")
+    config["experiment_id"] += "-batched"
+    config["physical_policy"]["batched_profile_operator"] = True
+    return json.loads(json.dumps(_config(config)))
+
+
+def _issue_forecast(root, issue, grid, fingerprint, config, norm_sha):
     directory = local_path(root, issue.strftime("%Y%m%dT%H%M%SZ"))
     receipt = read_json(local_path(directory, "completion.json"))
+    identity = receipt["identity"]
     if (receipt["schema"] != "joint-observation-research-forecast-1"
             or utc(receipt["issue_time"]) != issue or receipt["lead_hours"] != LEADS
             or receipt["profile_variables"] != list(PROFILE_VARIABLES)
             or receipt["profile_units"] != list(PROFILE_UNITS)
             or receipt["pressure_pa"] != PRESSURE_PA.tolist()
             or receipt["source_revision"] != TRAINING_REVISION
-            or receipt["identity"]["joint_fingerprint"] != fingerprint
+            or identity["commit"] != TRAINING_REVISION
+            or identity["joint_fingerprint"] != fingerprint
+            or identity["norm_sha256"] != norm_sha
+            or receipt["checkpoint_config"] != config or identity["config"] != config
             or receipt["grid_fingerprint"] != grid.fingerprint
             or receipt["future_targets_read"] is not False
-            or receipt["identity"]["experiment_id"] != f"measured-profile-scale-mesh4-{variant}-batched"
+            or identity["experiment_id"] != config["experiment_id"]
             or receipt["mesh_level"] != 4):
         raise ValueError("Development forecast metadata differs from the fixed protocol.")
     forecast = artifact(directory, {"path": "forecast.npz", "sha256": receipt["forecast_npz_sha256"]},
@@ -84,7 +97,9 @@ def score(control, layer, dataset, preflight, output):
         raise FileExistsError("A new paired forecast output is required.")
     manifest = read_json(local_path(dataset, "dataset.json"))
     evidence = read_json(preflight)
-    if evidence["status"] != "structural_pass" or evidence["manifest_sha256"]["joint"] != sha256(dataset / "dataset.json"):
+    if (evidence["status"] != "structural_pass"
+            or evidence["manifest_sha256"]["joint"] != sha256(dataset / "dataset.json")
+            or evidence["manifest_sha256"]["config"] != sha256(CONFIG_ROOT / "control.json")):
         raise ValueError("The fixed development selection failed its structural check.")
     selection = [utc(row["utc"]) for row in evidence["selected"]["validation"]]
     if any(abs(issue - prior) < timedelta(hours=84) for issue in ISSUES for prior in selection):
@@ -95,14 +110,21 @@ def score(control, layer, dataset, preflight, output):
     })
     grid = build_grid(4)
     scope = {}
+    checkpoints = {}
+    configs = {name: _checkpoint_config(name) for name in VARIANTS}
+    norm_sha = evidence["manifest_sha256"]["norm"]
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".matched-validation-", dir=output.parent) as temporary:
         stage = Path(temporary) / "profile-check"
         stage.mkdir()
         with sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True) as connection, torch.inference_mode():
             for issue in ISSUES:
-                forecasts = {name: _issue_forecast(root, issue, grid, fingerprint, name)
+                forecasts = {name: _issue_forecast(root, issue, grid, fingerprint, configs[name], norm_sha)
                              for name, root in zip(VARIANTS, (control, layer))}
+                for name, (_, receipt) in forecasts.items():
+                    ref = (receipt["checkpoint_sha256"], receipt["checkpoint_epoch"])
+                    if checkpoints.setdefault(name, ref) != ref:
+                        raise ValueError("A variant must use the same frozen checkpoint for both issues.")
                 n_measured = n_shared = 0
                 with ExitStack() as stack:
                     writers = {name: stack.enter_context(gzip.open(
@@ -141,6 +163,8 @@ def score(control, layer, dataset, preflight, output):
             atomic_json(stage / f"{name}-metrics.json", summary)
         atomic_json(stage / "comparison.json", {
             "scope": scope, "dataset_sha256": sha256(dataset / "dataset.json"),
+            "preflight_sha256": sha256(preflight), "training_revision": TRAINING_REVISION,
+            "protocol_config_sha256": {name: sha256(CONFIG_ROOT / f"{name}.json") for name in VARIANTS},
             "forecast_mask": "common geometric research issuance support",
             "diagnostic_only": True, "scientific_acceptance": False,
         })
