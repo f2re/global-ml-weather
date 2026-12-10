@@ -5,7 +5,7 @@ import torch
 
 from global_weather.direct_wind_momentum import IsobaricGradient, forced_coriolis
 from global_weather.grid import EARTH_RADIUS_M, build_grid
-from global_weather.profile_momentum_diagnostics import _tangent_basis
+from global_weather.profile_momentum_diagnostics import _tangent_basis, horizontal_momentum_terms
 
 
 def test_coriolis_sign_and_speed():
@@ -34,7 +34,11 @@ def test_isobaric_gradient_sign_per_level_and_missing_neighbour():
     valid = torch.ones_like(phi, dtype=torch.bool)
     acceleration, supported = stencil.acceleration(phi, valid)
     assert supported.all()
-    np.testing.assert_allclose(acceleration[:, 0], -basis @ a, atol=.002)
+    wind = np.zeros((3, grid.n_cells, 2))
+    reference = horizontal_momentum_terms(
+        grid, wind, phi[:, 0].numpy(), np.ones_like(wind, bool), valid[:, 0].numpy(), 10800,
+    )
+    np.testing.assert_allclose(acceleration[:, 0], -reference["geopotential_gradient"], atol=1e-13, rtol=0.)
     torch.testing.assert_close(acceleration[:, 1], torch.zeros_like(acceleration[:, 1]), atol=0., rtol=0.)
     valid[0, 0] = False
     phi[0, 0] = torch.nan
@@ -45,3 +49,17 @@ def test_isobaric_gradient_sign_per_level_and_missing_neighbour():
     assert torch.equal(~supported[:, 0], excluded)
     assert supported[:, 1].all()
     assert masked[excluded, 0].eq(0).all()
+
+
+def test_spherical_gradient_converges_under_mesh_refinement():
+    errors = []
+    direction = np.array([.4, -.7, .2])
+    for level in (2, 3, 4):
+        grid = build_grid(level)
+        basis = _tangent_basis(grid.xyz)
+        phi = torch.tensor((grid.xyz @ direction * EARTH_RADIUS_M)[:, None])
+        stencil = IsobaricGradient(grid, basis, device="cpu", dtype=phi.dtype)
+        acceleration, _ = stencil.acceleration(phi, torch.ones_like(phi, dtype=torch.bool))
+        errors.append(np.sqrt(np.mean((acceleration[:, 0].numpy() + basis @ direction)**2)))
+    assert errors[1] < .6 * errors[0]
+    assert errors[2] < .6 * errors[1]
