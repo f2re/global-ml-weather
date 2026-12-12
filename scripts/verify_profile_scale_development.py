@@ -163,6 +163,7 @@ def score(control, layer, dataset, preflight, climatology, output, *,
                 }
                 controls = {}
                 surface_inputs = {}
+                replay = {}
                 for name, (_, receipt) in forecasts.items():
                     ref = (receipt["checkpoint_sha256"], receipt["checkpoint_epoch"])
                     if checkpoints.setdefault(name, ref) != ref:
@@ -174,10 +175,11 @@ def score(control, layer, dataset, preflight, climatology, output, *,
                         "path": "profile_inputs.json", "sha256": receipt["input_provenance"]["profile_input_sha256"],
                     }, limit=16 * 1024**2)
                     surface_inputs[name] = receipt["input_provenance"]["surface_input_sha256"]
+                    replay[name] = receipt["input_provenance"].get("replay_surface")
                     artifact(issue_dir, {"path": "inputs.npz", "sha256": surface_inputs[name]}, limit=16 * 1024**2)
                 if sha256(controls["control"]) != sha256(controls["layer"]):
                     raise ValueError("Both variants must receive identical causal profile inputs.")
-                if surface_inputs["control"] != surface_inputs["layer"]:
+                if surface_inputs["control"] != surface_inputs["layer"] or replay["control"] != replay["layer"]:
                     raise ValueError("Both variants must receive identical causal surface inputs.")
                 history = read_json(controls["control"])
                 if any(not (issue - timedelta(hours=12) < utc(row["observed_at"]) <= issue
@@ -225,6 +227,7 @@ def score(control, layer, dataset, preflight, climatology, output, *,
                     "forecast_sha256": {name: receipt["forecast_npz_sha256"] for name, (_, receipt) in forecasts.items()},
                     "checkpoint_sha256": {name: receipt["checkpoint_sha256"] for name, (_, receipt) in forecasts.items()},
                     "profile_input_sha256": sha256(controls["control"]), "surface_input_sha256": surface_inputs["control"],
+                    "replay_surface": replay["control"],
                 }
         climate.verify_sources()
         if sha256(database) != fingerprint["profile_database_sha256"]:

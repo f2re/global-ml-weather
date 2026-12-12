@@ -95,7 +95,7 @@ def score(pairs, output, baseline=None):
         if original["scope"].keys() != summary["scope"].keys():
             raise ValueError("Archived and extended comparisons use different issues.")
         for issue, receipt in summary["scope"].items():
-            for field in ("profile_input_sha256", "surface_input_sha256"):
+            for field in ("profile_input_sha256", "surface_input_sha256", "replay_surface"):
                 if original["scope"][issue][field] != receipt[field]:
                     raise ValueError("Archived and extended forecasts started from different inputs.")
         original_sources = _sources(baseline)

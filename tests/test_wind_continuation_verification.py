@@ -1,7 +1,11 @@
 from collections import defaultdict
+from datetime import timedelta
+from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
+from global_weather.joint_observation_inference import ReplaySurfaceHistory
 from global_weather.observations import utc
 from global_weather.profile_layer_verification import _Errors, _Pair
 from scripts.score_trained_wind_heights import _add
@@ -47,3 +51,28 @@ def test_height_metric_restricts_all_models_to_shared_rows_and_persistence_subse
     for variant, rmse in expected.items():
         assert stats[(support, *key, variant)].result()["rmse"] == rmse
     assert stats[("common_persistence", *key, "persistence")].result()["rmse"] == 8.
+
+
+def test_replay_selects_causal_history_in_frozen_station_order(tmp_path):
+    (tmp_path / "dataset.json").write_text("{}")
+    station_a = {"id": "a", "longitude": 1., "latitude": 2., "instrument_height_m": None}
+    station_b = {**station_a, "id": "b"}
+    common = dict.fromkeys(("campaign", "operator", "temporal_mismatch", "availability"), "matched")
+    frozen = SimpleNamespace(manifest={**common, "stations": [station_b, station_a]})
+    shape = (14, 2, 6)
+    replay = SimpleNamespace(root=tmp_path, manifest={**common, "hourly_sha256": "digest",
+                                                    "stations": [station_a, station_b]},
+                             values=np.ones(shape), mask=np.ones(shape, dtype=bool),
+                             available=np.zeros(shape, dtype=np.int64))
+    replay.values[:, 1] = 2.
+    replay.values[12:] = 99.
+    replay.available[11, 0, 3] = 12 * 3600
+    start = utc("2026-05-14T00:00:00Z")
+    history = ReplaySurfaceHistory(replay, frozen, start)
+    values, mask = history.history(start + timedelta(hours=11))
+    assert values.shape == (12, 2, 6)
+    assert (values[:, 0] == 2).all() and (values[:-1, 1] == 1).all()
+    assert values[11, 1, 3] == 0 and not mask[11, 1, 3]
+    frozen.manifest["stations"][0] = {**station_b, "latitude": 3.}
+    with pytest.raises(ValueError, match="station geometry"):
+        ReplaySurfaceHistory(replay, frozen, start)

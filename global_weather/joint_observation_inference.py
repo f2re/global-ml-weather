@@ -22,7 +22,7 @@ import numpy as np
 import torch
 
 from .grib_export import MISSING_CENTRE, export_forecast, sha256
-from .observation_data import NATIVE_VARIABLES, UNITS
+from .observation_data import NATIVE_VARIABLES, UNITS, ObservationDataset
 from .observations import utc
 from .vertical import PRESSURE_HPA, PROFILE_VARIABLES, PROFILE_UNITS
 
@@ -53,6 +53,43 @@ def validate_history(values, mask, profiles, issue):
             raise ValueError('Future, late or outside-history profile input.')
     if not mask.any() or not profiles:
         raise ValueError('Joint forecast needs both admitted surface and profile inputs.')
+
+
+class ReplaySurfaceHistory:
+    """Read test-issue history from an admitted archive on the frozen station axis."""
+
+    def __init__(self, archive, frozen, start):
+        self.archive = archive
+        self.start = start
+        for field in ('campaign', 'operator', 'temporal_mismatch', 'availability'):
+            if archive.manifest[field] != frozen.manifest[field]:
+                raise ValueError('Replay surface history uses different hourly observation semantics.')
+        source = {item['id']: (index, item) for index, item in enumerate(archive.manifest['stations'])}
+        columns = []
+        for station in frozen.manifest['stations']:
+            identified = source.get(station['id'])
+            if identified is None or any(identified[1][field] != station[field] for field in
+                                         ('latitude', 'longitude', 'instrument_height_m')):
+                raise ValueError('Replay surface history does not match frozen station geometry.')
+            columns.append(identified[0])
+        self.columns = np.asarray(columns)
+        self.provenance = {'dataset_sha256': sha256(archive.root / 'dataset.json'),
+                           'hourly_sha256': archive.manifest['hourly_sha256'],
+                           'station_count': len(columns)}
+
+    def history(self, issue):
+        hour, remainder = divmod(issue - self.start, timedelta(hours=1))
+        if remainder or not 11 <= hour < len(self.archive.values):
+            raise ValueError('Replay needs a bounded integer-hour surface history.')
+        indices = (np.arange(hour - 11, hour + 1)[:, None], self.columns)
+        mask = self.archive.mask[indices] & (self.archive.available[indices] <= hour * 3600)
+        values = np.where(mask, self.archive.values[indices], 0).astype(np.float32)
+        return values, mask
+
+    def verify(self):
+        if (sha256(self.archive.root / 'dataset.json') != self.provenance['dataset_sha256']
+                or sha256(self.archive.root / 'hourly.npz') != self.provenance['hourly_sha256']):
+            raise ValueError('Replay surface history changed during forecast batch.')
 
 
 def timed_forecast(model, values, mask, profiles, issue, *, horizon_hours, device,
@@ -109,7 +146,7 @@ def timed_forecast(model, values, mask, profiles, issue, *, horizon_hours, devic
 def save_issue(dataset, model, state, checkpoint_hash, issue, destination, *,
                horizon_hours=72, device=torch.device('cpu'), warmups=1, repeats=3,
                spacing=5., centre=MISSING_CENTRE, subcentre=0, source_revision=None,
-               static_fields=None):
+               static_fields=None, replay_surface=None):
     """Stage one complete bundle, then atomically publish without overwriting."""
     started_utc = datetime.now(timezone.utc).isoformat()
     started = time.perf_counter()
@@ -118,6 +155,8 @@ def save_issue(dataset, model, state, checkpoint_hash, issue, destination, *,
         raise FileExistsError('Forecast issue output already exists.')
     values, input_mask, profiles = dataset.forecast_history(
         issue, limit=state['config'].get('max_records_per_window', 2000))
+    if replay_surface is not None:
+        values, input_mask = replay_surface.history(issue)
     validate_history(values, input_mask, profiles, issue)
     from .profile_physics import screen_humidity
     profiles, input_qc = screen_humidity(profiles, model.physical_policy)
@@ -204,7 +243,8 @@ def save_issue(dataset, model, state, checkpoint_hash, issue, destination, *,
                                  'profile_input_sha256': sha256(stage / 'profile_inputs.json'),
                                  'profile_scalar_count': len(profiles),
                                  'profile_input_qc': input_qc,
-                                 'surface_valid_scalar_count': int(input_mask.sum())},
+                                 'surface_valid_scalar_count': int(input_mask.sum()),
+                                 **({'replay_surface': replay_surface.provenance} if replay_surface is not None else {})},
             'input_history_hours': 12, 'future_targets_read': False,
             'scientific_acceptance': False, 'data_kind': 'real_observations_research_forecast',
             'forecast_status': 'research_dense_neural_fields_unaccepted',
@@ -242,7 +282,7 @@ def save_issue(dataset, model, state, checkpoint_hash, issue, destination, *,
 def forecast_batch(dataset, training, output, *, issues=None, split='validation', limit=3,
                    horizon_hours=None, device='auto', warmups=1, repeats=3, threads=8,
                    spacing=5., centre=MISSING_CENTRE, subcentre=0, source_revision=None,
-                   static=None):
+                   static=None, replay_surface=None):
     from .joint_observation_training import load_frozen
     if threads < 1:
         raise ValueError('threads must be positive.')
@@ -275,6 +315,12 @@ def forecast_batch(dataset, training, output, *, issues=None, split='validation'
     if static_fields['static_sha256'] != state['identity'].get('static_fingerprint'):
         raise ValueError('Forecast terrain differs from the trained static identity.')
     dates = selected_issues(joint, issues=issues, split=split, limit=limit)
+    if replay_surface is not None:
+        from .joint_observation_data import _validate_issue
+        if not issues or split != 'test' or any(_validate_issue(date, horizon_hours, boundaries=joint.boundaries)[1]
+                                                 != 'test' for date in dates):
+            raise ValueError('Replay surface history requires explicit guarded test issues.')
+        replay_surface = ReplaySurfaceHistory(ObservationDataset(replay_surface), joint.surface, joint.surface_start)
     output.mkdir(parents=True)
     report = {'schema': 'joint-research-forecast-batch-1', 'status': 'running',
               'started_utc': datetime.now(timezone.utc).isoformat(),
@@ -300,10 +346,12 @@ def forecast_batch(dataset, training, output, *, issues=None, split='validation'
                              horizon_hours=horizon_hours, device=selected,
                              warmups=warmups, repeats=repeats, spacing=spacing,
                              centre=centre, subcentre=subcentre, source_revision=source_revision,
-                             static_fields=static_fields)
+                             static_fields=static_fields, replay_surface=replay_surface)
             report['products'].append(row)
             save()
         joint.verify()
+        if replay_surface is not None:
+            replay_surface.verify()
         rechecked_static = load_static(static, model.grid)
         if (rechecked_static['static_sha256'] != static_fields['static_sha256']
                 or rechecked_static['manifest_sha256'] != static_fields['manifest_sha256']):
@@ -337,6 +385,7 @@ def main(argv=None):
     parser.add_argument('--centre', type=int, default=MISSING_CENTRE)
     parser.add_argument('--subcentre', type=int, default=0)
     parser.add_argument('--source-revision')
+    parser.add_argument('--replay-surface', type=Path)
     print(json.dumps(forecast_batch(**vars(parser.parse_args(argv))), allow_nan=False))
 
 
