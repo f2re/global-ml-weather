@@ -41,7 +41,7 @@ def _checkpoint_config(variant):
     return json.loads(json.dumps(_config(config)))
 
 
-def _issue_forecast(root, issue, grid, fingerprint, config, norm_sha):
+def _issue_forecast(root, issue, grid, fingerprint, config, norm_sha, training_revision=TRAINING_REVISION):
     directory = local_path(root, issue.strftime("%Y%m%dT%H%M%SZ"))
     receipt = read_json(local_path(directory, "completion.json"))
     identity = receipt["identity"]
@@ -50,8 +50,8 @@ def _issue_forecast(root, issue, grid, fingerprint, config, norm_sha):
             or receipt["profile_variables"] != list(PROFILE_VARIABLES)
             or receipt["profile_units"] != list(PROFILE_UNITS)
             or receipt["pressure_pa"] != PRESSURE_PA.tolist()
-            or receipt["source_revision"] != TRAINING_REVISION
-            or identity["commit"] != TRAINING_REVISION
+            or receipt["source_revision"] != training_revision
+            or identity["commit"] != training_revision
             or identity["joint_fingerprint"] != fingerprint
             or identity["norm_sha256"] != norm_sha
             or receipt["checkpoint_config"] != config or identity["config"] != config
@@ -94,14 +94,26 @@ def _reference_rows(database, issue):
             yield rows
 
 
-def score(control, layer, dataset, preflight, climatology, output):
+def score(control, layer, dataset, preflight, climatology, output, *,
+          control_config=None, layer_config=None, training_revision=None):
+    explicit = (control_config, layer_config, training_revision)
+    if any(value is not None for value in explicit):
+        if any(value is None for value in explicit):
+            raise ValueError("Explicit verification requires both configs and the exact training revision.")
+        config_paths = dict(zip(VARIANTS, explicit[:2], strict=True))
+        configs = {name: json.loads(json.dumps(_config(read_json(path))))
+                   for name, path in config_paths.items()}
+    else:
+        training_revision = TRAINING_REVISION
+        config_paths = {name: CONFIG_ROOT / f"{name}.json" for name in VARIANTS}
+        configs = {name: _checkpoint_config(name) for name in VARIANTS}
     if output.exists() or output.is_symlink():
         raise FileExistsError("A new paired forecast output is required.")
     manifest = read_json(local_path(dataset, "dataset.json"))
     evidence = read_json(preflight)
     if (evidence["status"] != "structural_pass"
             or evidence["manifest_sha256"]["joint"] != sha256(dataset / "dataset.json")
-            or evidence["manifest_sha256"]["config"] != sha256(CONFIG_ROOT / "control.json")):
+            or evidence["manifest_sha256"]["config"] != sha256(config_paths["control"])):
         raise ValueError("The fixed development selection failed its structural check.")
     selection = [utc(row["utc"]) for row in evidence["selected"]["validation"]]
     if any(abs(issue - prior) < timedelta(hours=84) for issue in ISSUES for prior in selection):
@@ -116,7 +128,6 @@ def score(control, layer, dataset, preflight, climatology, output):
     roots = dict(zip(VARIANTS, (control, layer)))
     scope = {}
     checkpoints = {}
-    configs = {name: _checkpoint_config(name) for name in VARIANTS}
     norm_sha = evidence["manifest_sha256"]["norm"]
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".matched-validation-", dir=output.parent) as temporary:
@@ -124,7 +135,7 @@ def score(control, layer, dataset, preflight, climatology, output):
         stage.mkdir()
         with sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True) as connection, torch.inference_mode():
             for issue in ISSUES:
-                forecasts = {name: _issue_forecast(root, issue, grid, fingerprint, configs[name], norm_sha)
+                forecasts = {name: _issue_forecast(root, issue, grid, fingerprint, configs[name], norm_sha, training_revision)
                              for name, root in roots.items()}
                 controls = {}
                 for name, (_, receipt) in forecasts.items():
@@ -196,8 +207,8 @@ def score(control, layer, dataset, preflight, climatology, output):
             atomic_json(stage / f"{name}-metrics.json", summary)
         atomic_json(stage / "comparison.json", {
             "scope": scope, "dataset_sha256": sha256(dataset / "dataset.json"),
-            "preflight_sha256": sha256(preflight), "training_revision": TRAINING_REVISION,
-            "protocol_config_sha256": {name: sha256(CONFIG_ROOT / f"{name}.json") for name in VARIANTS},
+            "preflight_sha256": sha256(preflight), "training_revision": training_revision,
+            "protocol_config_sha256": {name: sha256(path) for name, path in config_paths.items()},
             "forecast_mask": "common geometric research issuance support",
             "controls": {"persistence": "last causal initial measurement at identical position and pressure",
                          "climatology": "NOAA interpolated 1991–2020 monthly climate with its own support"},
@@ -213,6 +224,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("control", "layer", "dataset", "preflight", "climatology", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--control-config", type=Path)
+    parser.add_argument("--layer-config", type=Path)
+    parser.add_argument("--training-revision")
     score(**vars(parser.parse_args()))
 
 
