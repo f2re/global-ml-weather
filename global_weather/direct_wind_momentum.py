@@ -14,10 +14,11 @@ from .observations import utc
 STEP_SECONDS = 3 * 3600
 
 
-class IsobaricGradient:
+class IsobaricGradient(torch.nn.Module):
     """Nearest-edge least squares in the east/north tangent plane."""
 
     def __init__(self, grid, basis, *, device, dtype):
+        super().__init__()
         xyz = np.asarray(grid.xyz, dtype=np.float64)
         source, target = np.asarray(grid.edges)
         counts = np.bincount(source, minlength=grid.n_cells)
@@ -47,8 +48,8 @@ class IsobaricGradient:
         inverse_distance = np.zeros(neighbours.shape)
         inverse_distance[source, slots] = 1. / distances
         weights = np.linalg.solve(gram, design.transpose(0, 2, 1)) * inverse_distance[:, None, :]
-        self.neighbours = torch.as_tensor(neighbours, device=device)
-        self.weights = torch.as_tensor(weights, device=device, dtype=dtype)
+        self.register_buffer("neighbours", torch.as_tensor(neighbours, device=device), persistent=False)
+        self.register_buffer("weights", torch.as_tensor(weights, device=device, dtype=dtype), persistent=False)
 
     def acceleration(self, geopotential, valid):
         """Return -grad_p(Phi) and support; require both ends of all edges."""
@@ -93,6 +94,24 @@ def _physical_wind(frame, elevation, coriolis_f, gradient):
     return physical, wind_support, pressure_support & wind_support
 
 
+def direct_wind_step(model, state, learned_frame, frame, forcing, issue, lead, gradient, decode):
+    """Advance latent state and explicit wind together, with autograd through the forces."""
+    elevation = model.terrain_elevation_m
+    physical, wind_support, pressure_support = _physical_wind(frame, elevation, model.coriolis_f, gradient)
+    horizontal = model._flow_neighbours(state, frame)
+    vertical = model._stability_neighbours(state, frame)
+    context = torch.cat((state, horizontal, vertical, forcing), dim=-1)
+    state = state + .1 * model.tendency(torch.tanh(model.dynamic(context)))
+    decoded = decode(state, issue, lead)
+    new = decoded.profiles[..., 2:4]
+    old = learned_frame.profiles[..., 2:4]
+    published = wind_support & (decoded.profiles[..., 4] >= G0 * elevation[:, None])
+    valid = published[..., None] & decoded.profile_variable_mask[..., 2:4]
+    increment = torch.where(valid, new, 0.) - torch.where(valid, old, 0.)
+    wind = torch.where(valid, physical + increment, new)
+    return state, decoded, wind, wind_support, pressure_support
+
+
 @torch.inference_mode()
 def rollout_direct_wind(model, records, issue, surface_inputs, surface_mask, horizon_hours=72):
     """Advance explicit wind and feed it back into the frozen latent message operator.
@@ -113,19 +132,10 @@ def rollout_direct_wind(model, records, issue, surface_inputs, surface_mask, hor
     learned_frame = frame = initial
     frames, coverage = [frame], []
     for lead in range(3, horizon_hours + 1, 3):
-        physical, wind_support, pressure_support = _physical_wind(
-            frame, model.terrain_elevation_m, model.coriolis_f, gradient,
+        state, next_frame, wind, wind_support, pressure_support = direct_wind_step(
+            model, state, learned_frame, frame, model._forcing(issue, lead, pressure),
+            issue, lead, gradient, model._decode,
         )
-        horizontal = model._flow_neighbours(state, frame)
-        vertical = model._stability_neighbours(state, frame)
-        context = torch.cat((state, horizontal, vertical, model._forcing(issue, lead, pressure)), dim=-1)
-        state = state + .1 * model.tendency(torch.tanh(model.dynamic(context)))
-        next_frame = model._decode(state, issue, lead)
-        new = next_frame.profiles[..., 2:4]
-        old = learned_frame.profiles[..., 2:4]
-        next_phi = next_frame.profiles[..., 4]
-        published = wind_support & (next_phi >= G0 * model.terrain_elevation_m[:, None])
-        wind = torch.where(published[..., None], physical + (new - old), new)
         if not torch.isfinite(wind[next_frame.profile_variable_mask[..., 2:4]]).all():
             raise FloatingPointError("Nonfinite direct wind on model support.")
         frame = _with_wind(next_frame, wind)

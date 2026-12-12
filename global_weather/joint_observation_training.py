@@ -50,9 +50,12 @@ JOINT_SOURCE_FILES = (
 )
 
 
-def _joint_source_hashes():
+def _joint_source_hashes(config=None):
     source = Path(__file__).parent
-    return {name: digest(source / name) for name in JOINT_SOURCE_FILES}
+    files = JOINT_SOURCE_FILES
+    if config and config.get('direct_wind_momentum', False):
+        files += ('direct_wind_momentum.py', 'joint_direct_wind_model.py', 'joint_forecast_physics.py')
+    return {name: digest(source / name) for name in files}
 
 
 def _is_authorized_mesh8_72h_resume(previous, ref, expected):
@@ -126,6 +129,7 @@ def _config(value):
     experiment_id = value.pop('experiment_id', 'joint-measured-observation-pilot')
     experiment_role = value.pop('experiment_role', 'joint_measured_science_pilot')
     scientific_acceptance = value.pop('scientific_acceptance', False)
+    direct_wind = value.pop('direct_wind_momentum', False)
     if (type(rollout_hours) is not int or rollout_hours < 3 or rollout_hours > 72
             or rollout_hours % 3):
         raise ValueError('Joint rollout_hours must be a 3-hour step within 3..72.')
@@ -143,10 +147,16 @@ def _config(value):
         raise ValueError('A nonempty experiment_id is required.')
     if not isinstance(experiment_role, str) or not experiment_role.strip():
         raise ValueError('A nonempty experiment_role is required.')
+    if type(direct_wind) is not bool:
+        raise ValueError('direct_wind_momentum must be boolean.')
     if scientific_acceptance is not False:
         raise ValueError('Joint research configuration cannot predeclare scientific acceptance.')
 
     result = _profile_config(value)
+    if direct_wind:
+        if result['mesh_level'] > 4 or experiment_role != 'joint_measured_science_pilot':
+            raise ValueError('Direct wind momentum is available only in the Mesh-4-or-coarser science pilot.')
+        result['direct_wind_momentum'] = True
     if result['hidden'] > 128:
         raise ValueError('Joint hidden exceeds reviewed budget.')
     if result['mesh_level'] == 8:
@@ -219,8 +229,12 @@ def _build(dataset, norms, config, station_climate, device, climate_path=None, s
         static = {'terrain_elevation_m': loaded['elevation_m'],
                   'terrain_land_fraction': loaded['land_mask'].astype(np.float32),
                   'terrain_slope': loaded['slope'], 'fingerprint': loaded['static_sha256']}
-    model = JointObservationModel(grid, norms, dataset.surface.latlon, station_climate.std,
-                                  station_climate.monthly, config['hidden'], climate, static).to(device)
+    model_class = JointObservationModel
+    if config.get('direct_wind_momentum', False):
+        from .joint_direct_wind_model import JointDirectWindModel
+        model_class = JointDirectWindModel
+    model = model_class(grid, norms, dataset.surface.latlon, station_climate.std,
+                        station_climate.monthly, config['hidden'], climate, static).to(device)
     model.station_climatology_provenance = station_climate.metadata.get('joint_train_provenance')
     model.surface_bias_weight = config.get('surface_bias_weight', 0.5)
     model.static_path = static_path
@@ -598,7 +612,7 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
                     'climatology_sha256': model.climatology.fingerprint if climatology_path else None,
                     'static_path': str(Path(static_path).resolve()) if static_path else None,
                     'static_fingerprint': model.static_fingerprint,
-                    'joint_source_sha256': _joint_source_hashes()}
+                    'joint_source_sha256': _joint_source_hashes(config)}
         completed, best, best_epoch, stale = 0, float('inf'), None, 0
         best_ref = None
         trained = np.zeros((37, 5), dtype=bool)
@@ -785,7 +799,7 @@ def _restore_joint_checkpoint(dataset_path, expected, state, checkpoint_sha256, 
     """Restore a joint checkpoint already checked against its artifact digest."""
     if state.get('identity') != expected or expected.get('architecture') != ARCHITECTURE:
         raise ValueError('Frozen joint checkpoint identity differs.')
-    if expected.get('joint_source_sha256') != _joint_source_hashes():
+    if expected.get('joint_source_sha256') != _joint_source_hashes(expected['config']):
         raise ValueError('Frozen joint model source map is incomplete or changed.')
     dataset = JointObservationDataset(dataset_path)
     if dataset.fingerprint != expected['joint_fingerprint']:
