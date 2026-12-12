@@ -40,6 +40,12 @@ STATUS = 'joint_measured_observation_research_trained'
 MESH8_ROLE = 'mesh8_end_to_end_qualification'
 MESH8_TRAIN_ROLE = 'mesh8_research_training'
 MESH8_72H_RESUME_SOURCE_SHA256 = 'fdedba47d34338b1056889f73990a162d57725ded57b737b5e143818747a3f11'
+WIND_PILOT_SOURCE_COMMIT = '076fe28f3594e50e2b087cc4dd70a9604202a496'
+WIND_PILOT_TRAINER_SHA256 = 'e9a73249677613b34d145d47eeb5c5652090ef40b0d4791d8f497351a2fedcc6'
+WIND_PILOT_EPOCH_2 = {
+    'measured-profile-mesh4-241-wind-training-control': 'edca599a2a6bb06f3f82a626b00b49c5f80db9e7b349ecbe4b3c6cd6226b6a1a',
+    'measured-profile-mesh4-241-wind-training-direct': '33cdeeeb3496363365fb0d97942192b726a30f6d05950f93ebaa43cde8ba9414',
+}
 JOINT_SOURCE_FILES = (
     'grid.py', 'joint_observation_model.py', 'joint_observation_training.py',
     'joint_observation_data.py', 'mesh8_climatology.py', 'observation_data.py',
@@ -79,6 +85,26 @@ def _is_authorized_mesh8_72h_resume(previous, ref, expected):
         and previous_config.get('learning_rate') == 1e-4
         and expected_config.get('learning_rate') == 5e-5
     )
+
+
+def _is_authorized_wind_pilot_resume(previous, ref, expected):
+    """Continue either archived wind pilot with the corrected buffer loader."""
+    prior = previous['identity']
+    experiment = prior['experiment_id']
+    if (previous['epoch'] != 2 or previous['best_epoch'] != 2 or ref['epoch'] != 2
+            or experiment not in WIND_PILOT_EPOCH_2 or ref['sha256'] != WIND_PILOT_EPOCH_2[experiment]
+            or prior['commit'] != WIND_PILOT_SOURCE_COMMIT):
+        return False
+    prior_config, config = prior['config'], expected['config']
+    schedule = {'epochs', 'patience', 'checkpoint_keep_every'}
+    if (config['epochs'] <= previous['epoch']
+            or any(prior_config.get(key) != config.get(key) for key in (prior_config.keys() | config.keys()) - schedule)
+            or not _frozen_source_matches(prior, config)):
+        return False
+    # A copied run uses a new path for byte-identical station climatology.
+    # Compare its digest and provenance with the rest of the numerical identity.
+    relocation = {'commit', 'config', 'joint_source_sha256', 'station_climatology_path'}
+    return all(prior.get(key) == expected.get(key) for key in (prior.keys() | expected.keys()) - relocation)
 
 
 def _profile_config(value):
@@ -629,6 +655,7 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
             if ancestor is not None:
                 expected['warm_start'] = ancestor
             rollout_transition = _is_authorized_mesh8_72h_resume(previous, ref, expected)
+            wind_pilot_transition = _is_authorized_wind_pilot_resume(previous, ref, expected)
             schedule_keys = {'epochs', 'patience', 'experiment_id', 'surface_bias_weight', 'checkpoint_keep_every'}
             if rollout_transition:
                 schedule_keys.update({'rollout_hours', 'learning_rate', 'edge_chunk_size'})
@@ -652,7 +679,7 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
                     all(prev_ident.get(k) == expected.get(k) for k in set(prev_ident) | set(expected) if k not in ignore_keys)
                 )
             )
-            if not ident_match:
+            if not (ident_match or wind_pilot_transition):
                 raise ValueError('Joint C2 source/data/norm/optimizer/numerical identity changed.')
             _state(model, previous['model']); optimizer.load_state_dict(previous['optimizer'])
             if rollout_transition:
@@ -664,7 +691,8 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
             if best_ref is None and (output/'best.json').exists():
                 best_ref = json.loads((output/'best.json').read_text())
             if exp_cfg.get('epochs', 0) > completed and (
-                stale >= exp_cfg.get('patience', config['patience'])
+                wind_pilot_transition
+                or stale >= exp_cfg.get('patience', config['patience'])
                 or prev_cfg.get('surface_bias_weight', 0.0) != exp_cfg.get('surface_bias_weight', 0.0)
                 or prev_pol != exp_pol
                 or prev_cfg.get('physical_policy') != exp_cfg.get('physical_policy')
@@ -803,12 +831,11 @@ def _frozen_source_matches(expected, config):
     saved = expected.get('joint_source_sha256')
     if saved == current:
         return True
-    # Read-only compatibility for this cold-start comparison. The trainer
-    # changed only in frozen checkpoint restoration after this revision.
-    # Resume still requires the original source map and optimizer identity.
-    if expected.get('commit') != '076fe28f3594e50e2b087cc4dd70a9604202a496':
+    # The archived pilot predates restoration of derived, nonpersistent buffers.
+    # Only the trainer may differ, and resume separately pins both checkpoint hashes.
+    if expected.get('commit') != WIND_PILOT_SOURCE_COMMIT:
         return False
-    current['joint_observation_training.py'] = 'e9a73249677613b34d145d47eeb5c5652090ef40b0d4791d8f497351a2fedcc6'
+    current['joint_observation_training.py'] = WIND_PILOT_TRAINER_SHA256
     return saved == current
 
 
