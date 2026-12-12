@@ -204,3 +204,31 @@ def test_joint_direct_wind_configuration_is_opt_in_and_scale_bounded():
         _config({'direct_wind_momentum': 1})
     with pytest.raises(ValueError, match='Mesh-4'):
         _config({'mesh_level': 5, 'direct_wind_momentum': True})
+
+
+def test_direct_wind_regenerates_nonpersistent_stencil_on_load():
+    from global_weather.joint_direct_wind_model import JointDirectWindModel
+    from global_weather.joint_observation_training import _frozen_source_matches, _joint_source_hashes, _state
+
+    grid = build_pyramid(0)[0]
+    static = {key: np.zeros(grid.n_cells) for key in (
+        'terrain_elevation_m', 'terrain_land_fraction', 'terrain_slope',
+    )}
+    model = JointDirectWindModel(grid, Norm(), [[0., 0.]], np.ones(6), np.ones((12, 1, 6)),
+                                 hidden=8, static=static)
+    state = model.state_dict()
+    assert 'isobaric_gradient.neighbours' not in state
+    assert 'isobaric_gradient.neighbours' in dict(model.named_buffers())
+    stencil = model.isobaric_gradient.neighbours.clone()
+    _state(model, state)
+    assert torch.equal(model.isobaric_gradient.neighbours, stencil)
+    with pytest.raises(ValueError, match='fixed buffer'):
+        _state(model, {**state, 'coriolis_f': state['coriolis_f'] + 1})
+
+    config = {'direct_wind_momentum': True}
+    source = _joint_source_hashes(config)
+    source['joint_observation_training.py'] = 'e9a73249677613b34d145d47eeb5c5652090ef40b0d4791d8f497351a2fedcc6'
+    identity = {'commit': '076fe28f3594e50e2b087cc4dd70a9604202a496', 'joint_source_sha256': source}
+    assert _frozen_source_matches(identity, config)
+    source['joint_direct_wind_model.py'] = '0' * 64
+    assert not _frozen_source_matches(identity, config)

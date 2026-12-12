@@ -41,7 +41,8 @@ def _checkpoint_config(variant):
     return json.loads(json.dumps(_config(config)))
 
 
-def _issue_forecast(root, issue, grid, fingerprint, config, norm_sha, training_revision=TRAINING_REVISION):
+def _issue_forecast(root, issue, grid, fingerprint, config, norm_sha,
+                    training_revision=TRAINING_REVISION, forecast_revision=None):
     directory = local_path(root, issue.strftime("%Y%m%dT%H%M%SZ"))
     receipt = read_json(local_path(directory, "completion.json"))
     identity = receipt["identity"]
@@ -50,7 +51,7 @@ def _issue_forecast(root, issue, grid, fingerprint, config, norm_sha, training_r
             or receipt["profile_variables"] != list(PROFILE_VARIABLES)
             or receipt["profile_units"] != list(PROFILE_UNITS)
             or receipt["pressure_pa"] != PRESSURE_PA.tolist()
-            or receipt["source_revision"] != training_revision
+            or receipt["source_revision"] != (forecast_revision or training_revision)
             or identity["commit"] != training_revision
             or identity["joint_fingerprint"] != fingerprint
             or identity["norm_sha256"] != norm_sha
@@ -95,7 +96,7 @@ def _reference_rows(database, issue):
 
 
 def score(control, layer, dataset, preflight, climatology, output, *,
-          control_config=None, layer_config=None, training_revision=None):
+          control_config=None, layer_config=None, training_revision=None, layer_forecast_revision=None):
     explicit = (control_config, layer_config, training_revision)
     if any(value is not None for value in explicit):
         if any(value is None for value in explicit):
@@ -135,8 +136,11 @@ def score(control, layer, dataset, preflight, climatology, output, *,
         stage.mkdir()
         with sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True) as connection, torch.inference_mode():
             for issue in ISSUES:
-                forecasts = {name: _issue_forecast(root, issue, grid, fingerprint, configs[name], norm_sha, training_revision)
-                             for name, root in roots.items()}
+                forecasts = {
+                    name: _issue_forecast(root, issue, grid, fingerprint, configs[name], norm_sha,
+                                          training_revision, layer_forecast_revision if name == "layer" else None)
+                    for name, root in roots.items()
+                }
                 controls = {}
                 for name, (_, receipt) in forecasts.items():
                     ref = (receipt["checkpoint_sha256"], receipt["checkpoint_epoch"])
@@ -209,6 +213,7 @@ def score(control, layer, dataset, preflight, climatology, output, *,
             "scope": scope, "dataset_sha256": sha256(dataset / "dataset.json"),
             "preflight_sha256": sha256(preflight), "training_revision": training_revision,
             "protocol_config_sha256": {name: sha256(path) for name, path in config_paths.items()},
+            "forecast_revisions": {"control": training_revision, "layer": layer_forecast_revision or training_revision},
             "forecast_mask": "common geometric research issuance support",
             "controls": {"persistence": "last causal initial measurement at identical position and pressure",
                          "climatology": "NOAA interpolated 1991–2020 monthly climate with its own support"},
@@ -227,6 +232,7 @@ def main():
     parser.add_argument("--control-config", type=Path)
     parser.add_argument("--layer-config", type=Path)
     parser.add_argument("--training-revision")
+    parser.add_argument("--layer-forecast-revision")
     score(**vars(parser.parse_args()))
 
 

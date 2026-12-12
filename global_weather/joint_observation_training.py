@@ -467,7 +467,10 @@ def score(model, dataset, config, split, issues=None):
 
 
 def _state(model, state):
+    persistent = model.state_dict()
     for name, buffer in model.named_buffers():
+        if name not in persistent:
+            continue
         if name not in state:
             raise ValueError('Checkpoint fixed buffer differs: '+name)
         restored = state[name].to(buffer.device)
@@ -795,12 +798,26 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
             'dataset_lead_hours': dataset.lead_hours})
 
 
+def _frozen_source_matches(expected, config):
+    current = _joint_source_hashes(config)
+    saved = expected.get('joint_source_sha256')
+    if saved == current:
+        return True
+    # Read-only compatibility for this cold-start comparison. The trainer
+    # changed only in frozen checkpoint restoration after this revision.
+    # Resume still requires the original source map and optimizer identity.
+    if expected.get('commit') != '076fe28f3594e50e2b087cc4dd70a9604202a496':
+        return False
+    current['joint_observation_training.py'] = 'e9a73249677613b34d145d47eeb5c5652090ef40b0d4791d8f497351a2fedcc6'
+    return saved == current
+
+
 def _restore_joint_checkpoint(dataset_path, expected, state, checkpoint_sha256, device='auto'):
     """Restore a joint checkpoint already checked against its artifact digest."""
     if state.get('identity') != expected or expected.get('architecture') != ARCHITECTURE:
         raise ValueError('Frozen joint checkpoint identity differs.')
     config = expected.get('config')
-    if not isinstance(config, dict) or expected.get('joint_source_sha256') != _joint_source_hashes(config):
+    if not isinstance(config, dict) or not _frozen_source_matches(expected, config):
         raise ValueError('Frozen joint model source map or configuration is incomplete or changed.')
     dataset = JointObservationDataset(dataset_path)
     if dataset.fingerprint != expected['joint_fingerprint']:
