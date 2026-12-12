@@ -18,6 +18,7 @@ import torch
 from global_weather.analysis.batched_profile_operator import predict_profiles_batched
 from global_weather.grid import build_grid
 from global_weather.joint_monthly_verification import _climate_frame, persistence_profiles
+from global_weather.joint_observation_data import _validate_issue
 from global_weather.joint_observation_training import _config
 from global_weather.observations import utc
 from global_weather.pipeline.io import artifact, atomic_json, local_path, read_arrays, read_json, sha256
@@ -76,10 +77,27 @@ def _issue_forecast(root, issue, grid, fingerprint, config, norm_sha,
     return frames, receipt
 
 
-def _reference_rows(database, issue):
-    query = ("SELECT record FROM records WHERE split='validation' AND observed>? AND observed<=? "
+def _verification_issues(issues, split, fingerprint, selection):
+    if split not in ("validation", "test") or (split == "test" and not issues):
+        raise ValueError("An archive test requires an explicit list of test issues.")
+    selected = tuple(sorted(map(utc, issues))) if issues else ISSUES
+    boundaries = {name: tuple(map(utc, bounds)) for name, bounds in fingerprint["boundaries_utc"].items()}
+    minimum_spacing = timedelta(hours=84)
+    for issue in selected:
+        if _validate_issue(issue, 72, boundaries=boundaries)[1] != split:
+            raise ValueError("The forecast issue is outside the declared verification split.")
+        if any(abs(issue - prior) < minimum_spacing for prior in selection):
+            raise ValueError("An audit window overlaps the validation used to choose epochs.")
+    if any(right - left < minimum_spacing for left, right in zip(selected, selected[1:])):
+        raise ValueError("Verification windows must not overlap.")
+    return selected
+
+
+def _reference_rows(database, issue, split):
+    query = ("SELECT record FROM records WHERE split=? AND observed>? AND observed<=? "
              "ORDER BY observed,json_extract(record,'$.profile_id'),id")
-    window = (issue.isoformat(), (issue + timedelta(hours=72)).isoformat())
+    window = (split, issue.isoformat(), (issue + timedelta(hours=72)).isoformat())
+    groups = ("validation", "val") if split == "validation" else ("test",)
     policy = parse_policy({"architecture": "hydrostatic_flow", "humidity_min_pressure_pa": 30000.})
     for _, group in groupby(
         (json.loads(raw) for (raw,) in database.execute(query, window)),
@@ -87,16 +105,17 @@ def _reference_rows(database, issue):
     ):
         part = list(islice(group, MAX_PROFILE_ROWS + 1))
         if len(part) > MAX_PROFILE_ROWS:
-            raise ValueError("A validation observation group exceeds its declared bound.")
+            raise ValueError("A verification observation group exceeds its declared bound.")
         rows, _ = screen_humidity(part, policy)
         if rows:
-            if any(row.get("group_split") not in ("validation", "val") for row in rows):
-                raise ValueError("Target record has inconsistent validation provenance.")
+            if any(row.get("group_split") not in groups for row in rows):
+                raise ValueError("Target record has inconsistent split provenance.")
             yield rows
 
 
 def score(control, layer, dataset, preflight, climatology, output, *,
-          control_config=None, layer_config=None, training_revision=None, layer_forecast_revision=None):
+          control_config=None, layer_config=None, training_revision=None, layer_forecast_revision=None,
+          forecast_revision=None, issues=None, split="validation"):
     explicit = (control_config, layer_config, training_revision)
     if any(value is not None for value in explicit):
         if any(value is None for value in explicit):
@@ -117,9 +136,8 @@ def score(control, layer, dataset, preflight, climatology, output, *,
             or evidence["manifest_sha256"]["config"] != sha256(config_paths["control"])):
         raise ValueError("The fixed development selection failed its structural check.")
     selection = [utc(row["utc"]) for row in evidence["selected"]["validation"]]
-    if any(abs(issue - prior) < timedelta(hours=84) for issue in ISSUES for prior in selection):
-        raise ValueError("An audit window overlaps the validation used to choose epochs.")
     fingerprint = manifest["fingerprint"]
+    issues = _verification_issues(issues, split, fingerprint, selection)
     database = artifact(Path(manifest["profile_root"]), {
         "path": "observations.sqlite", "sha256": fingerprint["profile_database_sha256"],
     })
@@ -127,21 +145,24 @@ def score(control, layer, dataset, preflight, climatology, output, *,
     climate = SeasonalClimatology(climatology, grid=grid)
     climate_model = SimpleNamespace(climatology=climate)
     roots = dict(zip(VARIANTS, (control, layer)))
+    forecast_revisions = {"control": forecast_revision or training_revision,
+                          "layer": layer_forecast_revision or forecast_revision or training_revision}
     scope = {}
     checkpoints = {}
     norm_sha = evidence["manifest_sha256"]["norm"]
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".matched-validation-", dir=output.parent) as temporary:
+    with tempfile.TemporaryDirectory(prefix=".matched-profiles-", dir=output.parent) as temporary:
         stage = Path(temporary) / "profile-check"
         stage.mkdir()
         with sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True) as connection, torch.inference_mode():
-            for issue in ISSUES:
+            for issue in issues:
                 forecasts = {
                     name: _issue_forecast(root, issue, grid, fingerprint, configs[name], norm_sha,
-                                          training_revision, layer_forecast_revision if name == "layer" else None)
+                                          training_revision, forecast_revisions[name])
                     for name, root in roots.items()
                 }
                 controls = {}
+                surface_inputs = {}
                 for name, (_, receipt) in forecasts.items():
                     ref = (receipt["checkpoint_sha256"], receipt["checkpoint_epoch"])
                     if checkpoints.setdefault(name, ref) != ref:
@@ -152,8 +173,12 @@ def score(control, layer, dataset, preflight, climatology, output, *,
                     controls[name] = artifact(issue_dir, {
                         "path": "profile_inputs.json", "sha256": receipt["input_provenance"]["profile_input_sha256"],
                     }, limit=16 * 1024**2)
+                    surface_inputs[name] = receipt["input_provenance"]["surface_input_sha256"]
+                    artifact(issue_dir, {"path": "inputs.npz", "sha256": surface_inputs[name]}, limit=16 * 1024**2)
                 if sha256(controls["control"]) != sha256(controls["layer"]):
                     raise ValueError("Both variants must receive identical causal profile inputs.")
+                if surface_inputs["control"] != surface_inputs["layer"]:
+                    raise ValueError("Both variants must receive identical causal surface inputs.")
                 history = read_json(controls["control"])
                 if any(not (issue - timedelta(hours=12) < utc(row["observed_at"]) <= issue
                             and utc(row["available_at"]) <= issue) for row in history):
@@ -165,7 +190,7 @@ def score(control, layer, dataset, preflight, climatology, output, *,
                     writers = {name: stack.enter_context(gzip.open(
                         stage / f"{name}-{issue:%Y%m%dT%H%M%SZ}.pairs.jsonl.gz", "wt", encoding="utf-8",
                     )) for name in VARIANTS}
-                    for rows in _reference_rows(connection, issue):
+                    for rows in _reference_rows(connection, issue, split):
                         predictions = {name: predict_profiles_batched(frames, grid, PRESSURE_PA, rows)
                                        for name, (frames, _) in forecasts.items()}
                         common = predictions["control"][1] & predictions["layer"][1]
@@ -199,6 +224,7 @@ def score(control, layer, dataset, preflight, climatology, output, *,
                     "qc_admitted_measurements": n_measured, "common_pairs": n_shared,
                     "forecast_sha256": {name: receipt["forecast_npz_sha256"] for name, (_, receipt) in forecasts.items()},
                     "checkpoint_sha256": {name: receipt["checkpoint_sha256"] for name, (_, receipt) in forecasts.items()},
+                    "profile_input_sha256": sha256(controls["control"]), "surface_input_sha256": surface_inputs["control"],
                 }
         climate.verify_sources()
         if sha256(database) != fingerprint["profile_database_sha256"]:
@@ -213,7 +239,7 @@ def score(control, layer, dataset, preflight, climatology, output, *,
             "scope": scope, "dataset_sha256": sha256(dataset / "dataset.json"),
             "preflight_sha256": sha256(preflight), "training_revision": training_revision,
             "protocol_config_sha256": {name: sha256(path) for name, path in config_paths.items()},
-            "forecast_revisions": {"control": training_revision, "layer": layer_forecast_revision or training_revision},
+            "forecast_revisions": forecast_revisions, "target_split": split,
             "forecast_mask": "common geometric research issuance support",
             "controls": {"persistence": "last causal initial measurement at identical position and pressure",
                          "climatology": "NOAA interpolated 1991–2020 monthly climate with its own support"},
@@ -233,6 +259,9 @@ def main():
     parser.add_argument("--layer-config", type=Path)
     parser.add_argument("--training-revision")
     parser.add_argument("--layer-forecast-revision")
+    parser.add_argument("--forecast-revision")
+    parser.add_argument("--issue", dest="issues", action="append")
+    parser.add_argument("--split", choices=("validation", "test"), default="validation")
     score(**vars(parser.parse_args()))
 
 
