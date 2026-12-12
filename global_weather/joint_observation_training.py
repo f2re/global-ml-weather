@@ -799,8 +799,9 @@ def _restore_joint_checkpoint(dataset_path, expected, state, checkpoint_sha256, 
     """Restore a joint checkpoint already checked against its artifact digest."""
     if state.get('identity') != expected or expected.get('architecture') != ARCHITECTURE:
         raise ValueError('Frozen joint checkpoint identity differs.')
-    if expected.get('joint_source_sha256') != _joint_source_hashes(expected['config']):
-        raise ValueError('Frozen joint model source map is incomplete or changed.')
+    config = expected.get('config')
+    if not isinstance(config, dict) or expected.get('joint_source_sha256') != _joint_source_hashes(config):
+        raise ValueError('Frozen joint model source map or configuration is incomplete or changed.')
     dataset = JointObservationDataset(dataset_path)
     if dataset.fingerprint != expected['joint_fingerprint']:
         raise ValueError('Frozen joint dataset changed.')
