@@ -57,7 +57,7 @@ def profile_support(database, split, issue, config, norms):
     limit = config["max_records_per_window"]
     policy = config["physical_policy"]
 
-    def retained_metadata(start, end, *, causal=False, segmented=False):
+    def retained_metadata(start, end, *, causal=False, segmented=False, record_limit=limit):
         query = PROFILE_METADATA
         args = [split, start.isoformat(), end.isoformat()]
         if causal:
@@ -72,14 +72,17 @@ def profile_support(database, split, issue, config, norms):
         # Production bounds the sample before humidity screening.
         sampled = bounded_records(
             rows,
-            limit,
+            record_limit,
             segment_origin=issue if segmented else None,
             segment_hours=6 if segmented else None,
         )
         return rows, sampled
 
     _, inputs = retained_metadata(issue - timedelta(hours=12), issue, causal=True)
-    raw_targets, targets = retained_metadata(issue, issue + timedelta(hours=72), segmented=True)
+    raw_targets, targets = retained_metadata(
+        issue, issue + timedelta(hours=72), segmented=True,
+        record_limit=config.get("max_profile_targets_per_window", limit),
+    )
     admitted_inputs = np.zeros(len(VARIABLES), dtype=int)
     possible_targets = np.zeros((12, len(VARIABLES)), dtype=int)
     sampled_targets = np.zeros(12, dtype=int)

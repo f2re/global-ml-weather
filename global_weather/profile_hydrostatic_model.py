@@ -154,8 +154,11 @@ class HydrostaticFlowProfileModel(PressureProfileModel):
             effective_along = wind_along + .5*tau*(pressure_gradient_accel+coriolis_accel)
             courant_like = effective_along*tau/length[:, None]
             weights = torch.sigmoid(courant_like.clamp(-8, 8))
-            total = total.index_add(0, target, state[source]*weights[..., None])
-            denominator = denominator.index_add(0, target, weights)
+            # The accumulators are local to this step. In-place addition
+            # avoids copying the full mesh at every edge chunk and keeps
+            # the same accumulation order and autograd dependencies.
+            total.index_add_(0, target, state[source]*weights[..., None])
+            denominator.index_add_(0, target, weights)
         return total/denominator.clamp_min(torch.finfo(state.dtype).tiny)[..., None]
 
     def _stability_neighbours(self, state, frame):

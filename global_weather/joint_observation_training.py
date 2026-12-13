@@ -34,22 +34,34 @@ from .profile_training import DEFAULT_CONFIG as PROFILE_DEFAULT_CONFIG, identity
 from .profile_training_v2 import objective
 from .station_anomaly_model import anomaly_loss
 from .station_climatology import StationClimatology
+from .vertical import PRESSURE_HPA, PROFILE_VARIABLES
 
 STATUS = 'joint_measured_observation_research_trained'
 MESH8_ROLE = 'mesh8_end_to_end_qualification'
 MESH8_TRAIN_ROLE = 'mesh8_research_training'
 MESH8_72H_RESUME_SOURCE_SHA256 = 'fdedba47d34338b1056889f73990a162d57725ded57b737b5e143818747a3f11'
+WIND_PILOT_SOURCE_COMMIT = '076fe28f3594e50e2b087cc4dd70a9604202a496'
+WIND_PILOT_TRAINER_SHA256 = 'e9a73249677613b34d145d47eeb5c5652090ef40b0d4791d8f497351a2fedcc6'
+WIND_PILOT_EPOCH_2 = {
+    'measured-profile-mesh4-241-wind-training-control': 'edca599a2a6bb06f3f82a626b00b49c5f80db9e7b349ecbe4b3c6cd6226b6a1a',
+    'measured-profile-mesh4-241-wind-training-direct': '33cdeeeb3496363365fb0d97942192b726a30f6d05950f93ebaa43cde8ba9414',
+}
 JOINT_SOURCE_FILES = (
     'grid.py', 'joint_observation_model.py', 'joint_observation_training.py',
     'joint_observation_data.py', 'mesh8_climatology.py', 'observation_data.py',
     'profile_hydrostatic_model.py', 'profile_model_v2.py', 'profile_physics.py',
     'profile_seasonal_model.py', 'station_climatology.py',
+    'analysis/observation_operator.py', 'analysis/batched_profile_operator.py',
+    'profile_training.py', 'vertical.py',
 )
 
 
-def _joint_source_hashes():
+def _joint_source_hashes(config=None):
     source = Path(__file__).parent
-    return {name: digest(source / name) for name in JOINT_SOURCE_FILES}
+    files = JOINT_SOURCE_FILES
+    if config and config.get('direct_wind_momentum', False):
+        files += ('direct_wind_momentum.py', 'joint_direct_wind_model.py', 'joint_forecast_physics.py')
+    return {name: digest(source / name) for name in files}
 
 
 def _is_authorized_mesh8_72h_resume(previous, ref, expected):
@@ -73,6 +85,26 @@ def _is_authorized_mesh8_72h_resume(previous, ref, expected):
         and previous_config.get('learning_rate') == 1e-4
         and expected_config.get('learning_rate') == 5e-5
     )
+
+
+def _is_authorized_wind_pilot_resume(previous, ref, expected):
+    """Continue either archived wind pilot with the corrected buffer loader."""
+    prior = previous['identity']
+    experiment = prior['experiment_id']
+    if (previous['epoch'] != 2 or previous['best_epoch'] != 2 or ref['epoch'] != 2
+            or experiment not in WIND_PILOT_EPOCH_2 or ref['sha256'] != WIND_PILOT_EPOCH_2[experiment]
+            or prior['commit'] != WIND_PILOT_SOURCE_COMMIT):
+        return False
+    prior_config, config = prior['config'], expected['config']
+    schedule = {'epochs', 'patience', 'checkpoint_keep_every'}
+    if (config['epochs'] <= previous['epoch']
+            or any(prior_config.get(key) != config.get(key) for key in (prior_config.keys() | config.keys()) - schedule)
+            or not _frozen_source_matches(prior, config)):
+        return False
+    # A copied run uses a new path for byte-identical station climatology.
+    # Compare its digest and provenance with the rest of the numerical identity.
+    relocation = {'commit', 'config', 'joint_source_sha256', 'station_climatology_path'}
+    return all(prior.get(key) == expected.get(key) for key in (prior.keys() | expected.keys()) - relocation)
 
 
 def _profile_config(value):
@@ -117,9 +149,13 @@ def _config(value):
     rollout_hours = value.pop('rollout_hours', 72)
     edge_chunk_size = value.pop('edge_chunk_size', None)
     checkpoint_keep_every = value.pop('checkpoint_keep_every', None)
+    target_limit = value.pop('max_profile_targets_per_window', None)
+    segment_hours = value.pop('segment_hours', 6)
+    validation_reduction = value.pop('validation_reduction', 'full_window')
     experiment_id = value.pop('experiment_id', 'joint-measured-observation-pilot')
     experiment_role = value.pop('experiment_role', 'joint_measured_science_pilot')
     scientific_acceptance = value.pop('scientific_acceptance', False)
+    direct_wind = value.pop('direct_wind_momentum', False)
     if (type(rollout_hours) is not int or rollout_hours < 3 or rollout_hours > 72
             or rollout_hours % 3):
         raise ValueError('Joint rollout_hours must be a 3-hour step within 3..72.')
@@ -127,17 +163,31 @@ def _config(value):
         raise ValueError('edge_chunk_size must be a positive integer or null.')
     if checkpoint_keep_every is not None and (type(checkpoint_keep_every) is not int or checkpoint_keep_every < 1):
         raise ValueError('checkpoint_keep_every must be a positive integer or null.')
+    if target_limit is not None and (type(target_limit) is not int or not 1 <= target_limit <= 20_000):
+        raise ValueError('max_profile_targets_per_window must be an integer within 1..20000.')
+    if type(segment_hours) is not int or not 3 <= segment_hours <= 72 or segment_hours % 3:
+        raise ValueError('Training segments must be a 3-hour step within 3..72.')
+    if validation_reduction not in ('full_window', 'segmented'):
+        raise ValueError('Unknown joint validation reduction.')
     if not isinstance(experiment_id, str) or not experiment_id.strip():
         raise ValueError('A nonempty experiment_id is required.')
     if not isinstance(experiment_role, str) or not experiment_role.strip():
         raise ValueError('A nonempty experiment_role is required.')
+    if type(direct_wind) is not bool:
+        raise ValueError('direct_wind_momentum must be boolean.')
     if scientific_acceptance is not False:
         raise ValueError('Joint research configuration cannot predeclare scientific acceptance.')
 
     result = _profile_config(value)
+    if direct_wind:
+        if result['mesh_level'] > 4 or experiment_role != 'joint_measured_science_pilot':
+            raise ValueError('Direct wind momentum is available only in the Mesh-4-or-coarser science pilot.')
+        result['direct_wind_momentum'] = True
     if result['hidden'] > 128:
         raise ValueError('Joint hidden exceeds reviewed budget.')
     if result['mesh_level'] == 8:
+        if segment_hours > 6:
+            raise ValueError('Mesh-8 segment length exceeds the reviewed 6-hour memory limit.')
         if experiment_role == MESH8_ROLE:
             if rollout_hours != 3:
                 raise ValueError('Mesh-8 qualification is intentionally limited to a 3-hour rollout.')
@@ -172,6 +222,12 @@ def _config(value):
                   scientific_acceptance=False)
     if checkpoint_keep_every is not None:
         result['checkpoint_keep_every'] = checkpoint_keep_every
+    if target_limit is not None:
+        result['max_profile_targets_per_window'] = target_limit
+    if segment_hours != 6:
+        result['segment_hours'] = segment_hours
+    if validation_reduction != 'full_window':
+        result['validation_reduction'] = validation_reduction
     return result
 
 
@@ -199,14 +255,19 @@ def _build(dataset, norms, config, station_climate, device, climate_path=None, s
         static = {'terrain_elevation_m': loaded['elevation_m'],
                   'terrain_land_fraction': loaded['land_mask'].astype(np.float32),
                   'terrain_slope': loaded['slope'], 'fingerprint': loaded['static_sha256']}
-    model = JointObservationModel(grid, norms, dataset.surface.latlon, station_climate.std,
-                                  station_climate.monthly, config['hidden'], climate, static).to(device)
+    model_class = JointObservationModel
+    if config.get('direct_wind_momentum', False):
+        from .joint_direct_wind_model import JointDirectWindModel
+        model_class = JointDirectWindModel
+    model = model_class(grid, norms, dataset.surface.latlon, station_climate.std,
+                        station_climate.monthly, config['hidden'], climate, static).to(device)
     model.station_climatology_provenance = station_climate.metadata.get('joint_train_provenance')
     model.surface_bias_weight = config.get('surface_bias_weight', 0.5)
     model.static_path = static_path
     model.static_fingerprint = static.get('fingerprint') if static is not None else None
     model.physical_policy = parse_policy(config['physical_policy'])
     model.edge_chunk_size = config.get('edge_chunk_size')
+    model.diagnose_measured_layers = config.get('validation_reduction') == 'segmented'
     return model
 
 
@@ -236,24 +297,22 @@ def supported_issues(dataset, split, limit, rollout_hours):
             start = issue.isoformat()
             end = (issue + timedelta(hours=rollout_hours)).isoformat()
             cursor.execute(
-                'SELECT count(*) FROM records WHERE observed > ? AND observed <= ?',
-                (start, end)
+                'SELECT 1 FROM records WHERE split = ? AND observed > ? AND observed <= ? LIMIT 1',
+                (split, start, end)
             )
-            if cursor.fetchone()[0] > 0:
+            if cursor.fetchone() is not None:
                 candidates.append(issue)
-    if not candidates:
-        return dataset.issues(split, limit)
     if limit is not None and len(candidates) > limit:
         candidates = [candidates[i] for i in np.linspace(0, len(candidates) - 1, limit, dtype=int)]
     return candidates
 
 
-def _batch(model, dataset, issue, limit, rollout_hours, *, do_backward=False, surface_weight=0.5):
-    try:
-        raw, mask, target, target_mask, inputs, targets = dataset.sample(
-            issue, limit, target_horizon_hours=rollout_hours)
-    except TypeError:
-        raw, mask, target, target_mask, inputs, targets = dataset.sample(issue, limit)
+def _batch(model, dataset, issue, limit, rollout_hours, *, do_backward=False, surface_weight=0.5,
+           target_limit=None, segment_hours=6, segmented_validation=False):
+    sample_options = {'target_horizon_hours': rollout_hours}
+    if target_limit is not None:
+        sample_options['target_limit'] = target_limit
+    raw, mask, target, target_mask, inputs, targets = dataset.sample(issue, limit, **sample_options)
     x, m = normalized_history(model, raw, mask, issue)
     policy = model.physical_policy
     inputs, _ = screen_humidity(inputs, policy)
@@ -264,66 +323,106 @@ def _batch(model, dataset, issue, limit, rollout_hours, *, do_backward=False, su
     target = target[:steps]
     target_mask = target_mask[:steps]
 
-    if do_backward and model.training and rollout_hours > 3:
-        segment_steps = 2
-        num_segments = steps // segment_steps
+    if rollout_hours > 3 and ((do_backward and model.training) or segmented_validation):
+        segment_steps = segment_hours // 3
+        segments = [(start, min(start + segment_steps, steps)) for start in range(0, steps, segment_steps)]
         issue_dt = utc(issue)
         seg_target_lists = [
             [
                 r for r in targets
-                if issue_dt + timedelta(hours=seg * segment_steps * 3) < utc(r['observed_at']) <= issue_dt + timedelta(hours=(seg + 1) * segment_steps * 3)
+                if issue_dt + timedelta(hours=start * 3) < utc(r['observed_at']) <= issue_dt + timedelta(hours=stop * 3)
             ]
-            for seg in range(num_segments)
+            for start, stop in segments
         ]
         active_profile_segments = sum(1 for rows in seg_target_lists if rows)
+        active_surface_steps = sum(stop - start for start, stop in segments if target_mask[start:stop].any())
+        if not active_profile_segments and not active_surface_steps:
+            raise ValueError('Joint issue has no admitted profile or surface targets.')
         state = None
         total_p = 0.0
         total_s = 0.0
+        raw_profile = 0.0
+        base_profile = 0.0
+        thickness_loss = 0.0
+        thickness_pairs = 0
+        thickness_squares = 0.0
+        squared_profile_errors = np.zeros(5)
         total_coverage = np.zeros(5, dtype=int)
+        accepted_by_level = np.zeros((len(PRESSURE_HPA), 5), dtype=int)
         ym_sum = target_mask.sum((0, 1))
 
-        for seg in range(num_segments):
-            start_step = seg * segment_steps
-            end_step = (seg + 1) * segment_steps
+        for seg, (start_step, end_step) in enumerate(segments):
             start_hour = start_step * 3
             end_hour = end_step * 3
 
             if seg == 0:
                 seg_frames = model(inputs, issue, surface_inputs=x, surface_mask=m, horizon_hours=end_hour)
             else:
-                seg_frames = model(inputs, issue, horizon_hours=end_hour, start_lead=start_hour, initial_state=state)
+                seg_frames = model([], issue, horizon_hours=end_hour, start_lead=start_hour, initial_state=state)
 
             seg_targets = seg_target_lists[seg]
             if seg_targets:
                 loss_p, cov = objective(model, seg_frames, seg_targets)
                 total_coverage += np.asarray(cov, dtype=int)
+                objective_report = getattr(model, 'last_objective_report', {})
+                raw_profile += float(objective_report.get(
+                    'unpenalized_loss', loss_p.detach())) / active_profile_segments
+                base_profile += float(objective_report.get(
+                    'loss_without_thickness', loss_p.detach())) / active_profile_segments
+                thickness_loss += objective_report.get('hydrostatic_thickness_loss', 0.) / active_profile_segments
+                n_layers = objective_report.get('hydrostatic_thickness_pairs', 0)
+                thickness_pairs += n_layers
+                if n_layers:
+                    thickness_squares += n_layers * objective_report['hydrostatic_thickness_rmse_k'] ** 2
+                for index, variable in enumerate(PROFILE_VARIABLES[:5]):
+                    rmse = objective_report.get('physical_rmse', {}).get(variable)
+                    if rmse is not None:
+                        squared_profile_errors[index] += cov[index] * rmse ** 2
+                if 'accepted_by_level' in objective_report:
+                    accepted_by_level += np.asarray(objective_report['accepted_by_level'])
             else:
                 loss_p = None
 
-            pred = torch.stack([f.native_normalized for f in seg_frames[1:]])
-            y_seg = torch.as_tensor(target[start_step:end_step], dtype=torch.float32, device=model.xyz.device)
-            ym_seg = torch.as_tensor(target_mask[start_step:end_step], dtype=torch.bool, device=model.xyz.device)
-            months_seg = torch.tensor([f.valid_time.month-1 for f in seg_frames[1:]], device=model.xyz.device)
-            anom_seg = (y_seg - model.surface_monthly[months_seg]) / model.surface_scales
-            bias_weight = getattr(model, 'surface_bias_weight', 0.5)
-            loss_s = anomaly_loss(pred, anom_seg, ym_seg, bias_weight=bias_weight)
-
-            seg_loss = (1.0 / num_segments) * surface_weight * loss_s
+            losses = []
+            if target_mask[start_step:end_step].any():
+                pred = torch.stack([f.native_normalized for f in seg_frames[1:]])
+                y_seg = torch.as_tensor(target[start_step:end_step], dtype=torch.float32, device=model.xyz.device)
+                ym_seg = torch.as_tensor(target_mask[start_step:end_step], dtype=torch.bool, device=model.xyz.device)
+                months_seg = torch.tensor([f.valid_time.month-1 for f in seg_frames[1:]], device=model.xyz.device)
+                anom_seg = (y_seg - model.surface_monthly[months_seg]) / model.surface_scales
+                loss_s = anomaly_loss(pred, anom_seg, ym_seg, bias_weight=getattr(model, 'surface_bias_weight', 0.5))
+                surface_fraction = (end_step - start_step) / active_surface_steps
+                losses.append(surface_fraction * surface_weight * loss_s)
+                total_s += float(loss_s.detach()) * surface_fraction
+                del pred, loss_s
             if loss_p is not None:
-                seg_loss = seg_loss + (1.0 / active_profile_segments) * (1.0 - surface_weight) * loss_p
-            if not torch.isfinite(seg_loss):
-                raise FloatingPointError('Nonfinite joint loss in segmented rollout.')
-            seg_loss.backward()
-
-            if loss_p is not None:
+                losses.append((1.0 - surface_weight) * loss_p / active_profile_segments)
                 total_p += float(loss_p.detach()) / active_profile_segments
-            total_s += float(loss_s.detach()) / num_segments
+            if losses:
+                seg_loss = sum(losses)
+                if not torch.isfinite(seg_loss):
+                    raise FloatingPointError('Nonfinite joint loss in segmented rollout.')
+                if do_backward:
+                    seg_loss.backward()
+                del seg_loss
 
-            state = model._final_state.detach().requires_grad_(True)
-            del seg_frames, pred, loss_p, loss_s, seg_loss
-            if model.xyz.device.type == 'cuda':
+            state = model._final_state.detach()
+            if do_backward:
+                state.requires_grad_(True)
+            del seg_frames, loss_p, losses
+            if do_backward and model.xyz.device.type == 'cuda':
                 torch.cuda.empty_cache()
 
+        model.last_objective_report = {
+            'unpenalized_loss': raw_profile,
+            'loss_without_thickness': base_profile,
+            'hydrostatic_thickness_loss': thickness_loss,
+            'hydrostatic_thickness_pairs': thickness_pairs,
+            'hydrostatic_thickness_rmse_k': (thickness_squares / thickness_pairs) ** .5 if thickness_pairs else None,
+            'physical_rmse': {variable: float((squared_profile_errors[index] / total_coverage[index]) ** .5)
+                              for index, variable in enumerate(PROFILE_VARIABLES[:5]) if total_coverage[index]},
+            'accepted_by_level': accepted_by_level.tolist(),
+        }
         p_tensor = torch.tensor(total_p, device=model.xyz.device)
         s_tensor = torch.tensor(total_s, device=model.xyz.device)
         return p_tensor, s_tensor, total_coverage, targets, ym_sum, report
@@ -332,6 +431,7 @@ def _batch(model, dataset, issue, limit, rollout_hours, *, do_backward=False, su
     if not targets:
         profile_loss = torch.tensor(0.0, device=model.xyz.device)
         counts = [0] * 5
+        model.last_objective_report = {'unpenalized_loss': 0.0}
     else:
         profile_loss, counts = objective(model, frames, targets)
     prediction = torch.stack([f.native_normalized for f in frames[1:]])
@@ -348,14 +448,32 @@ def score(model, dataset, config, split, issues=None):
     model.eval()
     rows = []
     raw_profile_rows = []
+    augmented_profile_rows = []
+    thickness_pairs = 0
+    thickness_squares = 0.0
+    paired_counts = np.zeros(5, dtype=int)
+    squared_profile_errors = np.zeros(5)
     with torch.no_grad():
         if issues is None:
             issues = supported_issues(dataset, split, config['max_'+split+'_issues'], config['rollout_hours'])
         for issue in issues:
-            p, s, *_ = _batch(model, dataset, issue, config['max_records_per_window'], config['rollout_hours'])
-            raw_p = getattr(model, 'last_objective_report', {}).get('unpenalized_loss', float(p))
-            rows.append((float(p), float(s)))
-            raw_profile_rows.append(float(raw_p))
+            p, s, coverage, *_ = _batch(model, dataset, issue, config['max_records_per_window'], config['rollout_hours'],
+                              target_limit=config.get('max_profile_targets_per_window'),
+                              segment_hours=config.get('segment_hours', 6),
+                              segmented_validation=config.get('validation_reduction') == 'segmented')
+            report = getattr(model, 'last_objective_report', {})
+            rows.append((float(report.get('loss_without_thickness', p)), float(s)))
+            raw_profile_rows.append(float(report.get('unpenalized_loss', p)))
+            augmented_profile_rows.append(float(p))
+            n_layers = report.get('hydrostatic_thickness_pairs', 0)
+            thickness_pairs += n_layers
+            if n_layers:
+                thickness_squares += n_layers * report['hydrostatic_thickness_rmse_k'] ** 2
+            for index, variable in enumerate(PROFILE_VARIABLES[:5]):
+                rmse = report.get('physical_rmse', {}).get(variable)
+                if rmse is not None:
+                    paired_counts[index] += coverage[index]
+                    squared_profile_errors[index] += coverage[index] * rmse ** 2
     if not rows:
         raise ValueError('No joint '+split+' support.')
     means = np.mean(rows, axis=0)
@@ -363,12 +481,22 @@ def score(model, dataset, config, split, issues=None):
     return {'profile': float(means[0]), 'surface': float(means[1]),
             'joint': float((1-config['surface_weight'])*means[0]+config['surface_weight']*means[1]),
             'profile_raw': raw_p_mean,
+            'profile_augmented': float(np.mean(augmented_profile_rows)),
+            'hydrostatic_thickness_pairs': thickness_pairs,
+            'hydrostatic_thickness_rmse_k': (thickness_squares / thickness_pairs) ** .5 if thickness_pairs else None,
+            'profile_physical': {variable: {'rmse': float((squared_profile_errors[index] / paired_counts[index]) ** .5),
+                                            'count': int(paired_counts[index])}
+                                 for index, variable in enumerate(PROFILE_VARIABLES[:5]) if paired_counts[index]},
             'issues': len(rows), 'rollout_hours': config['rollout_hours'],
+            'reduction': config.get('validation_reduction', 'full_window'),
             'dataset_horizon_hours': dataset.horizon_hours}
 
 
 def _state(model, state):
+    persistent = model.state_dict()
     for name, buffer in model.named_buffers():
+        if name not in persistent:
+            continue
         if name not in state:
             raise ValueError('Checkpoint fixed buffer differs: '+name)
         restored = state[name].to(buffer.device)
@@ -513,7 +641,7 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
                     'climatology_sha256': model.climatology.fingerprint if climatology_path else None,
                     'static_path': str(Path(static_path).resolve()) if static_path else None,
                     'static_fingerprint': model.static_fingerprint,
-                    'joint_source_sha256': _joint_source_hashes()}
+                    'joint_source_sha256': _joint_source_hashes(config)}
         completed, best, best_epoch, stale = 0, float('inf'), None, 0
         best_ref = None
         trained = np.zeros((37, 5), dtype=bool)
@@ -527,6 +655,7 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
             if ancestor is not None:
                 expected['warm_start'] = ancestor
             rollout_transition = _is_authorized_mesh8_72h_resume(previous, ref, expected)
+            wind_pilot_transition = _is_authorized_wind_pilot_resume(previous, ref, expected)
             schedule_keys = {'epochs', 'patience', 'experiment_id', 'surface_bias_weight', 'checkpoint_keep_every'}
             if rollout_transition:
                 schedule_keys.update({'rollout_hours', 'learning_rate', 'edge_chunk_size'})
@@ -550,7 +679,7 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
                     all(prev_ident.get(k) == expected.get(k) for k in set(prev_ident) | set(expected) if k not in ignore_keys)
                 )
             )
-            if not ident_match:
+            if not (ident_match or wind_pilot_transition):
                 raise ValueError('Joint C2 source/data/norm/optimizer/numerical identity changed.')
             _state(model, previous['model']); optimizer.load_state_dict(previous['optimizer'])
             if rollout_transition:
@@ -562,7 +691,8 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
             if best_ref is None and (output/'best.json').exists():
                 best_ref = json.loads((output/'best.json').read_text())
             if exp_cfg.get('epochs', 0) > completed and (
-                stale >= exp_cfg.get('patience', config['patience'])
+                wind_pilot_transition
+                or stale >= exp_cfg.get('patience', config['patience'])
                 or prev_cfg.get('surface_bias_weight', 0.0) != exp_cfg.get('surface_bias_weight', 0.0)
                 or prev_pol != exp_pol
                 or prev_cfg.get('physical_policy') != exp_cfg.get('physical_policy')
@@ -589,33 +719,41 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
         if not cached_train_issues or not cached_val_issues:
             raise ValueError('No supported joint train/validation issues.')
         for epoch in range(completed+1, config['epochs']+1):
+            started = time.monotonic()
             _verify(dataset, norms, norm_path, norm_hash, model, station_path, station_hash)
-            started = time.monotonic(); model.train(); losses = []; gradients = {}; counts = np.zeros(5, int); native_counts = np.zeros(6, int)
+            verification_seconds = time.monotonic() - started
+            train_started = time.monotonic()
+            model.train(); losses = []; gradients = {}; counts = np.zeros(5, int); native_counts = np.zeros(6, int)
+            thickness_pairs = 0
+            thickness_losses = []
             if device.type == 'cuda': torch.cuda.reset_peak_memory_stats(device)
             issues = list(cached_train_issues)
             random.shuffle(issues)
             for issue in issues:
                 optimizer.zero_grad(set_to_none=True)
                 if config['rollout_hours'] > 3:
-                    p, s, coverage, targets, nc, qc = _batch(
+                    p, s, coverage, _, nc, qc = _batch(
                         model, dataset, issue, config['max_records_per_window'], config['rollout_hours'],
-                        do_backward=True, surface_weight=config['surface_weight'])
+                        do_backward=True, surface_weight=config['surface_weight'],
+                        target_limit=config.get('max_profile_targets_per_window'),
+                        segment_hours=config.get('segment_hours', 6))
                     loss = (1-config['surface_weight'])*p+config['surface_weight']*s
                 else:
-                    p, s, coverage, targets, nc, qc = _batch(
-                        model, dataset, issue, config['max_records_per_window'], config['rollout_hours'])
+                    p, s, coverage, _, nc, qc = _batch(
+                        model, dataset, issue, config['max_records_per_window'], config['rollout_hours'],
+                        target_limit=config.get('max_profile_targets_per_window'))
                     loss = (1-config['surface_weight'])*p+config['surface_weight']*s
                     if not torch.isfinite(loss): raise FloatingPointError('Nonfinite joint loss.')
                     loss.backward()
                 counts += coverage; native_counts += nc
+                objective_report = getattr(model, 'last_objective_report', {})
+                thickness_pairs += objective_report.get('hydrostatic_thickness_pairs', 0)
+                thickness_losses.append(objective_report.get('hydrostatic_thickness_loss', 0.))
                 for name, param in model.named_parameters():
                     if param.grad is not None and not torch.isfinite(param.grad).all(): raise FloatingPointError('Nonfinite gradient: '+name)
                     gradients[name] = gradients.get(name, False) or (param.grad is not None and bool(param.grad.abs().sum() > 0))
-                from .profile_training import VARIABLES
-                for target in targets:
-                    index = VARIABLES.index(target['variable'])
-                    level = int(np.abs(np.log(norms.pressure_pa)-np.log(target['pressure_pa'])).argmin())
-                    trained[level, index] = True
+                if 'accepted_by_level' in objective_report:
+                    trained |= np.asarray(objective_report['accepted_by_level']) > 0
                 torch.nn.utils.clip_grad_norm_(model.parameters(), config['gradient_clip'], error_if_nonfinite=True)
                 optimizer.step(); losses.append(float(loss.detach()))
                 save(output/'progress.json', {'epoch': epoch, 'optimizer_steps': len(losses), 'train_issues': len(issues),
@@ -625,11 +763,18 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
                     'grid_cells': model.grid.n_cells, 'rollout_hours': config['rollout_hours'], 'qc': qc})
             if not losses or not all(gradients.values()) or not (counts > 0).all() or not (native_counts > 0).all():
                 raise ValueError('Incomplete joint branch or measured variable gradient support.')
+            if config['physical_policy'].get('hydrostatic_thickness_weight', 0.) > 0 and thickness_pairs == 0:
+                raise ValueError('Measured hydrostatic layers provided no training support.')
+            validation_started = time.monotonic()
+            train_seconds = validation_started - train_started
             validation = score(model, dataset, config, 'validation', issues=cached_val_issues)
+            validation_seconds = time.monotonic() - validation_started
             improved = validation['joint'] < best
             if improved: best, best_epoch, stale = validation['joint'], epoch, 0
             else: stale += 1
+            verification_started = time.monotonic()
             _verify(dataset, norms, norm_path, norm_hash, model, station_path, station_hash)
+            verification_seconds += time.monotonic() - verification_started
             temporary = output/f'.epoch-{epoch:04d}'; temporary.mkdir()
             rng = np.random.get_state()
             state = {'identity': expected, 'epoch': epoch, 'best': best, 'best_epoch': best_epoch, 'stale': stale,
@@ -641,7 +786,11 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
             with (temporary/'state.pt').open('rb') as file: os.fsync(file.fileno())
             metrics = {'epoch': epoch, 'train_loss': float(np.mean(losses)), 'validation': validation,
                        'seconds': time.monotonic()-started, 'nonzero_gradients': gradients,
+                       'timing': {'train_seconds': train_seconds, 'validation_seconds': validation_seconds,
+                                  'source_verification_seconds': verification_seconds},
                        'profile_target_counts': counts.tolist(), 'native_target_counts': native_counts.tolist(),
+                       'hydrostatic_thickness_pairs': thickness_pairs,
+                       'hydrostatic_thickness_loss': float(np.mean(thickness_losses)),
                        'cuda_peak_allocated_bytes': torch.cuda.max_memory_allocated(device) if device.type == 'cuda' else None,
                        'cuda_peak_reserved_bytes': torch.cuda.max_memory_reserved(device) if device.type == 'cuda' else None,
                        'parameters': sum(p.numel() for p in model.parameters()),
@@ -654,7 +803,7 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
             save(temporary/'metrics.json', metrics); sync_directory(temporary)
             final = output/f'epoch-{epoch:04d}'
             if final.exists():
-                shutil.rmtree(final)
+                raise FileExistsError('Unindexed joint epoch exists; preserve it for reconciliation.')
             temporary.rename(final); sync_directory(output)
             ref = {'directory': final.name, 'epoch': epoch, 'sha256': digest(final/'state.pt')}
             save(output/'latest.json', ref)
@@ -677,12 +826,26 @@ def train(dataset_path, norm_path, output, config, climatology_path=None, static
             'dataset_lead_hours': dataset.lead_hours})
 
 
+def _frozen_source_matches(expected, config):
+    current = _joint_source_hashes(config)
+    saved = expected.get('joint_source_sha256')
+    if saved == current:
+        return True
+    # The archived pilot predates restoration of derived, nonpersistent buffers.
+    # Only the trainer may differ, and resume separately pins both checkpoint hashes.
+    if expected.get('commit') != WIND_PILOT_SOURCE_COMMIT:
+        return False
+    current['joint_observation_training.py'] = WIND_PILOT_TRAINER_SHA256
+    return saved == current
+
+
 def _restore_joint_checkpoint(dataset_path, expected, state, checkpoint_sha256, device='auto'):
     """Restore a joint checkpoint already checked against its artifact digest."""
     if state.get('identity') != expected or expected.get('architecture') != ARCHITECTURE:
         raise ValueError('Frozen joint checkpoint identity differs.')
-    if expected.get('joint_source_sha256') != _joint_source_hashes():
-        raise ValueError('Frozen joint model source map is incomplete or changed.')
+    config = expected.get('config')
+    if not isinstance(config, dict) or not _frozen_source_matches(expected, config):
+        raise ValueError('Frozen joint model source map or configuration is incomplete or changed.')
     dataset = JointObservationDataset(dataset_path)
     if dataset.fingerprint != expected['joint_fingerprint']:
         raise ValueError('Frozen joint dataset changed.')

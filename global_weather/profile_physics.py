@@ -18,6 +18,8 @@ from .vertical import PRESSURE_HPA
 
 RD = 287.05
 EPSILON = 0.622
+MIN_LAYER_LOG_PRESSURE_SPAN = 0.025
+MAX_LAYER_LOG_PRESSURE_SPAN = 0.35
 
 
 @dataclass(frozen=True)
@@ -35,8 +37,11 @@ class PhysicalPolicy:
     bias_gate_min_count: int = 3
     quadrature_mode: str = 'mass'  # 'mass' (legacy) or 'hybrid'
     coupled_wind_loss: bool = False
+    batched_profile_operator: bool = False
+    hydrostatic_thickness_weight: float = 0.0
 
     def __post_init__(self):
+        object.__setattr__(self, 'variable_weights', tuple(self.variable_weights))
         if self.schema != 'profile-physical-policy-1' or self.architecture not in ('legacy', 'hydrostatic_flow'):
             raise ValueError('Unknown physical profile policy or architecture.')
         if type(self.humidity_qc) is not bool:
@@ -44,7 +49,8 @@ class PhysicalPolicy:
         for name, lo, hi in (('huber_delta', .1, 100.),
                              ('maximum_water_relative_humidity', 1., 5.),
                              ('humidity_min_pressure_pa', 0., 100000.),
-                             ('bias_weight', 0., 100.)):
+                             ('bias_weight', 0., 100.),
+                             ('hydrostatic_thickness_weight', 0., 1.)):
             x = getattr(self, name)
             if type(x) not in (float, int) or not math.isfinite(x) or not lo <= x <= hi:
                 raise ValueError('Invalid physical policy parameter: ' + name)
@@ -59,12 +65,16 @@ class PhysicalPolicy:
             raise ValueError('bias_gate_min_count must be a positive integer.')
         if self.quadrature_mode not in ('mass', 'hybrid'):
             raise ValueError('quadrature_mode must be mass or hybrid.')
-        if type(self.coupled_wind_loss) is not bool:
-            raise ValueError('coupled_wind_loss must be Boolean.')
+        if type(self.coupled_wind_loss) is not bool or type(self.batched_profile_operator) is not bool:
+            raise ValueError('Wind coupling and batched profile selection must be Boolean.')
 
     def payload(self):
         value = asdict(self)
         value['variable_weights'] = list(value['variable_weights'])
+        if not self.hydrostatic_thickness_weight:
+            value.pop('hydrostatic_thickness_weight')
+        if not self.batched_profile_operator:
+            value.pop('batched_profile_operator')
         return value
 
 
@@ -261,6 +271,49 @@ def integrate_hydrostatic_geopotential(
 
 
 
+def _huber_magnitude(absolute, delta):
+    clipped = absolute.clamp_max(delta)
+    return .5 * clipped.square() + delta * (absolute - clipped)
+
+
+def _observed_layer_objective(columns, delta):
+    """Compare measured geopotential thickness in equivalent layer-average K.
+
+    Column keys require identical archived coordinates and observation times.
+    The operator evaluates each endpoint at its actual pressure and metadata.
+    This measures layer thickness error independently of the decoder residual.
+    """
+    profiles = defaultdict(list)
+    temperature_errors = []
+    for (lead, provider, launch, _time, _latitude, _longitude), measurements in columns.items():
+        pressures = sorted(measurements, reverse=True)
+        for bottom, top in zip(pressures, pressures[1:]):
+            span = math.log(bottom / top)
+            low, high = measurements[bottom], measurements[top]
+            if (not MIN_LAYER_LOG_PRESSURE_SPAN <= span <= MAX_LAYER_LOG_PRESSURE_SPAN
+                    or len(low) != 1 or len(high) != 1):
+                continue
+            (error_bottom, sigma_bottom, quality_bottom), = low
+            (error_top, sigma_top, quality_top), = high
+            error_k = (error_top - error_bottom) / (RD * span)
+            scale_k = .5 * (sigma_bottom + sigma_top)
+            magnitude = error_k.abs() / scale_k
+            profiles[(lead, provider, launch)].append(
+                (_huber_magnitude(magnitude, delta), min(quality_bottom, quality_top))
+            )
+            temperature_errors.append(error_k.detach())
+    if not profiles:
+        return None, 0, None
+    by_lead = defaultdict(list)
+    for (lead, _, _), pairs in profiles.items():
+        quality = pairs[0][0].new_tensor([weight for _, weight in pairs])
+        losses = torch.stack([loss for loss, _ in pairs])
+        by_lead[lead].append((losses * quality).sum() / quality.sum())
+    loss = torch.stack([torch.stack(rows).mean() for rows in by_lead.values()]).mean()
+    rmse_k = float(torch.stack(temperature_errors).square().mean().sqrt())
+    return loss, len(temperature_errors), rmse_k
+
+
 def physical_objective(model, frames, targets, policy: PhysicalPolicy):
     """Huber -> profile/bin -> pressure quadrature -> lead -> variable mean.
 
@@ -273,25 +326,43 @@ def physical_objective(model, frames, targets, policy: PhysicalPolicy):
     bins, counts, physical_errors = defaultdict(list), [0]*5, defaultdict(list)
     residuals_by_var = defaultdict(list)
     residuals_by_var_level = defaultdict(list)
-    linear_counts = [0]*5
+    linear_flags = defaultdict(list)
     p = np.array(PRESSURE_HPA, dtype=float)*100
+    accepted_by_level = np.zeros((len(p), len(VARIABLES)), dtype=np.int64)
     w_levels = compute_vertical_quadrature_weights(p, policy.quadrature_mode)
     origin = utc(frames[0].valid_time)
 
-    # If coupled_wind_loss, pair u and v by (lead, level, provider, group)
-    wind_pairs = defaultdict(dict) if policy.coupled_wind_loss else None
+    wind_pairs = defaultdict(list)
+    layer_columns = defaultdict(lambda: defaultdict(list))
+    delta = policy.huber_delta
+    measure_layers = (policy.hydrostatic_thickness_weight > 0
+                      or (getattr(model, 'diagnose_measured_layers', False) and not model.training))
+    pressure_axis = model.pressure_pa.detach().cpu().numpy()
 
-    for r in targets:
-        v = VARIABLES.index(r['variable'])
-        _, std, supported = model.normalization.at(v, r['pressure_pa'])
-        if not supported:
-            continue
-        result = _prediction(frames, model.grid, r, model.pressure_pa, 3)
-        if result is None:
-            continue
-        predicted = result[0]
-        if not bool(torch.isfinite(predicted)):
-            raise FloatingPointError('Nonfinite supported physical prediction.')
+    candidates = []
+    for record in targets:
+        variable = VARIABLES.index(record['variable'])
+        _, std, supported = model.normalization.at(variable, record['pressure_pa'])
+        if supported:
+            candidates.append((record, variable, std))
+
+    if policy.batched_profile_operator and candidates:
+        from .analysis.batched_profile_operator import predict_profiles_batched
+        values, paired = predict_profiles_batched(frames, model.grid, pressure_axis,
+                                                  [record for record, _, _ in candidates])
+        paired = paired.cpu().tolist()
+    for index, (r, v, std) in enumerate(candidates):
+        if policy.batched_profile_operator:
+            if not paired[index]:
+                continue
+            predicted = values[index]
+        else:
+            result = _prediction(frames, model.grid, r, pressure_axis, 3)
+            if result is None:
+                continue
+            predicted = result[0]
+            if not bool(torch.isfinite(predicted)):
+                raise FloatingPointError('Nonfinite supported physical prediction.')
         truth = float(r['value'])
         if not math.isfinite(truth):
             raise ValueError('Nonfinite observed target.')
@@ -305,7 +376,6 @@ def physical_objective(model, frames, targets, policy: PhysicalPolicy):
         residual = (predicted-truth)/math.hypot(float(std), float(error))
         residuals_by_var[v].append(residual)
         absolute = residual.abs()
-        delta = policy.huber_delta
         level = int(np.abs(np.log(p)-math.log(r['pressure_pa'])).argmin())
         residuals_by_var_level[(v, level)].append(residual)
         lead = max(0, math.ceil((utc(r['observed_at'])-origin).total_seconds()/10800))
@@ -313,41 +383,41 @@ def physical_objective(model, frames, targets, policy: PhysicalPolicy):
         if not group:
             raise ValueError('Observation/launch identity required; station catalog ID is not required.')
 
-        if policy.coupled_wind_loss and v in (2, 3):
-            wind_key = (lead, level, str(r.get('provider')), group)
-            wind_pairs[wind_key][v] = (residual, quality, absolute)
-            counts[v] += 1
-            physical_errors[v].append(predicted.detach() - truth)
+        provider = str(r.get('provider'))
+        counts[v] += 1
+        accepted_by_level[level, v] += 1
+        physical_errors[v].append(predicted.detach() - truth)
+        if policy.coupled_wind_loss and v in (2, 3) and (key := _collocation(r)) is not None:
+            wind_pairs[(lead, level, provider, group, key)].append((v, residual, quality))
         else:
-            clipped = absolute.clamp_max(delta)
-            term = .5*clipped.square() + delta*(absolute-clipped)
-            bins[(v, lead, level, str(r.get('provider')), group)].append((term, float(quality)))
-            counts[v] += 1
-            linear_counts[v] += int(bool(absolute.detach() > delta))
-            physical_errors[v].append(predicted.detach()-truth)
+            term = _huber_magnitude(absolute, delta)
+            bins[(v, lead, level, provider, group)].append((term, float(quality)))
+            linear_flags[v].append(absolute.detach() > delta)
+        if measure_layers and v == 4 and (key := _collocation(r)) is not None:
+            _, _, when, pressure, latitude, longitude = key
+            _, temp_sigma, temp_support = model.normalization.at(0, pressure)
+            if temp_support and math.isfinite(temp_sigma) and temp_sigma > 0:
+                layer_columns[(lead, provider, group, when, latitude, longitude)][pressure].append(
+                    (predicted - truth, float(temp_sigma), float(quality))
+                )
 
-    if policy.coupled_wind_loss and wind_pairs:
-        delta = policy.huber_delta
-        for (lead, level, provider, group), pair_data in wind_pairs.items():
-            if 2 in pair_data and 3 in pair_data:
-                r_u, q_u, abs_u = pair_data[2]
-                r_v, q_v, abs_v = pair_data[3]
-                r_vec = torch.sqrt(r_u.pow(2) + r_v.pow(2) + 1e-12)
-                clipped_vec = r_vec.clamp_max(delta)
-                term_vec = .5 * clipped_vec.square() + delta * (r_vec - clipped_vec)
-                half_term = 0.5 * term_vec
-                qual = 0.5 * (float(q_u) + float(q_v))
-                bins[(2, lead, level, provider, group)].append((half_term, qual))
-                bins[(3, lead, level, provider, group)].append((half_term, qual))
-                is_lin = int(bool(r_vec.detach() > delta))
-                linear_counts[2] += is_lin
-                linear_counts[3] += is_lin
-            else:
-                for v_wind, (r_w, q_w, abs_w) in pair_data.items():
-                    clipped_w = abs_w.clamp_max(delta)
-                    term_w = .5 * clipped_w.square() + delta * (abs_w - clipped_w)
-                    bins[(v_wind, lead, level, provider, group)].append((term_w, float(q_w)))
-                    linear_counts[v_wind] += int(bool(abs_w.detach() > delta))
+    for (lead, level, provider, group, _), measurements in wind_pairs.items():
+        if len(measurements) == 2 and measurements[0][0] != measurements[1][0]:
+            (_, r_first, q_first), (_, r_second, q_second) = measurements
+            magnitude = torch.sqrt(r_first.square() + r_second.square() + 1e-12)
+            term = .5 * _huber_magnitude(magnitude, delta)
+            quality = .5 * (q_first + q_second)
+            for component in (2, 3):
+                bins[(component, lead, level, provider, group)].append((term, quality))
+                linear_flags[component].append(magnitude.detach() > delta)
+        else:
+            # A missing component or an ambiguous duplicate cannot define a
+            # vector. Every scalar retains its own loss and gradient.
+            for component, residual, quality in measurements:
+                magnitude = residual.abs()
+                term = _huber_magnitude(magnitude, delta)
+                bins[(component, lead, level, provider, group)].append((term, quality))
+                linear_flags[component].append(magnitude.detach() > delta)
 
     if not bins:
         raise ValueError('No supported observed targets for R9 objective.')
@@ -400,11 +470,23 @@ def physical_objective(model, frames, targets, policy: PhysicalPolicy):
                            for v in variables) / sum(policy.variable_weights[v] for v in variables)
 
     report = {'schema': 'profile-physical-objective-report-1', 'accepted': counts,
+              'accepted_by_level': accepted_by_level.tolist(),
               'profile_pressure_lead_groups': len(bins),
               'variable_loss': {VARIABLES[v]: float(x.detach()) for v, x in terms.items()},
               'physical_rmse': {VARIABLES[v]: float(torch.stack(x).square().mean().sqrt())
                                 for v, x in physical_errors.items()},
-              'huber_linear_fraction': {VARIABLES[v]: linear_counts[v]/max(counts[v], 1) for v in terms},
+              'huber_linear_fraction': {VARIABLES[v]: float(torch.stack(linear_flags[v]).float().mean()) for v in terms},
               'unpenalized_loss': float(unpenalized_loss.detach()),
+              'loss_without_thickness': float(loss.detach()),
+              'hydrostatic_thickness_loss': 0.0,
+              'hydrostatic_thickness_pairs': 0,
+              'hydrostatic_thickness_rmse_k': None,
               'normalization_changed': False}
+    if measure_layers:
+        thickness, pair_count, rmse_k = _observed_layer_objective(layer_columns, delta)
+        if thickness is not None:
+            loss = loss + policy.hydrostatic_thickness_weight * thickness
+            report.update(hydrostatic_thickness_loss=float(thickness.detach()),
+                          hydrostatic_thickness_pairs=pair_count,
+                          hydrostatic_thickness_rmse_k=rmse_k)
     return loss, counts, report

@@ -159,3 +159,76 @@ def test_hydrostatic_profile_anchor_is_independent_of_the_issuance_terrain():
     assert raw_mask[:, below, :5].all()
     assert not issued[:, below].any()
     assert issued[:, above, :5].all()
+
+
+def test_direct_wind_keeps_state_across_training_segments_and_updates_gradients():
+    from global_weather.joint_direct_wind_model import JointDirectWindModel
+
+    grid = build_pyramid(0)[0]
+    static = {key: np.zeros(grid.n_cells) for key in (
+        'terrain_elevation_m', 'terrain_land_fraction', 'terrain_slope',
+    )}
+    torch.manual_seed(5)
+    net = JointDirectWindModel(grid, Norm(), [[0., 0.]], np.ones(6), np.ones((12, 1, 6)),
+                               hidden=8, static=static)
+    issue = '2021-02-05T00:00:00+00:00'
+    x = torch.ones(12, 1, 6)
+    mask = torch.ones_like(x, dtype=torch.bool)
+    args = dict(surface_inputs=x, surface_mask=mask)
+    full = net([], issue, horizon_hours=9, **args)
+    first = net([], issue, horizon_hours=3, **args)
+    state = net._final_state.detach().requires_grad_()
+    assert state.shape == (grid.n_cells, 37, net.hidden + 2)
+    rest = net([], issue, start_lead=3, horizon_hours=9, initial_state=state)
+    for a, b in zip(full, first[:-1] + rest, strict=True):
+        torch.testing.assert_close(a.profiles, b.profiles, equal_nan=True)
+    with torch.no_grad():
+        torch.testing.assert_close(rest[0].profiles[..., 2:4], state[..., -2:])
+    loss = rest[-1].profiles[..., 2:4].square().mean() + rest[-1].native_normalized.square().mean()
+    loss.backward()
+    assert state.grad is not None and torch.isfinite(state.grad).all()
+    assert state.grad[..., -2:].abs().sum() > 0
+    for grad in (net.head.weight.grad, net.dynamic.weight.grad, net.tendency[1].weight.grad):
+        assert grad is not None and torch.isfinite(grad).all() and grad.abs().sum() > 0
+
+
+def test_joint_direct_wind_configuration_is_opt_in_and_scale_bounded():
+    from global_weather.joint_observation_training import _config, _joint_source_hashes
+
+    base = _config({'mesh_level': 4})
+    enabled = _config({'mesh_level': 4, 'direct_wind_momentum': True})
+    assert 'direct_wind_momentum' not in base and enabled['direct_wind_momentum']
+    assert 'joint_direct_wind_model.py' in _joint_source_hashes(enabled)
+    assert 'joint_direct_wind_model.py' not in _joint_source_hashes(base)
+    with pytest.raises(ValueError, match='boolean'):
+        _config({'direct_wind_momentum': 1})
+    with pytest.raises(ValueError, match='Mesh-4'):
+        _config({'mesh_level': 5, 'direct_wind_momentum': True})
+
+
+def test_direct_wind_regenerates_nonpersistent_stencil_on_load():
+    from global_weather.joint_direct_wind_model import JointDirectWindModel
+    from global_weather.joint_observation_training import _frozen_source_matches, _joint_source_hashes, _state
+
+    grid = build_pyramid(0)[0]
+    static = {key: np.zeros(grid.n_cells) for key in (
+        'terrain_elevation_m', 'terrain_land_fraction', 'terrain_slope',
+    )}
+    model = JointDirectWindModel(grid, Norm(), [[0., 0.]], np.ones(6), np.ones((12, 1, 6)),
+                                 hidden=8, static=static)
+    state = model.state_dict()
+    assert 'isobaric_gradient.neighbours' not in state
+    assert 'isobaric_gradient.neighbours' in dict(model.named_buffers())
+    stencil = model.isobaric_gradient.neighbours.clone()
+    _state(model, state)
+    assert torch.equal(model.isobaric_gradient.neighbours, stencil)
+    with pytest.raises(ValueError, match='fixed buffer'):
+        _state(model, {**state, 'coriolis_f': state['coriolis_f'] + 1})
+
+    config = {'direct_wind_momentum': True}
+    source = _joint_source_hashes(config)
+    source['joint_observation_training.py'] = 'e9a73249677613b34d145d47eeb5c5652090ef40b0d4791d8f497351a2fedcc6'
+    identity = {'commit': '076fe28f3594e50e2b087cc4dd70a9604202a496', 'joint_source_sha256': source}
+    assert _frozen_source_matches(identity, config)
+    source['joint_direct_wind_model.py'] = '0' * 64
+    assert not _frozen_source_matches(identity, config)

@@ -4,7 +4,12 @@ import pytest
 
 from global_weather.joint_observation_training import (
     MESH8_72H_RESUME_SOURCE_SHA256,
+    WIND_PILOT_EPOCH_2,
+    WIND_PILOT_SOURCE_COMMIT,
+    WIND_PILOT_TRAINER_SHA256,
     _is_authorized_mesh8_72h_resume,
+    _is_authorized_wind_pilot_resume,
+    _joint_source_hashes,
 )
 
 
@@ -82,4 +87,47 @@ def test_resume_schedule_keys_allow_edge_chunk_size(reviewed_transition):
     previous['identity']['config']['edge_chunk_size'] = 32768
     expected['config']['edge_chunk_size'] = 16384
     assert _is_authorized_mesh8_72h_resume(previous, ref, expected)
+
+
+@pytest.fixture(params=['control', 'direct'])
+def wind_transition(request):
+    experiment = 'measured-profile-mesh4-241-wind-training-' + request.param
+    config = {'epochs': 2, 'patience': 2, 'learning_rate': 2e-4,
+              'physical_policy': {'bias_weight': 0.15}, 'direct_wind_momentum': request.param == 'direct'}
+    expected = {
+        'experiment_id': experiment, 'commit': 'continuation', 'config': {**config, 'epochs': 10, 'patience': 10},
+        'joint_source_sha256': _joint_source_hashes(config), 'station_climatology_path': 'copy/station.npz',
+        'station_climatology_sha256': 'station-hash', 'norm_sha256': 'norm-hash', 'device': 'cuda',
+    }
+    prior = {**expected, 'commit': WIND_PILOT_SOURCE_COMMIT, 'config': config,
+             'station_climatology_path': 'original/station.npz',
+             'joint_source_sha256': {**expected['joint_source_sha256'],
+                                     'joint_observation_training.py': WIND_PILOT_TRAINER_SHA256}}
+    return {'identity': prior, 'epoch': 2, 'best_epoch': 2}, {'epoch': 2, 'sha256': WIND_PILOT_EPOCH_2[experiment]}, expected
+
+
+def test_allows_copied_wind_checkpoint_and_unchanged_training_recipe(wind_transition):
+    assert _is_authorized_wind_pilot_resume(*wind_transition)
+
+
+@pytest.mark.parametrize('field', ['device', 'norm_sha256', 'station_climatology_sha256'])
+def test_wind_resume_rejects_changed_numerical_identity(wind_transition, field):
+    previous, ref, expected = wind_transition
+    expected[field] = 'changed'
+    assert not _is_authorized_wind_pilot_resume(previous, ref, expected)
+
+
+def test_wind_resume_pins_archived_checkpoint_and_other_sources(wind_transition):
+    previous, ref, expected = wind_transition
+    assert not _is_authorized_wind_pilot_resume(previous, {**ref, 'sha256': '0' * 64}, expected)
+    previous['identity']['joint_source_sha256']['joint_observation_model.py'] = '0' * 64
+    assert not _is_authorized_wind_pilot_resume(previous, ref, expected)
+
+
+def test_wind_resume_rejects_schedule_that_changes_optimizer_or_loss(wind_transition):
+    previous, ref, expected = wind_transition
+    assert not _is_authorized_wind_pilot_resume(
+        previous, ref, {**expected, 'config': {**expected['config'], 'learning_rate': 1e-3}})
+    expected['config']['physical_policy'] = {'bias_weight': 0.0}
+    assert not _is_authorized_wind_pilot_resume(previous, ref, expected)
 
