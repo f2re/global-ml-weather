@@ -53,6 +53,19 @@ def test_height_metric_restricts_all_models_to_shared_rows_and_persistence_subse
     assert stats[("common_persistence", *key, "persistence")].result()["rmse"] == 8.
 
 
+def test_height_metric_can_preserve_the_original_archived_support():
+    phi = _pair("geopotential", 260000., 260000.)
+    controls = (("climatology", 4.),)
+    v = _pair("v", 2., 0., controls)
+    u = _pair("u", 6., 0., controls)
+    forecast = {"v": (v, 3.), "u": (u, 7.), "geopotential": (phi, 260000.)}
+    support = {"v": (v, 3.), "geopotential": (phi, 260000.)}
+    stats = defaultdict(_Errors)
+    assert _add([(v.group, forecast)], stats, iter([(v.group, forecast)]), iter([(v.group, support)])) == 1
+    assert stats["common_noaa", "both", "all", ">25", "v", "direct"].result()["rmse"] == 2.
+    assert stats["common_noaa", "both", "all", ">25", "u", "direct"].result()["count"] == 0
+
+
 def test_replay_selects_causal_history_in_frozen_station_order(tmp_path):
     (tmp_path / "dataset.json").write_text("{}")
     station_a = {"id": "a", "longitude": 1., "latitude": 2., "instrument_height_m": None}
