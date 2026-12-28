@@ -1,0 +1,22 @@
+{
+ "schema":"global-weather-experiment-1","task_id":"WF-20261220","experiment_id":"wind-warning-factorial","model_id":"joint-physical","purpose":"research",
+ "git_sha":"5f2473d4bd0e596395aa47386194664322b31e1c","mandate_revision":"5f2473d4bd0e596395aa47386194664322b31e1c",
+ "config_sha256":"6410e2fa189f900e17f36a3f5839b9c3f56c044d279287a2733c3e2185fa610f",
+ "normalization_sha256":"1dbc3ae9513ceb4e2a6e56660a5876ff0dc76b53d5013009c6f430a4478fc4d8",
+ "checkpoint_sha256":"4c44a333909af334b814056cf0c6d277d66868fb4bb981ea09f683bf6a4664a1",
+ "data_manifest_sha256":"817122a66689f1418caa62034db8ca781a9b76f3b06ff638a537fd57e8dc7d28",
+ "additional":"475f27e38e0b840bc9b7e172166e3ede15c34cbb80ec3789a85d2883bad23e43",
+ "wt_issued":"1824e6d1f28fa50f7938e69c97ba93dfd165d774453075432714841cf90af059",
+ "hypothesis":"Separate conditional tail quantiles (A), IGRA shear and dry stability (B), and learned advection across stations (C) improve event ranking relative to WG.",
+ "falsifying_observation":"Full ABC misses either paired criterion at any lead. Failures are retained, no test-dependent replacement or re-selection.",
+ "baseline":["WG using WR and WE at 72 h","matched 000","persistence","train station-month event rate"],
+ "data_sources":["GHCNh QC WT","IGRA profile database lower 650-1050 hPa","frozen WR + WE with GraphCast and NOAA 1991-2020"],
+ "splits":{"train":"same 1448 WT issues in 2023-24","validation":"same 32 WR 2025","test":"primary new replay Jan 5 2026 00 UTC plus 120 h then every 246 h for 26 slots excluding within 84 h of WT dates or March 16 12 UTC. Require station and IGRA input, freeze before labels. Repeat WT additional 24, reserve 8, prior 31, archive 3 separately.","guard":[42,42]},
+ "factors":"All eight subsets. Common residual classification with cold, heat and strong wind. Without A unconditional SmoothL1 excess. With A conditional mean and ordered q50 q90 q95 on positive excesses only, shared body. B nearest masked local radiosonde. C trainable directed message using upstream wind and geometry.",
+ "fit":"Same date order and seed per subset. AdamW lr .002 clip 2. First minimum validation wind Brier. For each lead select lowest validation FAR at POD >= WG, prefer higher POD, keep ties. No post-selection by test. Use raw decisions.",
+ "thresholds":{"extreme_event_metrics":["WG FAR minus ABC FAR >= 0.02 at every 3-hour lead through 72","ABC POD >= WG at each lead","no undefined denominators"],"uncertainty":"10000 paired issue bootstrap draws seed 20261207, Bonferroni family 48; secondary effects descriptive, average over four paired toggles"},
+ "epochs":12,"batch":32768,"seed":20261220,
+ "resources":{"gpu_type":"RTX 4090","gpu_count":1,"vram_gib":3.5,"ram_gib":32,"disk_gib":12,"gpu_hours_limit":2,"wall_seconds_limit":7200,"network_authorized":false},
+ "stop_conditions":["nonfinite predictions, losses, gradients","input hash changed","budget expiry","empty primary cohort"],
+ "status":"registered","scientific_acceptance":false
+}

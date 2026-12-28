@@ -1,0 +1,20 @@
+{
+ "schema":"global-weather-experiment-1","task_id":"WH-20261220","experiment_id":"wind-issue-hours","model_id":"joint-physical","purpose":"research",
+ "git_sha":"43d5a86ae16dba55fd63b725bc95ccd514346aec","mandate_revision":"43d5a86ae16dba55fd63b725bc95ccd514346aec",
+ "config_sha256":"965e0a158cf4d8d3218baf4273afc7401271573ab2566e6b0b7697d314173531",
+ "normalization_sha256":"1dbc3ae9513ceb4e2a6e56660a5876ff0dc76b53d5013009c6f430a4478fc4d8",
+ "checkpoint_sha256":"4c44a333909af334b814056cf0c6d277d66868fb4bb981ea09f683bf6a4664a1",
+ "data_manifest_sha256":"817122a66689f1418caa62034db8ca781a9b76f3b06ff638a537fd57e8dc7d28",
+ "wf_stage":"c2d23d16db7115213e3da338fd173081a498e2d076db96892d3ffde2cbbb211e",
+ "wf_selection":"2221c8e9e8327f4ebd62510c50c5e20491f62b0ce923ca0e01354d27bbdbf01a",
+ "hypothesis":"Equal training support at 00,06,12,18 UTC improves sounding availability and wind validation ranking at equal sample count in issue units.",
+ "falsifying_observation":"Shear coverage does not rise or ABC fails even one lead against WG on validation.",
+ "baseline":["WG","WF 111"],"data_sources":["Same GHCNh and IGRA as WF, same latency and guards"],
+ "splits":{"train":"shift first two WF issues of every consecutive four back by 6 h in train only","validation":"same 32 WF issues","test":"none, feasibility diagnostic only"},
+ "fit":"Same seed, initialization, AdamW, normalization of WT, re-fit B norms on shifted train, same epoch and threshold selection as WF, only ABC.",
+ "thresholds":{"extreme_event_metrics":["FAR drop >=0.02 with POD >= WG on every validation lead"]},
+ "epochs":12,"batch":32768,"seed":20261220,
+ "resources":{"gpu_type":"RTX 4090","gpu_count":1,"vram_gib":3.5,"ram_gib":32,"disk_gib":2,"gpu_hours_limit":0.5,"wall_seconds_limit":1800,"network_authorized":false},
+ "stop_conditions":["input mismatch","budget expiry","nonfinite training or validation"],
+ "status":"registered","scientific_acceptance":false
+}

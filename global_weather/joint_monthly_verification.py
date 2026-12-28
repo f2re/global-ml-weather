@@ -180,9 +180,10 @@ def forecast_month(dataset, training, static, output, *, month='2022-09', issue_
     try:
         for issue in dates:
             budget.check(output, size=True)
-            raw, mask, inputs = joint.forecast_history(issue, state['config']['max_records_per_window'])
+            input_qc = {}
+            raw, mask, inputs = joint.forecast_history(issue, state['config']['max_records_per_window'],
+                                                       policy=model.physical_policy, report=input_qc)
             validate_history(raw, mask, inputs, issue)
-            inputs, input_qc = screen_humidity(inputs, model.physical_policy)
             frames, telemetry = timed_forecast(model, raw, mask, inputs, issue, horizon_hours=72,
                                                device=selected_device, warmups=0, repeats=1)
             profiles = np.stack([frame.profiles.cpu().numpy() for frame in frames])

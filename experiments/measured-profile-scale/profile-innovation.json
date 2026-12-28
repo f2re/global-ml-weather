@@ -1,0 +1,11 @@
+{
+  "task_id":"GS72-ENERGY-20261225-ANOMALY",
+  "parent":"energy-69.json",
+  "role":"Separate diagnostic residual forecast over a monthly climatological background. Not an autonomous neural network.",
+  "history":"Same admitted IGRA scalars, maximum 2000, 12h, latest per location, pressure and variable. No new targets.",
+  "spatial":"Gaussian great-circle 500 km (850 km above 100 hPa), 3-sigma cutoff. Log pressure sigma 0.13 (0.20 aloft).",
+  "time":"Fixed exp(-(lead+age)/tau). Surface and lower atmosphere tau by T,q,U,V,Phi 36,18,18,18,42 h. Upper 72,18,48,48,72 h. Gain 0.8.",
+  "outputs":"anomaly on supported NOAA nodes only; controlled model at unsupported nodes; also jointly projected hydro variant. No extrapolation of climate.",
+  "controls":"native NOAA, NOAA on same geometry, full control, independent baseline station branch and alternate analysis readout",
+  "rule":"Compare aggregate per-channel SSE, by issue and upper wind. No pooling incompatible masks. No test-based training, fitting or model promotion."
+}

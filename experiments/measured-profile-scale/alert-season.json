@@ -1,0 +1,30 @@
+{
+  "task_id": "GS72-ALERT-20261226",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "hypothesis": "A postprocessor of frozen interface winds can reduce the false alarm ratio without degrading recall or the physical fields. Longer independent surface optimization may improve station skill.",
+  "sources": "Same verified direct-10, IGRA, GHCNh, terrain and NOAA PSL 1991-2020 as GS72-TRAIN-20261226. No new supplier in the optimizer.",
+  "parent": "d754bab1f168625e9077ebada643703a73795a9a",
+  "cache": "ab01d56476de37ff8a2cbff5811b08b6178bd18130a10f92b70f0ed40bf33403",
+  "selected": "9d9bd188ba3db9c62adb26d9a0454473b61a15716155e509a7ac1026d978a1ab",
+  "data": "9754e12890944b95e6fde06fea130a14668242ef622d204b647547eb4132c85b",
+  "wind_windows": {
+    "train": 96,
+    "validation": 36
+  },
+  "wind": "Uniform supported issue indices with 42h guards. Admit 2000 profile inputs, all unique valid UV pairs under NOAA support. No updates to dynamics. Logistic L2=0.001, train-only scaling, validation Brier calibration, only thresholds meeting lead-wise target with >=10 events and alerts, fallback to control otherwise.",
+  "station": "Frozen free epoch 8 except surface, log_station_tau. Cached 24 train 8 validation. AdamW 0.001 wd 0.01 clip 1 seed 461. At most 64 more epochs. Minimum validation normalized Huber including epoch zero, earliest tie, patience 10. Four previously seen both issues versus analysis and free, no pooled regression per variable.",
+  "test": "Wind: prepare_wind_tail.calendar() 24 previously used retrospective issues 2026 Jan-Sep, no replacement. DJF MAM JJA SON by UTC issue month. No tuning on test. Station test separate. Prospective status unverified.",
+  "controls": "Interface on common NOAA wind support, NOAA LTM, persistence where matched. GFS only with authenticated same-cycle forecasts and separate common support, if available. No GFS analysis or external model features.",
+  "screens": "Speed >=30 m/s at IGRA levels. For all 24 three-hour bins through 72h require FAR_interface - FAR_new >= 0.02 and POD_new >= POD_interface. No denominator => unverified. No promotion from pooled score.",
+  "budget": {
+    "hours": 2,
+    "per_stage_seconds": 1800,
+    "vram_gib": 4,
+    "ram_gib": 32,
+    "disk_gib": 12,
+    "external_network_bytes": 0
+  },
+  "stop": "Bad hash, unsupported time, split overlap, nonfinite model, exceeded resources or failure. Never overwrite an interrupted stage.",
+  "scientific_acceptance": false
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "GS5-20261228",
+  "parent": "4ccffe1e4b8e6d022407c88c1d61eb9de835a671",
+  "selection": "4a55d877f3d93f197775c075b56857dd4e4023924aeaa3a889377b391998303d",
+  "test": "3413496c4bd6315154c12d252374500c636830c624e6f2cb4a6db80c9091446e",
+  "purpose": "research",
+  "model": "joint-physical",
+  "data": "Identical accepted train 2023-24 and validation 2025 as GS72-ALERT, archive replay Jan-Sep 2026 of 24 previously seen issues",
+  "features": "Unchanged frozen interface readout on NOAA support. GFS only as external control",
+  "cross_validation": "Expanding half-year blocks 2023H2, 2024H1, 2024H2 for classifier Brier, disjoint windows, no optimizer on held-out block",
+  "training": "Seed 461. 96 logistic trees, depth <=5, 64 bins, up to 65536 observations per round. Negative weight 1 + 2*max(1-abs(speed-30)/5,0) and log odds compensation. Validation-only calibration.",
+  "arms": ["unweighted_global","hard_global","hard_stratified"],
+  "primary": "hard_stratified",
+  "policy": "Validation shift shrinkage 256, lead group, pressure band, UTC season, 0.01:0.01:0.99 thresholds by lead with protected p<=3000 Pa; retain interface on failure or insufficient data",
+  "gate": "FAR reduction >=5 percentage points vs deterministic interface, no POD loss on each (h-3,h] through 72 h and report measured >25 km separately; undefined never a pass. Also report prior calibrated policy, NOAA and GFS on shared masks.",
+  "gfs": "NCEP GFS 1p00 3-hour positive forecasts through 72h, 28 pressure levels from 10 to 1000 hPa plus surface pressure. Verify selected byte ranges. No analysis or extrapolation.",
+  "budget": {"node_hours":2,"seconds_per_stage":2400,"vram_gib":4,"ram_gib":32,"gfs_bytes":8589934592,"disk_gib":8},
+  "stop": "Failed integrity, nonfinite, time leakage, resource overrun. No duplicate runs. Engineering only.",
+  "scientific_acceptance": false
+}

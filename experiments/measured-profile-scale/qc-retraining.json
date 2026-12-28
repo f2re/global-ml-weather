@@ -1,0 +1,21 @@
+{
+  "schema": "global-weather-experiment-1",
+  "experiment_id": "joint-mesh4-qc-anomaly-v2-20261215",
+  "task_id": "SCI-20261207",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "hypothesis": "Screening all six native channels, checking IGRA before sampling and scaling station departures improves paired pressure RMSE at the same optimization budget.",
+  "falsifying_observation": "No improvement over the corresponding archived epoch 10 on matched hourly native pressure.",
+  "baseline": "WIND-500 control and direct at epoch 10, validation choices 493/221, persistence, train-month station means, NOAA monthly profiles",
+  "data_sources": ["local GHCNh 241 fixed train stations", "local IGRA", "GraphCast fixed normalization", "NOAA 1991-2020 climatology", "Mesh4 static"],
+  "splits": {"train":[2023,2024],"validation":[2025],"test":["2026-02-12","2026-05-14","2026-08-13"],"guard":[42,42]},
+  "configs": ["train-wind-control.json","train-wind-direct.json"],
+  "overrides": {"epochs":10,"patience":10,"checkpoint_keep_every":1},
+  "selection":"minimum joint validation only, also compare epoch 10, 64 train/16 validation, seed 45, no warm start",
+  "metrics":"paired RMSE, bias, MAE and counts on each field, common masks, V strictly above 25 km, all 24 leads. Diagnostic only.",
+  "seed":45,
+  "resources":{"gpu_type":"RTX 4090","gpu_count":1,"vram_gib":4,"gpu_hours_limit":3,"wall_seconds_limit":10800,"ram_gib":96,"disk_gib":40,"network_authorized":false},
+  "stop_conditions":["10 epochs each","changed SHA256 or numerical environment","nonfinite or missing gradients","resource budget exhausted"],
+  "status":"registered",
+  "scientific_acceptance":false
+}

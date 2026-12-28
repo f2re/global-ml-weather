@@ -1,0 +1,3103 @@
+{
+  "issued": "0dc8ce636cfc8ea4363980c84d6f2a50d3e17db3c2c67b6e51a742a905abf93c",
+  "selection": "81e53098878ced1aac8afc9fc13ec49d13813ea978287a7b01cc5033b6a95141",
+  "independent": false,
+  "pooled": {
+    "station_temperature": {
+      "n": 100375,
+      "issues": 24,
+      "rmse": {
+        "analysis": 5.23059501367514,
+        "free": 5.157949493139787,
+        "long": 5.08058587931471
+      }
+    },
+    "station_dew_point": {
+      "n": 97410,
+      "issues": 24,
+      "rmse": {
+        "analysis": 4.283195230472997,
+        "free": 4.192382378429415,
+        "long": 4.143247221157424
+      }
+    },
+    "station_eastward_wind": {
+      "n": 81066,
+      "issues": 24,
+      "rmse": {
+        "analysis": 2.9202020309462715,
+        "free": 2.901361440073531,
+        "long": 2.8739957451186076
+      }
+    },
+    "station_northward_wind": {
+      "n": 81066,
+      "issues": 24,
+      "rmse": {
+        "analysis": 2.9351545376359662,
+        "free": 2.9285317741034773,
+        "long": 2.907410788333216
+      }
+    },
+    "station_pressure": {
+      "n": 64060,
+      "issues": 24,
+      "rmse": {
+        "analysis": 644.6847360029308,
+        "free": 639.3708164742462,
+        "long": 630.7431394244127
+      }
+    },
+    "station_mean_sea_level_pressure": {
+      "n": 74573,
+      "issues": 24,
+      "rmse": {
+        "analysis": 679.0385985211888,
+        "free": 675.3434355707421,
+        "long": 674.0448035769696
+      }
+    }
+  },
+  "climate": {
+    "station_temperature": {
+      "n": 100375,
+      "issues": 24,
+      "rmse": {
+        "analysis": 5.23059501367514,
+        "free": 5.157949493139787,
+        "long": 5.08058587931471,
+        "climate": 5.487107696015113
+      }
+    },
+    "station_dew_point": {
+      "n": 97410,
+      "issues": 24,
+      "rmse": {
+        "analysis": 4.283195230472997,
+        "free": 4.192382378429415,
+        "long": 4.143247221157424,
+        "climate": 4.937670474110932
+      }
+    },
+    "station_eastward_wind": {
+      "n": 81066,
+      "issues": 24,
+      "rmse": {
+        "analysis": 2.9202020309462715,
+        "free": 2.901361440073531,
+        "long": 2.8739957451186076,
+        "climate": 3.0335530142496303
+      }
+    },
+    "station_northward_wind": {
+      "n": 81066,
+      "issues": 24,
+      "rmse": {
+        "analysis": 2.9351545376359662,
+        "free": 2.9285317741034773,
+        "long": 2.907410788333216,
+        "climate": 3.0221836960653383
+      }
+    },
+    "station_pressure": {
+      "n": 64060,
+      "issues": 24,
+      "rmse": {
+        "analysis": 644.6847360029308,
+        "free": 639.3708164742462,
+        "long": 630.7431394244127,
+        "climate": 827.9344581207617
+      }
+    },
+    "station_mean_sea_level_pressure": {
+      "n": 74573,
+      "issues": 24,
+      "rmse": {
+        "analysis": 679.0385985211888,
+        "free": 675.3434355707421,
+        "long": 674.0448035769696,
+        "climate": 838.6519264831322
+      }
+    }
+  },
+  "persistence": {
+    "station_temperature": {
+      "n": 98566,
+      "issues": 24,
+      "rmse": {
+        "analysis": 5.247547801334175,
+        "free": 5.173291983821153,
+        "long": 5.095274066934895,
+        "persistence": 6.014859936220833
+      }
+    },
+    "station_dew_point": {
+      "n": 95601,
+      "issues": 24,
+      "rmse": {
+        "analysis": 4.294569975052736,
+        "free": 4.201243390183128,
+        "long": 4.151643343825754,
+        "persistence": 4.7713208807079175
+      }
+    },
+    "station_eastward_wind": {
+      "n": 78961,
+      "issues": 24,
+      "rmse": {
+        "analysis": 2.9304568587013575,
+        "free": 2.9115070976201913,
+        "long": 2.8836323961278154,
+        "persistence": 3.6324484834523183
+      }
+    },
+    "station_northward_wind": {
+      "n": 78961,
+      "issues": 24,
+      "rmse": {
+        "analysis": 2.9410284323906417,
+        "free": 2.934362071416573,
+        "long": 2.912587545716354,
+        "persistence": 3.654404085460723
+      }
+    },
+    "station_pressure": {
+      "n": 62519,
+      "issues": 24,
+      "rmse": {
+        "analysis": 647.9612440836489,
+        "free": 642.4034987911199,
+        "long": 632.7999075848743,
+        "persistence": 686.2926910195741
+      }
+    },
+    "station_mean_sea_level_pressure": {
+      "n": 72834,
+      "issues": 24,
+      "rmse": {
+        "analysis": 680.5053754054943,
+        "free": 676.7062496128501,
+        "long": 674.5802839693687,
+        "persistence": 750.1752830466617
+      }
+    }
+  },
+  "by_lead": {
+    "3": {
+      "station_temperature": {
+        "n": 4016,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.129706098362069,
+          "free": 4.13575603239605,
+          "long": 4.18754879874591
+        }
+      },
+      "station_dew_point": {
+        "n": 3899,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.4599866969707422,
+          "free": 2.469957329452112,
+          "long": 2.481413156455933
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3327,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.8515950034849347,
+          "free": 2.8367252866695223,
+          "long": 2.8289238039908944
+        }
+      },
+      "station_northward_wind": {
+        "n": 3327,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.167080118281243,
+          "free": 2.161553954242825,
+          "long": 2.16243694491139
+        }
+      },
+      "station_pressure": {
+        "n": 2505,
+        "issues": 24,
+        "rmse": {
+          "analysis": 246.6459970271478,
+          "free": 243.5727921893427,
+          "long": 239.03401813671806
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 2967,
+        "issues": 24,
+        "rmse": {
+          "analysis": 291.682875538574,
+          "free": 291.37411712613164,
+          "long": 290.2520056530121
+        }
+      }
+    },
+    "6": {
+      "station_temperature": {
+        "n": 4367,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.9048335186021195,
+          "free": 4.91101252424663,
+          "long": 4.96720324855603
+        }
+      },
+      "station_dew_point": {
+        "n": 4238,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.0253712706331424,
+          "free": 3.0270799407093003,
+          "long": 3.016735407344157
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3429,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.3555264388165567,
+          "free": 2.3305996737268737,
+          "long": 2.3191111725902585
+        }
+      },
+      "station_northward_wind": {
+        "n": 3429,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.3648823332421474,
+          "free": 2.35435594039604,
+          "long": 2.346133869127617
+        }
+      },
+      "station_pressure": {
+        "n": 2845,
+        "issues": 24,
+        "rmse": {
+          "analysis": 337.0782255090459,
+          "free": 332.60252122474583,
+          "long": 325.6946282566932
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3251,
+        "issues": 24,
+        "rmse": {
+          "analysis": 381.0084400700263,
+          "free": 379.9282629203273,
+          "long": 377.3702940584098
+        }
+      }
+    },
+    "9": {
+      "station_temperature": {
+        "n": 4021,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.150006258473081,
+          "free": 5.15886136400733,
+          "long": 5.247961499592404
+        }
+      },
+      "station_dew_point": {
+        "n": 3903,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.195598470407718,
+          "free": 3.1893059009216564,
+          "long": 3.1682995397472395
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3318,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.6673627191110123,
+          "free": 2.6352113359528304,
+          "long": 2.6177263575608216
+        }
+      },
+      "station_northward_wind": {
+        "n": 3318,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.696828631627837,
+          "free": 2.679010860095162,
+          "long": 2.654076750059631
+        }
+      },
+      "station_pressure": {
+        "n": 2513,
+        "issues": 24,
+        "rmse": {
+          "analysis": 398.05608225074997,
+          "free": 393.4713746153454,
+          "long": 386.26024208331734
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 2969,
+        "issues": 24,
+        "rmse": {
+          "analysis": 456.2939754166753,
+          "free": 454.98281346246614,
+          "long": 453.2467615008984
+        }
+      }
+    },
+    "12": {
+      "station_temperature": {
+        "n": 4382,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.066326784179494,
+          "free": 5.029007497319342,
+          "long": 5.038979866192676
+        }
+      },
+      "station_dew_point": {
+        "n": 4252,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.4646340549496224,
+          "free": 3.4474685431879806,
+          "long": 3.410798493810276
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3465,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.781145889155538,
+          "free": 2.7412254859494847,
+          "long": 2.698253902219953
+        }
+      },
+      "station_northward_wind": {
+        "n": 3465,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.754281592189842,
+          "free": 2.7297053073435844,
+          "long": 2.688573642822631
+        }
+      },
+      "station_pressure": {
+        "n": 2861,
+        "issues": 24,
+        "rmse": {
+          "analysis": 461.7782145715215,
+          "free": 455.98575890589996,
+          "long": 446.23559044998393
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3282,
+        "issues": 24,
+        "rmse": {
+          "analysis": 505.49318827479556,
+          "free": 503.69290905605504,
+          "long": 500.46847456613636
+        }
+      }
+    },
+    "15": {
+      "station_temperature": {
+        "n": 4031,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.8062208907507955,
+          "free": 4.734896735129699,
+          "long": 4.655415751062962
+        }
+      },
+      "station_dew_point": {
+        "n": 3913,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.557105637697078,
+          "free": 3.5329784440643883,
+          "long": 3.49822107777298
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3337,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.8215829492489775,
+          "free": 2.7771230096406283,
+          "long": 2.715112121522445
+        }
+      },
+      "station_northward_wind": {
+        "n": 3337,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.8773801995951658,
+          "free": 2.8574871007730946,
+          "long": 2.8069545799153652
+        }
+      },
+      "station_pressure": {
+        "n": 2526,
+        "issues": 24,
+        "rmse": {
+          "analysis": 500.2366493774915,
+          "free": 493.7114206863891,
+          "long": 482.6682536583825
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 2975,
+        "issues": 24,
+        "rmse": {
+          "analysis": 547.2489410291665,
+          "free": 545.6718067661853,
+          "long": 542.1110847376121
+        }
+      }
+    },
+    "18": {
+      "station_temperature": {
+        "n": 4313,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.599854225450798,
+          "free": 4.504713111277572,
+          "long": 4.316199292905923
+        }
+      },
+      "station_dew_point": {
+        "n": 4185,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.672885020481434,
+          "free": 3.6380124453673663,
+          "long": 3.5968290298042938
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3396,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.898707669311454,
+          "free": 2.8590167665944803,
+          "long": 2.792057853829839
+        }
+      },
+      "station_northward_wind": {
+        "n": 3396,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.936534320992909,
+          "free": 2.9173019860122924,
+          "long": 2.855559297392776
+        }
+      },
+      "station_pressure": {
+        "n": 2800,
+        "issues": 24,
+        "rmse": {
+          "analysis": 542.6603565026523,
+          "free": 535.917759904539,
+          "long": 524.1958741720654
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3221,
+        "issues": 24,
+        "rmse": {
+          "analysis": 579.2599014499328,
+          "free": 576.8894934418979,
+          "long": 571.3914242513362
+        }
+      }
+    },
+    "21": {
+      "station_temperature": {
+        "n": 3893,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.501273189313468,
+          "free": 4.40676224757711,
+          "long": 4.137719208474796
+        }
+      },
+      "station_dew_point": {
+        "n": 3784,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.625422959404757,
+          "free": 3.5835670421120644,
+          "long": 3.5281488148655256
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3221,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.96248092214482,
+          "free": 2.918999111779183,
+          "long": 2.82638069215327
+        }
+      },
+      "station_northward_wind": {
+        "n": 3221,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.0758784266647634,
+          "free": 3.0550497068557014,
+          "long": 2.9894930892850593
+        }
+      },
+      "station_pressure": {
+        "n": 2437,
+        "issues": 24,
+        "rmse": {
+          "analysis": 568.8331623690226,
+          "free": 561.3126722126592,
+          "long": 548.5960806891588
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 2877,
+        "issues": 24,
+        "rmse": {
+          "analysis": 604.3708983056032,
+          "free": 602.3030918012894,
+          "long": 596.1825179256124
+        }
+      }
+    },
+    "24": {
+      "station_temperature": {
+        "n": 4403,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.8197687346848435,
+          "free": 4.739323787296478,
+          "long": 4.541014107034443
+        }
+      },
+      "station_dew_point": {
+        "n": 4280,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.890577147155078,
+          "free": 3.837374366248297,
+          "long": 3.790985060915437
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3556,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.917281612483184,
+          "free": 2.8796719853660795,
+          "long": 2.8039341036798473
+        }
+      },
+      "station_northward_wind": {
+        "n": 3556,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.93677997225218,
+          "free": 2.925000104622735,
+          "long": 2.876470910479192
+        }
+      },
+      "station_pressure": {
+        "n": 2899,
+        "issues": 24,
+        "rmse": {
+          "analysis": 605.1683894076657,
+          "free": 597.4352453142534,
+          "long": 584.7843761921289
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3329,
+        "issues": 24,
+        "rmse": {
+          "analysis": 639.8780542657539,
+          "free": 637.4305950540164,
+          "long": 631.1136924664983
+        }
+      }
+    },
+    "27": {
+      "station_temperature": {
+        "n": 3948,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.16442161306705,
+          "free": 5.086163119553099,
+          "long": 4.968247567047905
+        }
+      },
+      "station_dew_point": {
+        "n": 3836,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.1049360591800745,
+          "free": 4.042823900933116,
+          "long": 3.999620459807569
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3210,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.937653780561573,
+          "free": 2.907199243935858,
+          "long": 2.8481401506693027
+        }
+      },
+      "station_northward_wind": {
+        "n": 3210,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.995913271578231,
+          "free": 2.9893858286084387,
+          "long": 2.9600574548369027
+        }
+      },
+      "station_pressure": {
+        "n": 2438,
+        "issues": 24,
+        "rmse": {
+          "analysis": 640.3173213521284,
+          "free": 632.8685215964598,
+          "long": 620.0573517154611
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 2890,
+        "issues": 24,
+        "rmse": {
+          "analysis": 684.1115506374925,
+          "free": 681.2760125060787,
+          "long": 676.1010843647597
+        }
+      }
+    },
+    "30": {
+      "station_temperature": {
+        "n": 4390,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.448170524088135,
+          "free": 5.353376361680688,
+          "long": 5.269183792107594
+        }
+      },
+      "station_dew_point": {
+        "n": 4266,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.280630928636189,
+          "free": 4.216042206894067,
+          "long": 4.165801976104424
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3508,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.9655354002961642,
+          "free": 2.9401675018902353,
+          "long": 2.9040005365211456
+        }
+      },
+      "station_northward_wind": {
+        "n": 3508,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.967878597911473,
+          "free": 2.972209640625748,
+          "long": 2.9550186471289033
+        }
+      },
+      "station_pressure": {
+        "n": 2849,
+        "issues": 24,
+        "rmse": {
+          "analysis": 653.5962565491446,
+          "free": 646.190341754497,
+          "long": 635.4106816137707
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3281,
+        "issues": 24,
+        "rmse": {
+          "analysis": 693.8324495455748,
+          "free": 689.4423272784976,
+          "long": 686.3094981907551
+        }
+      }
+    },
+    "33": {
+      "station_temperature": {
+        "n": 4091,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.549336390301309,
+          "free": 5.428050571518193,
+          "long": 5.3521679435832406
+        }
+      },
+      "station_dew_point": {
+        "n": 3964,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.432664005437594,
+          "free": 4.357603291666528,
+          "long": 4.309776696313845
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3403,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.9840405231845413,
+          "free": 2.9684136578265634,
+          "long": 2.942872298300465
+        }
+      },
+      "station_northward_wind": {
+        "n": 3403,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.0623800470720837,
+          "free": 3.0624059300968236,
+          "long": 3.044238510205316
+        }
+      },
+      "station_pressure": {
+        "n": 2538,
+        "issues": 24,
+        "rmse": {
+          "analysis": 668.5480565544883,
+          "free": 661.6842440631452,
+          "long": 651.8573420314419
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3024,
+        "issues": 24,
+        "rmse": {
+          "analysis": 720.8816495393288,
+          "free": 716.4940462551102,
+          "long": 715.9879286127106
+        }
+      }
+    },
+    "36": {
+      "station_temperature": {
+        "n": 4351,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.455131174248152,
+          "free": 5.319101008595373,
+          "long": 5.207023052939011
+        }
+      },
+      "station_dew_point": {
+        "n": 4229,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.445624532848912,
+          "free": 4.3634369157340265,
+          "long": 4.30183474811278
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3408,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.9231474248279863,
+          "free": 2.9052019716071222,
+          "long": 2.8889081041178546
+        }
+      },
+      "station_northward_wind": {
+        "n": 3408,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.011989888193357,
+          "free": 3.0119186794360613,
+          "long": 3.000112677790618
+        }
+      },
+      "station_pressure": {
+        "n": 2842,
+        "issues": 24,
+        "rmse": {
+          "analysis": 676.4078120257672,
+          "free": 669.0903167961108,
+          "long": 657.3592761252563
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3261,
+        "issues": 24,
+        "rmse": {
+          "analysis": 727.9315081484863,
+          "free": 722.6160248059919,
+          "long": 719.3958374894281
+        }
+      }
+    },
+    "39": {
+      "station_temperature": {
+        "n": 3992,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.3336762390010355,
+          "free": 5.2191454882445285,
+          "long": 5.073465259952054
+        }
+      },
+      "station_dew_point": {
+        "n": 3879,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.585244671569807,
+          "free": 4.487961147599439,
+          "long": 4.411086164948698
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3275,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.0308141099643082,
+          "free": 3.0144388553539616,
+          "long": 2.9898812538967774
+        }
+      },
+      "station_northward_wind": {
+        "n": 3275,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.1631958451258004,
+          "free": 3.1639316233923913,
+          "long": 3.147046825549671
+        }
+      },
+      "station_pressure": {
+        "n": 2486,
+        "issues": 24,
+        "rmse": {
+          "analysis": 699.9352833440228,
+          "free": 692.9388871453361,
+          "long": 680.9896299204675
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 2936,
+        "issues": 24,
+        "rmse": {
+          "analysis": 748.4553907614365,
+          "free": 743.5897533689428,
+          "long": 740.2008484072958
+        }
+      }
+    },
+    "42": {
+      "station_temperature": {
+        "n": 4380,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.17537779926754,
+          "free": 5.111580964121687,
+          "long": 4.963382306039603
+        }
+      },
+      "station_dew_point": {
+        "n": 4247,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.496548522996409,
+          "free": 4.393091587734111,
+          "long": 4.312651997230803
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3502,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.1010788968173273,
+          "free": 3.0855411676953457,
+          "long": 3.0676438174288085
+        }
+      },
+      "station_northward_wind": {
+        "n": 3502,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.0204647331395367,
+          "free": 3.0191415742772816,
+          "long": 3.0014255247954624
+        }
+      },
+      "station_pressure": {
+        "n": 2869,
+        "issues": 24,
+        "rmse": {
+          "analysis": 690.7779063081578,
+          "free": 683.75938463847,
+          "long": 673.8568983910792
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3305,
+        "issues": 24,
+        "rmse": {
+          "analysis": 726.6430908931603,
+          "free": 721.8615626684716,
+          "long": 718.6965306562676
+        }
+      }
+    },
+    "45": {
+      "station_temperature": {
+        "n": 4070,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.202860448276667,
+          "free": 5.186556222894886,
+          "long": 5.060893469643512
+        }
+      },
+      "station_dew_point": {
+        "n": 3965,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.611732083982605,
+          "free": 4.498241613401498,
+          "long": 4.420449620149788
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3376,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.9419883368180115,
+          "free": 2.9286666285360097,
+          "long": 2.9129245211748693
+        }
+      },
+      "station_northward_wind": {
+        "n": 3376,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.031965837915831,
+          "free": 3.0240903985908933,
+          "long": 3.003479600934389
+        }
+      },
+      "station_pressure": {
+        "n": 2554,
+        "issues": 24,
+        "rmse": {
+          "analysis": 701.1892622617373,
+          "free": 693.561848570058,
+          "long": 681.2896004117803
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3025,
+        "issues": 24,
+        "rmse": {
+          "analysis": 736.5703045437282,
+          "free": 733.1859907658086,
+          "long": 728.8138195773081
+        }
+      }
+    },
+    "48": {
+      "station_temperature": {
+        "n": 4299,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.392505704955184,
+          "free": 5.376885773362872,
+          "long": 5.294071605661463
+        }
+      },
+      "station_dew_point": {
+        "n": 4162,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.610827479932781,
+          "free": 4.500865290087721,
+          "long": 4.436292496229922
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3375,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.985717480694685,
+          "free": 2.9742430728608644,
+          "long": 2.961211164290334
+        }
+      },
+      "station_northward_wind": {
+        "n": 3375,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.070110183838499,
+          "free": 3.069006504741102,
+          "long": 3.0511803335218186
+        }
+      },
+      "station_pressure": {
+        "n": 2817,
+        "issues": 24,
+        "rmse": {
+          "analysis": 725.0577370154845,
+          "free": 718.5761817320864,
+          "long": 709.1817957565153
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3207,
+        "issues": 24,
+        "rmse": {
+          "analysis": 749.1382651442794,
+          "free": 746.3107849898981,
+          "long": 742.7349688669608
+        }
+      }
+    },
+    "51": {
+      "station_temperature": {
+        "n": 4033,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.5229488893274485,
+          "free": 5.448066746737081,
+          "long": 5.395477230944625
+        }
+      },
+      "station_dew_point": {
+        "n": 3910,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.730857934571634,
+          "free": 4.601068989147616,
+          "long": 4.5429827109855685
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3329,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.022416786828762,
+          "free": 3.0147916453098826,
+          "long": 3.0024482383797046
+        }
+      },
+      "station_northward_wind": {
+        "n": 3329,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.032516972448688,
+          "free": 3.028863265118543,
+          "long": 3.0169748522572966
+        }
+      },
+      "station_pressure": {
+        "n": 2515,
+        "issues": 24,
+        "rmse": {
+          "analysis": 737.4609988984961,
+          "free": 731.4315857987243,
+          "long": 722.4492721544013
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 2962,
+        "issues": 24,
+        "rmse": {
+          "analysis": 775.2724892340223,
+          "free": 771.5499159705714,
+          "long": 770.1746637323737
+        }
+      }
+    },
+    "54": {
+      "station_temperature": {
+        "n": 4314,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.631126956116317,
+          "free": 5.473983298585156,
+          "long": 5.411662888565895
+        }
+      },
+      "station_dew_point": {
+        "n": 4181,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.8232203066298,
+          "free": 4.6895776376817,
+          "long": 4.62916017648808
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3362,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.8877784584665416,
+          "free": 2.8841705826385198,
+          "long": 2.874321818554766
+        }
+      },
+      "station_northward_wind": {
+        "n": 3362,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.944336543937965,
+          "free": 2.9461054089496126,
+          "long": 2.9451178049777633
+        }
+      },
+      "station_pressure": {
+        "n": 2787,
+        "issues": 24,
+        "rmse": {
+          "analysis": 721.3307801060023,
+          "free": 715.6191123162947,
+          "long": 710.085057453702
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3197,
+        "issues": 24,
+        "rmse": {
+          "analysis": 766.2674427488897,
+          "free": 761.1385659375793,
+          "long": 761.7236564960493
+        }
+      }
+    },
+    "57": {
+      "station_temperature": {
+        "n": 4011,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.7025020125899974,
+          "free": 5.499296036935442,
+          "long": 5.424455134707201
+        }
+      },
+      "station_dew_point": {
+        "n": 3892,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.904424157967943,
+          "free": 4.771714377226912,
+          "long": 4.722691629206921
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3315,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.0376563447947427,
+          "free": 3.036373692803773,
+          "long": 3.029597443322068
+        }
+      },
+      "station_northward_wind": {
+        "n": 3315,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.0077323958366105,
+          "free": 3.0049088460541156,
+          "long": 2.9975246350471956
+        }
+      },
+      "station_pressure": {
+        "n": 2499,
+        "issues": 24,
+        "rmse": {
+          "analysis": 736.5824102140247,
+          "free": 732.1022260066848,
+          "long": 726.5151407915364
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 2951,
+        "issues": 24,
+        "rmse": {
+          "analysis": 779.1960421826049,
+          "free": 773.0446334295153,
+          "long": 776.1445509920591
+        }
+      }
+    },
+    "60": {
+      "station_temperature": {
+        "n": 4338,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.68124924675578,
+          "free": 5.485716514051242,
+          "long": 5.387392695505695
+        }
+      },
+      "station_dew_point": {
+        "n": 4203,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.898576926398685,
+          "free": 4.754224569697638,
+          "long": 4.7054333876331444
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3406,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.9167503999441795,
+          "free": 2.9141529009382388,
+          "long": 2.9072147287831935
+        }
+      },
+      "station_northward_wind": {
+        "n": 3406,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.0475714073212274,
+          "free": 3.0435276287438193,
+          "long": 3.035712185160563
+        }
+      },
+      "station_pressure": {
+        "n": 2815,
+        "issues": 24,
+        "rmse": {
+          "analysis": 742.3188117884894,
+          "free": 738.3895670024898,
+          "long": 733.5258181111183
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3220,
+        "issues": 24,
+        "rmse": {
+          "analysis": 764.8183512151668,
+          "free": 757.8166160369511,
+          "long": 761.9230439176757
+        }
+      }
+    },
+    "63": {
+      "station_temperature": {
+        "n": 3994,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.534886530207775,
+          "free": 5.401984836825969,
+          "long": 5.304961930876967
+        }
+      },
+      "station_dew_point": {
+        "n": 3879,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.9928084943144855,
+          "free": 4.842253920180049,
+          "long": 4.787600154441412
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3306,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.027776240067175,
+          "free": 3.024896593114751,
+          "long": 3.013843997831961
+        }
+      },
+      "station_northward_wind": {
+        "n": 3306,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.1223048712106194,
+          "free": 3.116543697743518,
+          "long": 3.109594716561244
+        }
+      },
+      "station_pressure": {
+        "n": 2501,
+        "issues": 24,
+        "rmse": {
+          "analysis": 761.9481768169028,
+          "free": 758.9464845073758,
+          "long": 754.043762020334
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 2939,
+        "issues": 24,
+        "rmse": {
+          "analysis": 774.5002621042328,
+          "free": 769.4406319749462,
+          "long": 773.9737007648548
+        }
+      }
+    },
+    "66": {
+      "station_temperature": {
+        "n": 4353,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.457322613114572,
+          "free": 5.416805100480127,
+          "long": 5.338767289683934
+        }
+      },
+      "station_dew_point": {
+        "n": 4219,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.870324967317059,
+          "free": 4.718237254781051,
+          "long": 4.66641806420223
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3471,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.9375403666542144,
+          "free": 2.930525036212993,
+          "long": 2.918503202034729
+        }
+      },
+      "station_northward_wind": {
+        "n": 3471,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.9576492866719732,
+          "free": 2.9553370027210124,
+          "long": 2.9495115478785503
+        }
+      },
+      "station_pressure": {
+        "n": 2824,
+        "issues": 24,
+        "rmse": {
+          "analysis": 756.5090767563665,
+          "free": 753.7073169031748,
+          "long": 747.1267324541194
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3270,
+        "issues": 24,
+        "rmse": {
+          "analysis": 772.7363574956397,
+          "free": 767.0938036390828,
+          "long": 770.2165173592504
+        }
+      }
+    },
+    "69": {
+      "station_temperature": {
+        "n": 4045,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.510810646381962,
+          "free": 5.558506942708589,
+          "long": 5.5264974044593105
+        }
+      },
+      "station_dew_point": {
+        "n": 3920,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.887468552414783,
+          "free": 4.740753069120105,
+          "long": 4.69335715849074
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3354,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.027891564860251,
+          "free": 3.0225672015343785,
+          "long": 3.0123011967050894
+        }
+      },
+      "station_northward_wind": {
+        "n": 3354,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.0338153112948847,
+          "free": 3.0283727521055805,
+          "long": 3.021644428692308
+        }
+      },
+      "station_pressure": {
+        "n": 2517,
+        "issues": 24,
+        "rmse": {
+          "analysis": 749.6932992157612,
+          "free": 748.2095802615544,
+          "long": 743.3250090776468
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 2978,
+        "issues": 24,
+        "rmse": {
+          "analysis": 770.8149873652947,
+          "free": 768.7353143765777,
+          "long": 771.0778816900618
+        }
+      }
+    },
+    "72": {
+      "station_temperature": {
+        "n": 4340,
+        "issues": 24,
+        "rmse": {
+          "analysis": 5.382417903528355,
+          "free": 5.421630667313981,
+          "long": 5.430900959396243
+        }
+      },
+      "station_dew_point": {
+        "n": 4204,
+        "issues": 24,
+        "rmse": {
+          "analysis": 4.855850026537714,
+          "free": 4.7062461471557215,
+          "long": 4.675460936106024
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3417,
+        "issues": 24,
+        "rmse": {
+          "analysis": 3.0174165684053604,
+          "free": 3.0106495314444626,
+          "long": 3.0004924650985254
+        }
+      },
+      "station_northward_wind": {
+        "n": 3417,
+        "issues": 24,
+        "rmse": {
+          "analysis": 2.971274032096283,
+          "free": 2.971030488125431,
+          "long": 2.9610543978064707
+        }
+      },
+      "station_pressure": {
+        "n": 2823,
+        "issues": 24,
+        "rmse": {
+          "analysis": 764.7672894786118,
+          "free": 764.3057893130596,
+          "long": 757.648653530705
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3256,
+        "issues": 24,
+        "rmse": {
+          "analysis": 771.5932516192916,
+          "free": 768.541699020107,
+          "long": 771.072143393736
+        }
+      }
+    }
+  },
+  "by_issue": {
+    "2026-01-05T00:00:00+00:00": {
+      "station_temperature": {
+        "n": 4294,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.955993759958694,
+          "free": 4.816957527277631,
+          "long": 4.619148594861068
+        }
+      },
+      "station_dew_point": {
+        "n": 4153,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.6318264845847015,
+          "free": 4.652519305106336,
+          "long": 4.557553769303022
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3910,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.2036967221880066,
+          "free": 3.1830350700653893,
+          "long": 3.1679004144050076
+        }
+      },
+      "station_northward_wind": {
+        "n": 3910,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.0239866179259183,
+          "free": 3.026175029107326,
+          "long": 2.998871343057641
+        }
+      },
+      "station_pressure": {
+        "n": 2775,
+        "issues": 1,
+        "rmse": {
+          "analysis": 849.0062058637142,
+          "free": 851.9469240371164,
+          "long": 843.752719817652
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3141,
+        "issues": 1,
+        "rmse": {
+          "analysis": 956.5470269767815,
+          "free": 941.5036340879665,
+          "long": 938.7543194263651
+        }
+      }
+    },
+    "2026-01-15T06:00:00+00:00": {
+      "station_temperature": {
+        "n": 4320,
+        "issues": 1,
+        "rmse": {
+          "analysis": 5.956305800658382,
+          "free": 5.853118923980542,
+          "long": 5.807445254376494
+        }
+      },
+      "station_dew_point": {
+        "n": 4180,
+        "issues": 1,
+        "rmse": {
+          "analysis": 5.601859171421943,
+          "free": 5.521201488173437,
+          "long": 5.504938149898171
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3992,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.115077640648996,
+          "free": 3.0866143474271968,
+          "long": 3.00594753598018
+        }
+      },
+      "station_northward_wind": {
+        "n": 3992,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.1838865759191655,
+          "free": 3.17045368860033,
+          "long": 3.125856199016673
+        }
+      },
+      "station_pressure": {
+        "n": 2822,
+        "issues": 1,
+        "rmse": {
+          "analysis": 860.1180109607099,
+          "free": 835.6591153497546,
+          "long": 801.3596503849892
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3213,
+        "issues": 1,
+        "rmse": {
+          "analysis": 938.6304047117688,
+          "free": 938.4094284232523,
+          "long": 906.0169848113875
+        }
+      }
+    },
+    "2026-01-25T12:00:00+00:00": {
+      "station_temperature": {
+        "n": 4307,
+        "issues": 1,
+        "rmse": {
+          "analysis": 5.237399412757121,
+          "free": 4.98135855635929,
+          "long": 4.685171213856492
+        }
+      },
+      "station_dew_point": {
+        "n": 4145,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.572849669503994,
+          "free": 4.423708218980647,
+          "long": 4.264400261357793
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3887,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.16863481512639,
+          "free": 3.152750131200861,
+          "long": 3.1158636589886455
+        }
+      },
+      "station_northward_wind": {
+        "n": 3887,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.0261637343130516,
+          "free": 3.016169048363087,
+          "long": 2.9894302127604644
+        }
+      },
+      "station_pressure": {
+        "n": 2793,
+        "issues": 1,
+        "rmse": {
+          "analysis": 667.6439212226412,
+          "free": 661.2879335297333,
+          "long": 668.7042693411208
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3179,
+        "issues": 1,
+        "rmse": {
+          "analysis": 734.6727825370187,
+          "free": 753.6170110490871,
+          "long": 768.710672712181
+        }
+      }
+    },
+    "2026-02-04T18:00:00+00:00": {
+      "station_temperature": {
+        "n": 4299,
+        "issues": 1,
+        "rmse": {
+          "analysis": 5.376086260739474,
+          "free": 5.176281120848292,
+          "long": 5.107845402489421
+        }
+      },
+      "station_dew_point": {
+        "n": 4160,
+        "issues": 1,
+        "rmse": {
+          "analysis": 5.093745416279944,
+          "free": 4.980469375595153,
+          "long": 4.947506602586135
+        }
+      },
+      "station_eastward_wind": {
+        "n": 4021,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.922971066223752,
+          "free": 2.8971620356298686,
+          "long": 2.8067465684253743
+        }
+      },
+      "station_northward_wind": {
+        "n": 4021,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.8411681081981843,
+          "free": 2.8152587840656875,
+          "long": 2.772731380554325
+        }
+      },
+      "station_pressure": {
+        "n": 2808,
+        "issues": 1,
+        "rmse": {
+          "analysis": 707.6677090271891,
+          "free": 711.6362917945667,
+          "long": 715.908079679243
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3195,
+        "issues": 1,
+        "rmse": {
+          "analysis": 775.8733502601002,
+          "free": 788.5948586488865,
+          "long": 805.9777485434014
+        }
+      }
+    },
+    "2026-02-25T06:00:00+00:00": {
+      "station_temperature": {
+        "n": 4226,
+        "issues": 1,
+        "rmse": {
+          "analysis": 6.355368444899321,
+          "free": 6.06618144465063,
+          "long": 5.973448899528587
+        }
+      },
+      "station_dew_point": {
+        "n": 4038,
+        "issues": 1,
+        "rmse": {
+          "analysis": 6.120667996382141,
+          "free": 5.865481514830202,
+          "long": 5.824428394075528
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3869,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.268166257236617,
+          "free": 3.2224801522013413,
+          "long": 3.1868776319671053
+        }
+      },
+      "station_northward_wind": {
+        "n": 3869,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.1606412408477857,
+          "free": 3.140674852030324,
+          "long": 3.1490367665947083
+        }
+      },
+      "station_pressure": {
+        "n": 2827,
+        "issues": 1,
+        "rmse": {
+          "analysis": 777.2745379031996,
+          "free": 751.3116725616939,
+          "long": 727.7182784476263
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3111,
+        "issues": 1,
+        "rmse": {
+          "analysis": 882.4724042027204,
+          "free": 877.7284243808696,
+          "long": 855.1643890030742
+        }
+      }
+    },
+    "2026-03-07T12:00:00+00:00": {
+      "station_temperature": {
+        "n": 4263,
+        "issues": 1,
+        "rmse": {
+          "analysis": 6.622768943541813,
+          "free": 6.232010838497047,
+          "long": 6.015448438638259
+        }
+      },
+      "station_dew_point": {
+        "n": 4095,
+        "issues": 1,
+        "rmse": {
+          "analysis": 6.026895296926679,
+          "free": 5.663828265065919,
+          "long": 5.467904346954394
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3929,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.7494944479930106,
+          "free": 2.7149057247659663,
+          "long": 2.6749494883908067
+        }
+      },
+      "station_northward_wind": {
+        "n": 3929,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.1182008301264417,
+          "free": 3.1154454080497342,
+          "long": 3.1055653131745946
+        }
+      },
+      "station_pressure": {
+        "n": 2813,
+        "issues": 1,
+        "rmse": {
+          "analysis": 807.7707262778268,
+          "free": 792.0182421245687,
+          "long": 769.5975234250864
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3126,
+        "issues": 1,
+        "rmse": {
+          "analysis": 815.8569426134204,
+          "free": 827.5635456250495,
+          "long": 826.0878775775366
+        }
+      }
+    },
+    "2026-03-28T00:00:00+00:00": {
+      "station_temperature": {
+        "n": 1424,
+        "issues": 1,
+        "rmse": {
+          "analysis": 6.084182143464879,
+          "free": 6.3783352591675,
+          "long": 6.49671217699803
+        }
+      },
+      "station_dew_point": {
+        "n": 1374,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.21494671871364,
+          "free": 4.397137434568089,
+          "long": 4.48760763453233
+        }
+      },
+      "station_eastward_wind": {
+        "n": 1336,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.821945744475307,
+          "free": 2.795243498212475,
+          "long": 2.7915795785748942
+        }
+      },
+      "station_northward_wind": {
+        "n": 1336,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.914501293966349,
+          "free": 2.9095732741924882,
+          "long": 2.907457059758615
+        }
+      },
+      "station_pressure": {
+        "n": 144,
+        "issues": 1,
+        "rmse": {
+          "analysis": 594.7034213168085,
+          "free": 597.7394564319305,
+          "long": 570.8573138692253
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 424,
+        "issues": 1,
+        "rmse": {
+          "analysis": 564.9734071801778,
+          "free": 567.7778617503283,
+          "long": 564.9286093270175
+        }
+      }
+    },
+    "2026-04-07T06:00:00+00:00": {
+      "station_temperature": {
+        "n": 4495,
+        "issues": 1,
+        "rmse": {
+          "analysis": 5.010749557771088,
+          "free": 4.960329999708699,
+          "long": 4.939773357286949
+        }
+      },
+      "station_dew_point": {
+        "n": 4383,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.215077857812448,
+          "free": 4.188771353904789,
+          "long": 4.162420178003368
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3612,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.001621912849294,
+          "free": 2.9985760637557366,
+          "long": 2.9888349787976436
+        }
+      },
+      "station_northward_wind": {
+        "n": 3612,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.104597841225866,
+          "free": 3.1193810133968047,
+          "long": 3.1236800236010636
+        }
+      },
+      "station_pressure": {
+        "n": 2997,
+        "issues": 1,
+        "rmse": {
+          "analysis": 701.2810781431423,
+          "free": 694.850430084375,
+          "long": 676.8722217662587
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3453,
+        "issues": 1,
+        "rmse": {
+          "analysis": 714.617147268684,
+          "free": 706.8393955726193,
+          "long": 691.0911043410459
+        }
+      }
+    },
+    "2026-04-17T12:00:00+00:00": {
+      "station_temperature": {
+        "n": 4402,
+        "issues": 1,
+        "rmse": {
+          "analysis": 5.005081570928432,
+          "free": 5.012816474112374,
+          "long": 5.057312078462187
+        }
+      },
+      "station_dew_point": {
+        "n": 4314,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.585508139814787,
+          "free": 4.42805069727063,
+          "long": 4.521268114084165
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3503,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.138503807061616,
+          "free": 3.1357845414976304,
+          "long": 3.125969520768458
+        }
+      },
+      "station_northward_wind": {
+        "n": 3503,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.39611534742913,
+          "free": 3.4102390314416624,
+          "long": 3.4040336465714254
+        }
+      },
+      "station_pressure": {
+        "n": 2946,
+        "issues": 1,
+        "rmse": {
+          "analysis": 688.4863044096253,
+          "free": 677.803024458918,
+          "long": 669.1177861279041
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3404,
+        "issues": 1,
+        "rmse": {
+          "analysis": 733.2981871298323,
+          "free": 714.6340986797184,
+          "long": 713.5462317675631
+        }
+      }
+    },
+    "2026-04-27T18:00:00+00:00": {
+      "station_temperature": {
+        "n": 4475,
+        "issues": 1,
+        "rmse": {
+          "analysis": 5.558201014813308,
+          "free": 5.500340993258485,
+          "long": 5.253312669785408
+        }
+      },
+      "station_dew_point": {
+        "n": 4386,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.476399731899329,
+          "free": 4.440770606811841,
+          "long": 4.267091166494789
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3590,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.1340847848884423,
+          "free": 3.1363952339138685,
+          "long": 3.138961661346781
+        }
+      },
+      "station_northward_wind": {
+        "n": 3590,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.9230955097267564,
+          "free": 2.922935184690643,
+          "long": 2.9141863246501094
+        }
+      },
+      "station_pressure": {
+        "n": 2999,
+        "issues": 1,
+        "rmse": {
+          "analysis": 556.4126538870337,
+          "free": 561.5591009753925,
+          "long": 551.950824580277
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3479,
+        "issues": 1,
+        "rmse": {
+          "analysis": 571.6159100547327,
+          "free": 567.7376310592391,
+          "long": 577.3297213377529
+        }
+      }
+    },
+    "2026-05-08T00:00:00+00:00": {
+      "station_temperature": {
+        "n": 4482,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.943633141027365,
+          "free": 4.939624176448348,
+          "long": 4.953699514667388
+        }
+      },
+      "station_dew_point": {
+        "n": 4382,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.8976970428845474,
+          "free": 3.785973571183927,
+          "long": 3.7740398263796817
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3582,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.843457266903138,
+          "free": 2.826439496300967,
+          "long": 2.8127486615353887
+        }
+      },
+      "station_northward_wind": {
+        "n": 3582,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.178044257867664,
+          "free": 3.1610339156712155,
+          "long": 3.1100101398589874
+        }
+      },
+      "station_pressure": {
+        "n": 2960,
+        "issues": 1,
+        "rmse": {
+          "analysis": 744.8403167157004,
+          "free": 728.1076326479147,
+          "long": 716.8954485698396
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3487,
+        "issues": 1,
+        "rmse": {
+          "analysis": 792.193175818703,
+          "free": 774.9184283461326,
+          "long": 765.2613601281708
+        }
+      }
+    },
+    "2026-05-18T06:00:00+00:00": {
+      "station_temperature": {
+        "n": 4555,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.964172110271608,
+          "free": 4.973637508918101,
+          "long": 4.95562035023673
+        }
+      },
+      "station_dew_point": {
+        "n": 4420,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.194821463975215,
+          "free": 4.160709638418681,
+          "long": 4.1294863799085215
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3653,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.928405337964944,
+          "free": 2.9265030318821292,
+          "long": 2.923080353824055
+        }
+      },
+      "station_northward_wind": {
+        "n": 3653,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.142932513277061,
+          "free": 3.1507641131296067,
+          "long": 3.1243177454879363
+        }
+      },
+      "station_pressure": {
+        "n": 2974,
+        "issues": 1,
+        "rmse": {
+          "analysis": 638.57267267845,
+          "free": 629.3952450970812,
+          "long": 632.9392005963538
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3551,
+        "issues": 1,
+        "rmse": {
+          "analysis": 636.4252710789498,
+          "free": 621.6260358987737,
+          "long": 619.2740727985836
+        }
+      }
+    },
+    "2026-05-28T12:00:00+00:00": {
+      "station_temperature": {
+        "n": 4499,
+        "issues": 1,
+        "rmse": {
+          "analysis": 5.568170240560823,
+          "free": 5.618528604180606,
+          "long": 5.437330409885506
+        }
+      },
+      "station_dew_point": {
+        "n": 4415,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.8667722716035335,
+          "free": 3.909223862767999,
+          "long": 3.7792517238978007
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3618,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.233739759999377,
+          "free": 3.2198283102036442,
+          "long": 3.1949607696768436
+        }
+      },
+      "station_northward_wind": {
+        "n": 3618,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.7815847880008997,
+          "free": 2.7750884045585846,
+          "long": 2.7459875225731167
+        }
+      },
+      "station_pressure": {
+        "n": 2960,
+        "issues": 1,
+        "rmse": {
+          "analysis": 518.1927683482052,
+          "free": 510.1772198165991,
+          "long": 503.8548056894088
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3526,
+        "issues": 1,
+        "rmse": {
+          "analysis": 518.0229070827534,
+          "free": 518.6224103383197,
+          "long": 512.4446777351164
+        }
+      }
+    },
+    "2026-06-07T18:00:00+00:00": {
+      "station_temperature": {
+        "n": 4590,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.706253617213764,
+          "free": 4.6920795793255055,
+          "long": 4.621243958772039
+        }
+      },
+      "station_dew_point": {
+        "n": 4474,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.3212304206934515,
+          "free": 3.3282365766785635,
+          "long": 3.314641066461526
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3685,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.002100357567782,
+          "free": 2.9752015948237633,
+          "long": 2.9000303967444956
+        }
+      },
+      "station_northward_wind": {
+        "n": 3685,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.8613409934954,
+          "free": 2.872524747759183,
+          "long": 2.845994457896249
+        }
+      },
+      "station_pressure": {
+        "n": 2986,
+        "issues": 1,
+        "rmse": {
+          "analysis": 594.2231922709235,
+          "free": 603.7468138179917,
+          "long": 615.4587080635995
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3559,
+        "issues": 1,
+        "rmse": {
+          "analysis": 573.2260025167185,
+          "free": 568.5930670242143,
+          "long": 588.8487542767132
+        }
+      }
+    },
+    "2026-06-18T00:00:00+00:00": {
+      "station_temperature": {
+        "n": 4525,
+        "issues": 1,
+        "rmse": {
+          "analysis": 5.123531682759502,
+          "free": 5.152706003585481,
+          "long": 5.099309418410204
+        }
+      },
+      "station_dew_point": {
+        "n": 4423,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.8520917318900056,
+          "free": 3.753633395805923,
+          "long": 3.7217300985991915
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3618,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.6508989007194677,
+          "free": 2.642148524087759,
+          "long": 2.613240511345023
+        }
+      },
+      "station_northward_wind": {
+        "n": 3618,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.792226817825136,
+          "free": 2.795240972244311,
+          "long": 2.790881127437596
+        }
+      },
+      "station_pressure": {
+        "n": 2958,
+        "issues": 1,
+        "rmse": {
+          "analysis": 564.3311192666217,
+          "free": 569.3221329046299,
+          "long": 552.4235275375264
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3488,
+        "issues": 1,
+        "rmse": {
+          "analysis": 569.9987292772131,
+          "free": 585.4662739298352,
+          "long": 581.5807227273561
+        }
+      }
+    },
+    "2026-06-28T06:00:00+00:00": {
+      "station_temperature": {
+        "n": 4538,
+        "issues": 1,
+        "rmse": {
+          "analysis": 5.203156296029554,
+          "free": 5.186686112191819,
+          "long": 5.1547211586090365
+        }
+      },
+      "station_dew_point": {
+        "n": 4434,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.611249126145479,
+          "free": 3.5884027957667146,
+          "long": 3.5285452199646254
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3652,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.840352038167136,
+          "free": 2.811795633727907,
+          "long": 2.761038282324307
+        }
+      },
+      "station_northward_wind": {
+        "n": 3652,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.804994456891297,
+          "free": 2.8332847946736237,
+          "long": 2.8133168088962113
+        }
+      },
+      "station_pressure": {
+        "n": 2975,
+        "issues": 1,
+        "rmse": {
+          "analysis": 570.4863086622674,
+          "free": 567.8548338224451,
+          "long": 560.2266406495123
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3541,
+        "issues": 1,
+        "rmse": {
+          "analysis": 556.2495499298616,
+          "free": 548.4035898791876,
+          "long": 561.4985287913095
+        }
+      }
+    },
+    "2026-07-08T12:00:00+00:00": {
+      "station_temperature": {
+        "n": 4525,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.562954973718941,
+          "free": 4.573213913019003,
+          "long": 4.5885136596438505
+        }
+      },
+      "station_dew_point": {
+        "n": 4404,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.5229006669738427,
+          "free": 3.539854581448684,
+          "long": 3.5712347241155684
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3686,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.8033388586799095,
+          "free": 2.809099964741875,
+          "long": 2.807366843200281
+        }
+      },
+      "station_northward_wind": {
+        "n": 3686,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.564735889772917,
+          "free": 2.5687384820322094,
+          "long": 2.5608386481018166
+        }
+      },
+      "station_pressure": {
+        "n": 2982,
+        "issues": 1,
+        "rmse": {
+          "analysis": 468.4360764316719,
+          "free": 467.12911912513545,
+          "long": 462.39433159741156
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3511,
+        "issues": 1,
+        "rmse": {
+          "analysis": 512.908472550842,
+          "free": 503.89547400094176,
+          "long": 508.48955641272505
+        }
+      }
+    },
+    "2026-07-18T18:00:00+00:00": {
+      "station_temperature": {
+        "n": 4075,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.910395221873935,
+          "free": 4.8351772828145565,
+          "long": 4.768838765422299
+        }
+      },
+      "station_dew_point": {
+        "n": 3956,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.498967724796665,
+          "free": 3.3434717853089455,
+          "long": 3.318203643393519
+        }
+      },
+      "station_eastward_wind": {
+        "n": 2886,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.6918700510811346,
+          "free": 2.678885876319155,
+          "long": 2.699471910827509
+        }
+      },
+      "station_northward_wind": {
+        "n": 2886,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.372134464244383,
+          "free": 2.3582344655586613,
+          "long": 2.3384209969743748
+        }
+      },
+      "station_pressure": {
+        "n": 2563,
+        "issues": 1,
+        "rmse": {
+          "analysis": 446.50282324378725,
+          "free": 445.3415951213564,
+          "long": 438.93722453883987
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 2993,
+        "issues": 1,
+        "rmse": {
+          "analysis": 460.8380061338437,
+          "free": 459.7329574409746,
+          "long": 464.69989219906296
+        }
+      }
+    },
+    "2026-07-29T00:00:00+00:00": {
+      "station_temperature": {
+        "n": 3649,
+        "issues": 1,
+        "rmse": {
+          "analysis": 5.0826334647757845,
+          "free": 5.039614299138963,
+          "long": 4.9566459894670665
+        }
+      },
+      "station_dew_point": {
+        "n": 3509,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.5520109788650136,
+          "free": 3.447563279736952,
+          "long": 3.352142312143004
+        }
+      },
+      "station_eastward_wind": {
+        "n": 2089,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.480206290166992,
+          "free": 2.4696589728144818,
+          "long": 2.4452222191750024
+        }
+      },
+      "station_northward_wind": {
+        "n": 2089,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.7559254193762817,
+          "free": 2.737723197166013,
+          "long": 2.7130711088812323
+        }
+      },
+      "station_pressure": {
+        "n": 2073,
+        "issues": 1,
+        "rmse": {
+          "analysis": 480.4916590102274,
+          "free": 478.034474118888,
+          "long": 476.8482207294409
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 2385,
+        "issues": 1,
+        "rmse": {
+          "analysis": 478.59207400804814,
+          "free": 466.35896974979624,
+          "long": 458.301795799233
+        }
+      }
+    },
+    "2026-08-08T06:00:00+00:00": {
+      "station_temperature": {
+        "n": 3552,
+        "issues": 1,
+        "rmse": {
+          "analysis": 5.157081564758841,
+          "free": 5.172084952179898,
+          "long": 5.112809531706303
+        }
+      },
+      "station_dew_point": {
+        "n": 3405,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.3973397629239077,
+          "free": 3.2459356472399845,
+          "long": 3.212452743187554
+        }
+      },
+      "station_eastward_wind": {
+        "n": 1972,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.3269928000874356,
+          "free": 2.2967777360695787,
+          "long": 2.253746884394955
+        }
+      },
+      "station_northward_wind": {
+        "n": 1972,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.7290393550039944,
+          "free": 2.6864867491109448,
+          "long": 2.6236505839807336
+        }
+      },
+      "station_pressure": {
+        "n": 1968,
+        "issues": 1,
+        "rmse": {
+          "analysis": 517.6256720110821,
+          "free": 515.3890002682164,
+          "long": 520.691121559091
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 2295,
+        "issues": 1,
+        "rmse": {
+          "analysis": 491.60104628501625,
+          "free": 491.5342656486501,
+          "long": 504.471745074968
+        }
+      }
+    },
+    "2026-08-18T12:00:00+00:00": {
+      "station_temperature": {
+        "n": 3983,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.5576369994903425,
+          "free": 4.545022972280814,
+          "long": 4.527937163785396
+        }
+      },
+      "station_dew_point": {
+        "n": 3834,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.244362500116028,
+          "free": 3.1493301136159713,
+          "long": 3.0995307469509807
+        }
+      },
+      "station_eastward_wind": {
+        "n": 2806,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.3214145469417584,
+          "free": 2.3083851285029358,
+          "long": 2.2667651585911175
+        }
+      },
+      "station_northward_wind": {
+        "n": 2806,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.600112290883483,
+          "free": 2.562519245970567,
+          "long": 2.541954241559532
+        }
+      },
+      "station_pressure": {
+        "n": 2435,
+        "issues": 1,
+        "rmse": {
+          "analysis": 513.0215880977735,
+          "free": 520.1540851259015,
+          "long": 528.6002805897652
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 2866,
+        "issues": 1,
+        "rmse": {
+          "analysis": 479.66806735048766,
+          "free": 474.60070134158,
+          "long": 502.7457257428915
+        }
+      }
+    },
+    "2026-08-28T18:00:00+00:00": {
+      "station_temperature": {
+        "n": 4430,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.614193520571827,
+          "free": 4.563024866851954,
+          "long": 4.561100468114663
+        }
+      },
+      "station_dew_point": {
+        "n": 4295,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.947273295541458,
+          "free": 3.89363126744559,
+          "long": 3.8816699292599672
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3612,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.0256281805990257,
+          "free": 2.9803566901506326,
+          "long": 2.9808615314509694
+        }
+      },
+      "station_northward_wind": {
+        "n": 3612,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.846451351379928,
+          "free": 2.829413910585858,
+          "long": 2.7958120664887534
+        }
+      },
+      "station_pressure": {
+        "n": 2878,
+        "issues": 1,
+        "rmse": {
+          "analysis": 553.7384081395202,
+          "free": 556.1378183014953,
+          "long": 548.8380447215259
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3371,
+        "issues": 1,
+        "rmse": {
+          "analysis": 595.2529722539729,
+          "free": 589.1999580252638,
+          "long": 587.6447742163889
+        }
+      }
+    },
+    "2026-09-08T00:00:00+00:00": {
+      "station_temperature": {
+        "n": 4244,
+        "issues": 1,
+        "rmse": {
+          "analysis": 5.365964985597633,
+          "free": 5.323605539729492,
+          "long": 5.2166114984939576
+        }
+      },
+      "station_dew_point": {
+        "n": 4132,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.57593593675931,
+          "free": 3.5565358646965395,
+          "long": 3.5018059188798736
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3275,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.804549731151879,
+          "free": 2.7910142470913217,
+          "long": 2.7854026964330227
+        }
+      },
+      "station_northward_wind": {
+        "n": 3275,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.6985428653418775,
+          "free": 2.699899913126762,
+          "long": 2.6827242853762807
+        }
+      },
+      "station_pressure": {
+        "n": 2724,
+        "issues": 1,
+        "rmse": {
+          "analysis": 620.5889287303372,
+          "free": 617.8685592097195,
+          "long": 612.8740153682227
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3122,
+        "issues": 1,
+        "rmse": {
+          "analysis": 769.6327651370822,
+          "free": 751.1701748955018,
+          "long": 746.4600649758385
+        }
+      }
+    },
+    "2026-09-18T06:00:00+00:00": {
+      "station_temperature": {
+        "n": 4223,
+        "issues": 1,
+        "rmse": {
+          "analysis": 4.5713062591063505,
+          "free": 4.4967098948419,
+          "long": 4.4886849517428615
+        }
+      },
+      "station_dew_point": {
+        "n": 4099,
+        "issues": 1,
+        "rmse": {
+          "analysis": 3.8683322862582985,
+          "free": 3.7441134045945184,
+          "long": 3.7613878617934495
+        }
+      },
+      "station_eastward_wind": {
+        "n": 3283,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.558812527491225,
+          "free": 2.523706260786254,
+          "long": 2.507895514007038
+        }
+      },
+      "station_northward_wind": {
+        "n": 3283,
+        "issues": 1,
+        "rmse": {
+          "analysis": 2.999376582649234,
+          "free": 2.947958745276832,
+          "long": 2.9308567237322913
+        }
+      },
+      "station_pressure": {
+        "n": 2700,
+        "issues": 1,
+        "rmse": {
+          "analysis": 648.1222545359558,
+          "free": 647.6704621948196,
+          "long": 625.1809910287471
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 3153,
+        "issues": 1,
+        "rmse": {
+          "analysis": 651.2962950755498,
+          "free": 653.4217213182351,
+          "long": 644.3127644481822
+        }
+      }
+    }
+  },
+  "seasons": {
+    "DJF": {
+      "station_temperature": {
+        "n": 21446,
+        "issues": 5,
+        "rmse": {
+          "analysis": 5.5969596952857374,
+          "free": 5.399303889772413,
+          "long": 5.266440210866265
+        }
+      },
+      "station_dew_point": {
+        "n": 20676,
+        "issues": 5,
+        "rmse": {
+          "analysis": 5.232806609870954,
+          "free": 5.113074101873549,
+          "long": 5.049212945282786
+        }
+      },
+      "station_eastward_wind": {
+        "n": 19679,
+        "issues": 5,
+        "rmse": {
+          "analysis": 3.136327779878675,
+          "free": 3.1089706271647963,
+          "long": 3.0579390223757357
+        }
+      },
+      "station_northward_wind": {
+        "n": 19679,
+        "issues": 5,
+        "rmse": {
+          "analysis": 3.048856826277971,
+          "free": 3.035495640490361,
+          "long": 3.0090947063895537
+        }
+      },
+      "station_pressure": {
+        "n": 14025,
+        "issues": 5,
+        "rmse": {
+          "analysis": 776.0739409343341,
+          "free": 765.7551163217657,
+          "long": 753.9795966816453
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 15839,
+        "issues": 5,
+        "rmse": {
+          "analysis": 861.9088319036256,
+          "free": 863.234470307022,
+          "long": 857.0601107353252
+        }
+      }
+    },
+    "MAM": {
+      "station_temperature": {
+        "n": 32595,
+        "issues": 8,
+        "rmse": {
+          "analysis": 5.433641577642432,
+          "free": 5.382044353281564,
+          "long": 5.2982518641531575
+        }
+      },
+      "station_dew_point": {
+        "n": 31769,
+        "issues": 8,
+        "rmse": {
+          "analysis": 4.488313880323556,
+          "free": 4.391631968318389,
+          "long": 4.327454664718588
+        }
+      },
+      "station_eastward_wind": {
+        "n": 26823,
+        "issues": 8,
+        "rmse": {
+          "analysis": 2.9960638416068783,
+          "free": 2.985293996704324,
+          "long": 2.9717228899574972
+        }
+      },
+      "station_northward_wind": {
+        "n": 26823,
+        "issues": 8,
+        "rmse": {
+          "analysis": 3.0875201719976326,
+          "free": 3.0888668108985518,
+          "long": 3.0717643633826333
+        }
+      },
+      "station_pressure": {
+        "n": 20793,
+        "issues": 8,
+        "rmse": {
+          "analysis": 670.0347266390576,
+          "free": 660.8204682915824,
+          "long": 649.9193356888663
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 24450,
+        "issues": 8,
+        "rmse": {
+          "analysis": 686.398008681033,
+          "free": 679.1386324356688,
+          "long": 675.0074516098188
+        }
+      }
+    },
+    "JJA": {
+      "station_temperature": {
+        "n": 37867,
+        "issues": 9,
+        "rmse": {
+          "analysis": 4.8794009122566795,
+          "free": 4.862674250009637,
+          "long": 4.82217019836403
+        }
+      },
+      "station_dew_point": {
+        "n": 36734,
+        "issues": 9,
+        "rmse": {
+          "analysis": 3.5645583789192403,
+          "free": 3.4965467299204596,
+          "long": 3.46669154105893
+        }
+      },
+      "station_eastward_wind": {
+        "n": 28006,
+        "issues": 9,
+        "rmse": {
+          "analysis": 2.7363257462720036,
+          "free": 2.716895048011782,
+          "long": 2.6899046032363487
+        }
+      },
+      "station_northward_wind": {
+        "n": 28006,
+        "issues": 9,
+        "rmse": {
+          "analysis": 2.7146553623072958,
+          "free": 2.7094451854939883,
+          "long": 2.6869955951564912
+        }
+      },
+      "station_pressure": {
+        "n": 23818,
+        "issues": 9,
+        "rmse": {
+          "analysis": 528.7588547743303,
+          "free": 530.8102300660815,
+          "long": 528.4377564646772
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 28009,
+        "issues": 9,
+        "rmse": {
+          "analysis": 531.5017553742775,
+          "free": 528.5328675486198,
+          "long": 536.3658269476674
+        }
+      }
+    },
+    "SON": {
+      "station_temperature": {
+        "n": 8467,
+        "issues": 2,
+        "rmse": {
+          "analysis": 4.985479253330263,
+          "free": 4.9285553724352456,
+          "long": 4.867178351979648
+        }
+      },
+      "station_dew_point": {
+        "n": 8231,
+        "issues": 2,
+        "rmse": {
+          "analysis": 3.7244184576390644,
+          "free": 3.6511533895106827,
+          "long": 3.633395406225817
+        }
+      },
+      "station_eastward_wind": {
+        "n": 6558,
+        "issues": 2,
+        "rmse": {
+          "analysis": 2.684344702656865,
+          "free": 2.6605564050409973,
+          "long": 2.6501147303667447
+        }
+      },
+      "station_northward_wind": {
+        "n": 6558,
+        "issues": 2,
+        "rmse": {
+          "analysis": 2.8531109789189504,
+          "free": 2.8268029082240096,
+          "long": 2.809682359009169
+        }
+      },
+      "station_pressure": {
+        "n": 5424,
+        "issues": 2,
+        "rmse": {
+          "analysis": 634.4440517614489,
+          "free": 632.8790174448366,
+          "long": 619.0308599633526
+        }
+      },
+      "station_mean_sea_level_pressure": {
+        "n": 6275,
+        "issues": 2,
+        "rmse": {
+          "analysis": 712.632712964679,
+          "free": 703.7536142342128,
+          "long": 697.0077971033359
+        }
+      }
+    }
+  }
+}

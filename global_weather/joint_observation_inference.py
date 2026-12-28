@@ -61,6 +61,10 @@ class ReplaySurfaceHistory:
     def __init__(self, archive, frozen, start):
         self.archive = archive
         self.start = start
+        if archive.manifest.get('station_qc', {}).get('policy') != frozen.manifest.get('station_qc', {}).get('policy'):
+            raise ValueError('Replay station QC differs from frozen station data.')
+        if archive.manifest.get('pressure_qc', {}).get('policy') != frozen.manifest.get('pressure_qc', {}).get('policy'):
+            raise ValueError('Replay surface pressure QC differs from frozen station data.')
         for field in ('campaign', 'operator', 'temporal_mismatch', 'availability'):
             if archive.manifest[field] != frozen.manifest[field]:
                 raise ValueError('Replay surface history uses different hourly observation semantics.')
@@ -153,13 +157,12 @@ def save_issue(dataset, model, state, checkpoint_hash, issue, destination, *,
     destination = Path(destination)
     if destination.exists() or destination.is_symlink():
         raise FileExistsError('Forecast issue output already exists.')
+    input_qc = {}
     values, input_mask, profiles = dataset.forecast_history(
-        issue, limit=state['config'].get('max_records_per_window', 2000))
+        issue, limit=state['config'].get('max_records_per_window', 2000), policy=model.physical_policy, report=input_qc)
     if replay_surface is not None:
         values, input_mask = replay_surface.history(issue)
     validate_history(values, input_mask, profiles, issue)
-    from .profile_physics import screen_humidity
-    profiles, input_qc = screen_humidity(profiles, model.physical_policy)
     frames, telemetry = timed_forecast(model, values, input_mask, profiles, issue,
                                        horizon_hours=horizon_hours, device=device,
                                        warmups=warmups, repeats=repeats)

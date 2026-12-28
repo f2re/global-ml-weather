@@ -1,0 +1,1132 @@
+{
+  "plan": "b78a70560cd1fce480d2d8c597ea0a6c9aae0edfa162f33596b345fa2272d66a",
+  "commit": "5b2502940f20629ac5b9d1d0a0b2cc99347c0f9a",
+  "features": [
+    "u",
+    "v",
+    "du",
+    "dv",
+    "sin_lat",
+    "sin_lon",
+    "cos_lon",
+    "log_pa",
+    "sin_year",
+    "cos_year"
+  ],
+  "windows": [
+    {
+      "split": "train",
+      "issue": "2023-01-03T06:00:00+00:00",
+      "total": 8036,
+      "pairs": 7784
+    },
+    {
+      "split": "train",
+      "issue": "2023-01-10T18:00:00+00:00",
+      "total": 7618,
+      "pairs": 7438
+    },
+    {
+      "split": "train",
+      "issue": "2023-01-18T06:00:00+00:00",
+      "total": 8118,
+      "pairs": 7929
+    },
+    {
+      "split": "train",
+      "issue": "2023-01-26T00:00:00+00:00",
+      "total": 8250,
+      "pairs": 8042
+    },
+    {
+      "split": "train",
+      "issue": "2023-02-02T12:00:00+00:00",
+      "total": 6914,
+      "pairs": 6726
+    },
+    {
+      "split": "train",
+      "issue": "2023-02-10T06:00:00+00:00",
+      "total": 7025,
+      "pairs": 6842
+    },
+    {
+      "split": "train",
+      "issue": "2023-02-17T18:00:00+00:00",
+      "total": 7165,
+      "pairs": 6983
+    },
+    {
+      "split": "train",
+      "issue": "2023-02-25T12:00:00+00:00",
+      "total": 7391,
+      "pairs": 7154
+    },
+    {
+      "split": "train",
+      "issue": "2023-03-05T00:00:00+00:00",
+      "total": 6654,
+      "pairs": 6403
+    },
+    {
+      "split": "train",
+      "issue": "2023-03-12T18:00:00+00:00",
+      "total": 7384,
+      "pairs": 7112
+    },
+    {
+      "split": "train",
+      "issue": "2023-03-20T06:00:00+00:00",
+      "total": 6748,
+      "pairs": 6525
+    },
+    {
+      "split": "train",
+      "issue": "2023-03-28T00:00:00+00:00",
+      "total": 6395,
+      "pairs": 6193
+    },
+    {
+      "split": "train",
+      "issue": "2023-04-04T12:00:00+00:00",
+      "total": 7088,
+      "pairs": 6889
+    },
+    {
+      "split": "train",
+      "issue": "2023-04-12T06:00:00+00:00",
+      "total": 6752,
+      "pairs": 6562
+    },
+    {
+      "split": "train",
+      "issue": "2023-04-19T18:00:00+00:00",
+      "total": 6114,
+      "pairs": 5964
+    },
+    {
+      "split": "train",
+      "issue": "2023-04-27T12:00:00+00:00",
+      "missing": true
+    },
+    {
+      "split": "train",
+      "issue": "2023-05-05T00:00:00+00:00",
+      "total": 5563,
+      "pairs": 5455
+    },
+    {
+      "split": "train",
+      "issue": "2023-05-12T18:00:00+00:00",
+      "total": 5093,
+      "pairs": 5004
+    },
+    {
+      "split": "train",
+      "issue": "2023-05-20T06:00:00+00:00",
+      "total": 5243,
+      "pairs": 5142
+    },
+    {
+      "split": "train",
+      "issue": "2023-05-28T00:00:00+00:00",
+      "total": 6431,
+      "pairs": 6322
+    },
+    {
+      "split": "train",
+      "issue": "2023-06-04T12:00:00+00:00",
+      "total": 5706,
+      "pairs": 5597
+    },
+    {
+      "split": "train",
+      "issue": "2023-06-12T00:00:00+00:00",
+      "total": 5453,
+      "pairs": 5345
+    },
+    {
+      "split": "train",
+      "issue": "2023-06-19T18:00:00+00:00",
+      "total": 5508,
+      "pairs": 5424
+    },
+    {
+      "split": "train",
+      "issue": "2023-06-27T06:00:00+00:00",
+      "total": 5502,
+      "pairs": 5392
+    },
+    {
+      "split": "train",
+      "issue": "2023-07-05T00:00:00+00:00",
+      "total": 5716,
+      "pairs": 5607
+    },
+    {
+      "split": "train",
+      "issue": "2023-07-12T12:00:00+00:00",
+      "total": 5466,
+      "pairs": 5350
+    },
+    {
+      "split": "train",
+      "issue": "2023-07-20T06:00:00+00:00",
+      "total": 5316,
+      "pairs": 5236
+    },
+    {
+      "split": "train",
+      "issue": "2023-07-27T18:00:00+00:00",
+      "total": 4771,
+      "pairs": 4660
+    },
+    {
+      "split": "train",
+      "issue": "2023-08-04T12:00:00+00:00",
+      "total": 5088,
+      "pairs": 5015
+    },
+    {
+      "split": "train",
+      "issue": "2023-08-12T00:00:00+00:00",
+      "total": 5115,
+      "pairs": 5014
+    },
+    {
+      "split": "train",
+      "issue": "2023-08-19T18:00:00+00:00",
+      "total": 5779,
+      "pairs": 5663
+    },
+    {
+      "split": "train",
+      "issue": "2023-08-27T06:00:00+00:00",
+      "total": 5720,
+      "pairs": 5641
+    },
+    {
+      "split": "train",
+      "issue": "2023-09-04T00:00:00+00:00",
+      "total": 6105,
+      "pairs": 6007
+    },
+    {
+      "split": "train",
+      "issue": "2023-09-11T12:00:00+00:00",
+      "total": 5427,
+      "pairs": 5348
+    },
+    {
+      "split": "train",
+      "issue": "2023-09-19T06:00:00+00:00",
+      "total": 5074,
+      "pairs": 4994
+    },
+    {
+      "split": "train",
+      "issue": "2023-09-26T18:00:00+00:00",
+      "total": 5833,
+      "pairs": 5734
+    },
+    {
+      "split": "train",
+      "issue": "2023-10-04T12:00:00+00:00",
+      "total": 5986,
+      "pairs": 5854
+    },
+    {
+      "split": "train",
+      "issue": "2023-10-12T00:00:00+00:00",
+      "total": 5853,
+      "pairs": 5727
+    },
+    {
+      "split": "train",
+      "issue": "2023-10-19T18:00:00+00:00",
+      "total": 6123,
+      "pairs": 5953
+    },
+    {
+      "split": "train",
+      "issue": "2023-10-27T06:00:00+00:00",
+      "total": 6010,
+      "pairs": 5831
+    },
+    {
+      "split": "train",
+      "issue": "2023-11-03T18:00:00+00:00",
+      "total": 6512,
+      "pairs": 6320
+    },
+    {
+      "split": "train",
+      "issue": "2023-11-11T12:00:00+00:00",
+      "total": 7102,
+      "pairs": 6903
+    },
+    {
+      "split": "train",
+      "issue": "2023-11-19T00:00:00+00:00",
+      "total": 7401,
+      "pairs": 7162
+    },
+    {
+      "split": "train",
+      "issue": "2023-11-26T18:00:00+00:00",
+      "total": 7559,
+      "pairs": 7291
+    },
+    {
+      "split": "train",
+      "issue": "2023-12-04T06:00:00+00:00",
+      "total": 7785,
+      "pairs": 7530
+    },
+    {
+      "split": "train",
+      "issue": "2023-12-12T00:00:00+00:00",
+      "total": 7724,
+      "pairs": 7491
+    },
+    {
+      "split": "train",
+      "issue": "2023-12-19T12:00:00+00:00",
+      "total": 8234,
+      "pairs": 8078
+    },
+    {
+      "split": "train",
+      "issue": "2023-12-27T06:00:00+00:00",
+      "total": 7909,
+      "pairs": 7692
+    },
+    {
+      "split": "train",
+      "issue": "2024-01-03T18:00:00+00:00",
+      "total": 8366,
+      "pairs": 8146
+    },
+    {
+      "split": "train",
+      "issue": "2024-01-11T12:00:00+00:00",
+      "total": 7890,
+      "pairs": 7691
+    },
+    {
+      "split": "train",
+      "issue": "2024-01-19T00:00:00+00:00",
+      "total": 7990,
+      "pairs": 7790
+    },
+    {
+      "split": "train",
+      "issue": "2024-01-26T18:00:00+00:00",
+      "total": 8534,
+      "pairs": 8274
+    },
+    {
+      "split": "train",
+      "issue": "2024-02-03T06:00:00+00:00",
+      "total": 7994,
+      "pairs": 7709
+    },
+    {
+      "split": "train",
+      "issue": "2024-02-11T00:00:00+00:00",
+      "total": 7600,
+      "pairs": 7358
+    },
+    {
+      "split": "train",
+      "issue": "2024-02-18T12:00:00+00:00",
+      "total": 7668,
+      "pairs": 7418
+    },
+    {
+      "split": "train",
+      "issue": "2024-02-26T06:00:00+00:00",
+      "total": 7799,
+      "pairs": 7525
+    },
+    {
+      "split": "train",
+      "issue": "2024-03-04T18:00:00+00:00",
+      "total": 7830,
+      "pairs": 7531
+    },
+    {
+      "split": "train",
+      "issue": "2024-03-12T12:00:00+00:00",
+      "total": 8245,
+      "pairs": 7987
+    },
+    {
+      "split": "train",
+      "issue": "2024-03-20T00:00:00+00:00",
+      "total": 7365,
+      "pairs": 7120
+    },
+    {
+      "split": "train",
+      "issue": "2024-03-27T12:00:00+00:00",
+      "total": 6638,
+      "pairs": 6416
+    },
+    {
+      "split": "train",
+      "issue": "2024-04-04T06:00:00+00:00",
+      "total": 6549,
+      "pairs": 6308
+    },
+    {
+      "split": "train",
+      "issue": "2024-04-11T18:00:00+00:00",
+      "total": 6486,
+      "pairs": 6294
+    },
+    {
+      "split": "train",
+      "issue": "2024-04-19T12:00:00+00:00",
+      "total": 5819,
+      "pairs": 5659
+    },
+    {
+      "split": "train",
+      "issue": "2024-04-27T00:00:00+00:00",
+      "total": 5384,
+      "pairs": 5231
+    },
+    {
+      "split": "train",
+      "issue": "2024-05-04T18:00:00+00:00",
+      "total": 5901,
+      "pairs": 5727
+    },
+    {
+      "split": "train",
+      "issue": "2024-05-12T06:00:00+00:00",
+      "total": 5831,
+      "pairs": 5690
+    },
+    {
+      "split": "train",
+      "issue": "2024-05-20T00:00:00+00:00",
+      "total": 5752,
+      "pairs": 5601
+    },
+    {
+      "split": "train",
+      "issue": "2024-05-27T12:00:00+00:00",
+      "total": 5631,
+      "pairs": 5514
+    },
+    {
+      "split": "train",
+      "issue": "2024-06-04T06:00:00+00:00",
+      "total": 5522,
+      "pairs": 5357
+    },
+    {
+      "split": "train",
+      "issue": "2024-06-11T18:00:00+00:00",
+      "total": 5703,
+      "pairs": 5586
+    },
+    {
+      "split": "train",
+      "issue": "2024-06-19T12:00:00+00:00",
+      "total": 5290,
+      "pairs": 5188
+    },
+    {
+      "split": "train",
+      "issue": "2024-06-27T00:00:00+00:00",
+      "total": 5326,
+      "pairs": 5230
+    },
+    {
+      "split": "train",
+      "issue": "2024-07-04T18:00:00+00:00",
+      "total": 4860,
+      "pairs": 4729
+    },
+    {
+      "split": "train",
+      "issue": "2024-07-12T06:00:00+00:00",
+      "total": 4483,
+      "pairs": 4432
+    },
+    {
+      "split": "train",
+      "issue": "2024-07-20T00:00:00+00:00",
+      "total": 5185,
+      "pairs": 5051
+    },
+    {
+      "split": "train",
+      "issue": "2024-07-27T12:00:00+00:00",
+      "total": 5362,
+      "pairs": 5242
+    },
+    {
+      "split": "train",
+      "issue": "2024-08-04T06:00:00+00:00",
+      "total": 5163,
+      "pairs": 5045
+    },
+    {
+      "split": "train",
+      "issue": "2024-08-11T18:00:00+00:00",
+      "total": 5865,
+      "pairs": 5725
+    },
+    {
+      "split": "train",
+      "issue": "2024-08-19T06:00:00+00:00",
+      "total": 5781,
+      "pairs": 5674
+    },
+    {
+      "split": "train",
+      "issue": "2024-08-27T00:00:00+00:00",
+      "total": 5729,
+      "pairs": 5606
+    },
+    {
+      "split": "train",
+      "issue": "2024-09-03T12:00:00+00:00",
+      "total": 5489,
+      "pairs": 5375
+    },
+    {
+      "split": "train",
+      "issue": "2024-09-11T06:00:00+00:00",
+      "total": 5732,
+      "pairs": 5579
+    },
+    {
+      "split": "train",
+      "issue": "2024-09-18T18:00:00+00:00",
+      "total": 5822,
+      "pairs": 5711
+    },
+    {
+      "split": "train",
+      "issue": "2024-09-26T12:00:00+00:00",
+      "total": 6868,
+      "pairs": 6751
+    },
+    {
+      "split": "train",
+      "issue": "2024-10-04T00:00:00+00:00",
+      "total": 5594,
+      "pairs": 5483
+    },
+    {
+      "split": "train",
+      "issue": "2024-10-11T18:00:00+00:00",
+      "total": 5758,
+      "pairs": 5624
+    },
+    {
+      "split": "train",
+      "issue": "2024-10-19T06:00:00+00:00",
+      "total": 5848,
+      "pairs": 5679
+    },
+    {
+      "split": "train",
+      "issue": "2024-10-27T00:00:00+00:00",
+      "total": 6923,
+      "pairs": 6696
+    },
+    {
+      "split": "train",
+      "issue": "2024-11-03T12:00:00+00:00",
+      "total": 6977,
+      "pairs": 6786
+    },
+    {
+      "split": "train",
+      "issue": "2024-11-11T06:00:00+00:00",
+      "total": 6694,
+      "pairs": 6522
+    },
+    {
+      "split": "train",
+      "issue": "2024-11-18T18:00:00+00:00",
+      "total": 6697,
+      "pairs": 6479
+    },
+    {
+      "split": "train",
+      "issue": "2024-11-26T12:00:00+00:00",
+      "total": 7542,
+      "pairs": 7307
+    },
+    {
+      "split": "train",
+      "issue": "2024-12-04T00:00:00+00:00",
+      "total": 7840,
+      "pairs": 7583
+    },
+    {
+      "split": "train",
+      "issue": "2024-12-11T18:00:00+00:00",
+      "total": 8043,
+      "pairs": 7798
+    },
+    {
+      "split": "train",
+      "issue": "2024-12-19T06:00:00+00:00",
+      "total": 8107,
+      "pairs": 7927
+    },
+    {
+      "split": "train",
+      "issue": "2024-12-27T00:00:00+00:00",
+      "total": 7708,
+      "pairs": 7532
+    },
+    {
+      "split": "validation",
+      "issue": "2025-01-03T06:00:00+00:00",
+      "total": 7457,
+      "pairs": 7344
+    },
+    {
+      "split": "validation",
+      "issue": "2025-01-13T06:00:00+00:00",
+      "total": 8684,
+      "pairs": 8517
+    },
+    {
+      "split": "validation",
+      "issue": "2025-01-23T12:00:00+00:00",
+      "total": 7823,
+      "pairs": 7614
+    },
+    {
+      "split": "validation",
+      "issue": "2025-02-02T18:00:00+00:00",
+      "total": 7597,
+      "pairs": 7388
+    },
+    {
+      "split": "validation",
+      "issue": "2025-02-13T00:00:00+00:00",
+      "total": 7397,
+      "pairs": 7187
+    },
+    {
+      "split": "validation",
+      "issue": "2025-02-23T06:00:00+00:00",
+      "total": 7681,
+      "pairs": 7434
+    },
+    {
+      "split": "validation",
+      "issue": "2025-03-05T12:00:00+00:00",
+      "total": 7838,
+      "pairs": 7567
+    },
+    {
+      "split": "validation",
+      "issue": "2025-03-15T18:00:00+00:00",
+      "total": 7040,
+      "pairs": 6866
+    },
+    {
+      "split": "validation",
+      "issue": "2025-03-26T00:00:00+00:00",
+      "total": 6550,
+      "pairs": 6340
+    },
+    {
+      "split": "validation",
+      "issue": "2025-04-05T00:00:00+00:00",
+      "total": 5884,
+      "pairs": 5688
+    },
+    {
+      "split": "validation",
+      "issue": "2025-04-15T06:00:00+00:00",
+      "total": 6532,
+      "pairs": 6370
+    },
+    {
+      "split": "validation",
+      "issue": "2025-04-25T12:00:00+00:00",
+      "total": 6163,
+      "pairs": 6036
+    },
+    {
+      "split": "validation",
+      "issue": "2025-05-05T18:00:00+00:00",
+      "total": 5790,
+      "pairs": 5688
+    },
+    {
+      "split": "validation",
+      "issue": "2025-05-16T00:00:00+00:00",
+      "total": 5623,
+      "pairs": 5540
+    },
+    {
+      "split": "validation",
+      "issue": "2025-05-26T06:00:00+00:00",
+      "total": 5609,
+      "pairs": 5502
+    },
+    {
+      "split": "validation",
+      "issue": "2025-06-05T12:00:00+00:00",
+      "total": 5692,
+      "pairs": 5559
+    },
+    {
+      "split": "validation",
+      "issue": "2025-06-15T18:00:00+00:00",
+      "total": 5449,
+      "pairs": 5323
+    },
+    {
+      "split": "validation",
+      "issue": "2025-06-26T00:00:00+00:00",
+      "total": 5602,
+      "pairs": 5513
+    },
+    {
+      "split": "validation",
+      "issue": "2025-07-06T00:00:00+00:00",
+      "total": 5286,
+      "pairs": 5198
+    },
+    {
+      "split": "validation",
+      "issue": "2025-07-16T06:00:00+00:00",
+      "total": 5294,
+      "pairs": 5208
+    },
+    {
+      "split": "validation",
+      "issue": "2025-07-26T12:00:00+00:00",
+      "total": 5403,
+      "pairs": 5286
+    },
+    {
+      "split": "validation",
+      "issue": "2025-08-05T18:00:00+00:00",
+      "total": 5558,
+      "pairs": 5434
+    },
+    {
+      "split": "validation",
+      "issue": "2025-08-16T00:00:00+00:00",
+      "total": 5216,
+      "pairs": 5106
+    },
+    {
+      "split": "validation",
+      "issue": "2025-08-26T06:00:00+00:00",
+      "total": 5466,
+      "pairs": 5380
+    },
+    {
+      "split": "validation",
+      "issue": "2025-09-05T12:00:00+00:00",
+      "total": 5167,
+      "pairs": 5061
+    },
+    {
+      "split": "validation",
+      "issue": "2025-09-15T18:00:00+00:00",
+      "total": 5611,
+      "pairs": 5480
+    },
+    {
+      "split": "validation",
+      "issue": "2025-09-26T00:00:00+00:00",
+      "total": 5874,
+      "pairs": 5697
+    },
+    {
+      "split": "validation",
+      "issue": "2025-10-06T00:00:00+00:00",
+      "total": 5617,
+      "pairs": 5530
+    },
+    {
+      "split": "validation",
+      "issue": "2025-10-16T06:00:00+00:00",
+      "total": 5419,
+      "pairs": 5282
+    },
+    {
+      "split": "validation",
+      "issue": "2025-10-26T12:00:00+00:00",
+      "total": 5684,
+      "pairs": 5532
+    },
+    {
+      "split": "validation",
+      "issue": "2025-11-05T18:00:00+00:00",
+      "total": 6050,
+      "pairs": 5863
+    },
+    {
+      "split": "validation",
+      "issue": "2025-11-16T00:00:00+00:00",
+      "total": 6939,
+      "pairs": 6720
+    },
+    {
+      "split": "validation",
+      "issue": "2025-11-26T06:00:00+00:00",
+      "total": 6994,
+      "pairs": 6793
+    },
+    {
+      "split": "validation",
+      "issue": "2025-12-06T12:00:00+00:00",
+      "total": 7412,
+      "pairs": 7227
+    },
+    {
+      "split": "validation",
+      "issue": "2025-12-16T18:00:00+00:00",
+      "total": 7792,
+      "pairs": 7654
+    },
+    {
+      "split": "validation",
+      "issue": "2025-12-27T00:00:00+00:00",
+      "total": 8119,
+      "pairs": 7981
+    }
+  ],
+  "scientific_acceptance": false,
+  "classifier": {
+    "mean": [
+      12.505219945293728,
+      38.6436043231043,
+      9.430448559854849,
+      -0.2997063592585468,
+      0.006617480788306415,
+      0.0016042895517242993,
+      -0.7150910390617651,
+      0.23749479035039922,
+      0.007898155681676925,
+      9.564433062127703,
+      0.014265587761716004,
+      0.1064183215609938
+    ],
+    "std": [
+      10.905357909601282,
+      20.71097147374126,
+      13.3835451485907,
+      2.6767316508105905,
+      1.2394380903094633,
+      1.1541498501272316,
+      0.23654087225104825,
+      0.6593552213631676,
+      0.7132913400242292,
+      1.3210781807316567,
+      0.6982198944315013,
+      0.7077857111194609
+    ],
+    "train_pairs": 599014,
+    "train_events": 76807,
+    "weights": [
+      -3.3177131823371635,
+      1.3547446323071077,
+      0.12180519212461366,
+      1.102268132505835,
+      0.014914898182345303,
+      0.3453506095878896,
+      0.10935355521767544,
+      -0.34970366427616484,
+      0.04891173930798179,
+      0.06292840505646355,
+      0.2479771061299996,
+      -0.13020933064445422,
+      -0.04528027846087272,
+      0.015310467786828754,
+      -0.04104698951271023,
+      0.37834295894749653,
+      0.04499285524241324,
+      -0.007245775186399093,
+      0.03192445212008923,
+      0.08409970535016718,
+      0.019679448924695822,
+      -0.038563429114328,
+      -0.08481124274049338,
+      0.015132336358080853,
+      0.014446106132753867,
+      -0.04698385473064046,
+      -0.4796110510249483,
+      -0.07645160245464902,
+      0.003421397472913716,
+      0.007850353052668528,
+      0.1458821363064658,
+      -0.1267724521916609,
+      -0.06561567457870805,
+      -0.0477000804219544,
+      0.1813633653903036,
+      0.09995931116993917,
+      -0.031189500367401913,
+      -0.030713738426965852,
+      0.03012429236285116
+    ],
+    "calibration": {
+      "scale": 1.0,
+      "offset": -0.25,
+      "brier": 0.05335929406657856,
+      "raw_brier": 0.05347954971809501
+    },
+    "policy": {
+      "3": {
+        "pairs": 864,
+        "events": 95,
+        "reference_alerts": 70,
+        "reference_hits": 27,
+        "alerts": 93,
+        "hits": 43,
+        "threshold": 0.325,
+        "status": "selected"
+      },
+      "6": {
+        "pairs": 16585,
+        "events": 1676,
+        "reference_alerts": 1150,
+        "reference_hits": 920,
+        "alerts": 1150,
+        "hits": 920,
+        "threshold": null,
+        "status": "infeasible"
+      },
+      "9": {
+        "pairs": 1575,
+        "events": 139,
+        "reference_alerts": 107,
+        "reference_hits": 60,
+        "alerts": 107,
+        "hits": 60,
+        "threshold": null,
+        "status": "infeasible"
+      },
+      "12": {
+        "pairs": 18629,
+        "events": 2064,
+        "reference_alerts": 1466,
+        "reference_hits": 1001,
+        "alerts": 1466,
+        "hits": 1001,
+        "threshold": null,
+        "status": "infeasible"
+      },
+      "15": {
+        "pairs": 1460,
+        "events": 259,
+        "reference_alerts": 197,
+        "reference_hits": 170,
+        "alerts": 197,
+        "hits": 170,
+        "threshold": null,
+        "status": "infeasible"
+      },
+      "18": {
+        "pairs": 16734,
+        "events": 2043,
+        "reference_alerts": 1301,
+        "reference_hits": 1082,
+        "alerts": 1324,
+        "hits": 1151,
+        "threshold": 0.525,
+        "status": "selected"
+      },
+      "21": {
+        "pairs": 993,
+        "events": 154,
+        "reference_alerts": 143,
+        "reference_hits": 111,
+        "alerts": 143,
+        "hits": 111,
+        "threshold": null,
+        "status": "infeasible"
+      },
+      "24": {
+        "pairs": 17157,
+        "events": 1999,
+        "reference_alerts": 1368,
+        "reference_hits": 979,
+        "alerts": 1368,
+        "hits": 1036,
+        "threshold": 0.475,
+        "status": "selected"
+      },
+      "27": {
+        "pairs": 1253,
+        "events": 127,
+        "reference_alerts": 100,
+        "reference_hits": 74,
+        "alerts": 100,
+        "hits": 74,
+        "threshold": null,
+        "status": "infeasible"
+      },
+      "30": {
+        "pairs": 16710,
+        "events": 1635,
+        "reference_alerts": 1221,
+        "reference_hits": 865,
+        "alerts": 1221,
+        "hits": 865,
+        "threshold": null,
+        "status": "infeasible"
+      },
+      "33": {
+        "pairs": 1267,
+        "events": 136,
+        "reference_alerts": 112,
+        "reference_hits": 86,
+        "alerts": 110,
+        "hits": 90,
+        "threshold": 0.45,
+        "status": "selected"
+      },
+      "36": {
+        "pairs": 18135,
+        "events": 2147,
+        "reference_alerts": 1393,
+        "reference_hits": 1016,
+        "alerts": 1393,
+        "hits": 1016,
+        "threshold": null,
+        "status": "infeasible"
+      },
+      "39": {
+        "pairs": 1095,
+        "events": 183,
+        "reference_alerts": 168,
+        "reference_hits": 122,
+        "alerts": 163,
+        "hits": 136,
+        "threshold": 0.425,
+        "status": "selected"
+      },
+      "42": {
+        "pairs": 16663,
+        "events": 1772,
+        "reference_alerts": 1128,
+        "reference_hits": 870,
+        "alerts": 1128,
+        "hits": 870,
+        "threshold": null,
+        "status": "infeasible"
+      },
+      "45": {
+        "pairs": 966,
+        "events": 121,
+        "reference_alerts": 121,
+        "reference_hits": 78,
+        "alerts": 121,
+        "hits": 78,
+        "threshold": null,
+        "status": "infeasible"
+      },
+      "48": {
+        "pairs": 17831,
+        "events": 2149,
+        "reference_alerts": 1444,
+        "reference_hits": 1029,
+        "alerts": 1484,
+        "hits": 1093,
+        "threshold": 0.475,
+        "status": "selected"
+      },
+      "51": {
+        "pairs": 1229,
+        "events": 111,
+        "reference_alerts": 90,
+        "reference_hits": 61,
+        "alerts": 90,
+        "hits": 61,
+        "threshold": null,
+        "status": "infeasible"
+      },
+      "54": {
+        "pairs": 17160,
+        "events": 1612,
+        "reference_alerts": 1225,
+        "reference_hits": 822,
+        "alerts": 1203,
+        "hits": 851,
+        "threshold": 0.5,
+        "status": "selected"
+      },
+      "57": {
+        "pairs": 1226,
+        "events": 137,
+        "reference_alerts": 103,
+        "reference_hits": 78,
+        "alerts": 103,
+        "hits": 78,
+        "threshold": null,
+        "status": "infeasible"
+      },
+      "60": {
+        "pairs": 18259,
+        "events": 2185,
+        "reference_alerts": 1249,
+        "reference_hits": 895,
+        "alerts": 1249,
+        "hits": 895,
+        "threshold": null,
+        "status": "infeasible"
+      },
+      "63": {
+        "pairs": 1151,
+        "events": 190,
+        "reference_alerts": 180,
+        "reference_hits": 141,
+        "alerts": 180,
+        "hits": 141,
+        "threshold": null,
+        "status": "infeasible"
+      },
+      "66": {
+        "pairs": 17125,
+        "events": 1620,
+        "reference_alerts": 1100,
+        "reference_hits": 800,
+        "alerts": 1100,
+        "hits": 800,
+        "threshold": null,
+        "status": "infeasible"
+      },
+      "69": {
+        "pairs": 1390,
+        "events": 126,
+        "reference_alerts": 116,
+        "reference_hits": 74,
+        "alerts": 126,
+        "hits": 84,
+        "threshold": 0.45,
+        "status": "selected"
+      },
+      "72": {
+        "pairs": 18451,
+        "events": 2164,
+        "reference_alerts": 1417,
+        "reference_hits": 1038,
+        "alerts": 1407,
+        "hits": 1065,
+        "threshold": 0.475,
+        "status": "selected"
+      }
+    }
+  },
+  "test_opened": false
+}

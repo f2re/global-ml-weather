@@ -114,6 +114,7 @@ def train(dataset_path: str | Path, output: str | Path, config: dict | None = No
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     dataset = ObservationDataset(dataset_path)
+    dataset.require_pressure_qc()
 
     # Climatology setup
     if climatology_path and Path(climatology_path).exists():

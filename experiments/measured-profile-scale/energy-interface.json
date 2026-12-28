@@ -1,0 +1,13 @@
+{
+  "task_id":"GS72-ENERGY-20261225-INTERFACE",
+  "purpose":"reproduce",
+  "model_id":"joint-physical",
+  "parent":"7ea49794aec3546d46e0e6dbb8b32d39dbbe648c8b8c96aa71b48c4758ac8e77",
+  "scope":"same four previously inspected dates and January cold under energy-69.json, no new observations, weights or fitting",
+  "reason":"Exploratory follow-up after seeing the joint projection degrade T and Phi. Do not use the scores to select parameters or to claim generalisation.",
+  "hypothesis":"Absolute geopotential of the model above the 10 hPa edge of the background should not constrain the observed part of a hydrostatic column.",
+  "change":"Use the same constrained projection through the last NOAA level. Above, keep the model T,q,U,V and integrate hydrostatic thickness from the corrected interface. No change to wind, observation or climatology weights.",
+  "comparison":"Recompute all paired RMSE on the new common support with all original trajectories and NOAA. Same screens as energy-69.json.",
+  "limits":{"process_seconds":1800,"disk_GiB_total":6,"RAM_GiB":24,"VRAM_GiB":4,"network_download_bytes":0},
+  "training":false,"selection":false,"scientific_acceptance":false
+}

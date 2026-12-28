@@ -1,0 +1,14 @@
+{
+  "task_id": "GS72-COLD-20261225-W",
+  "parent": "fa6a1ad702005363d28f1d768505455948ca24ebf4c8dd27e5c474e5072350fa",
+  "purpose": "reproduce",
+  "model_id": "joint-physical",
+  "base_plan": "cold-balance.json",
+  "scope": "Second and final diagnostic cycle using the same frozen issue, inputs, grid and checkpoint",
+  "hypothesis": "Divergence feedback into hydrostatic thickness and pressure mitigates residual equatorial acceleration.",
+  "arms": ["cold", "both"],
+  "modes": ["base", "joint", "wave48", "wave96"],
+  "checks": ["all previous screens", "lower peaks on +48,+72 than joint", "absolute peak change over last 24h below 10 m/s", "compare 225 s and 112.5 s, paired RMS difference and peak sensitivity", "paired forecast skill and coverage"],
+  "limits": "linearized dry stability, fixed pressure quadrature, no explicit advection or P1; single seen case",
+  "training": false, "model_selection": false, "scientific_acceptance": false
+}

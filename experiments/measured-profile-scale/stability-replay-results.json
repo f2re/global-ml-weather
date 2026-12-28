@@ -1,0 +1,761 @@
+{
+  "issue": "2026-01-20T06:00:00+00:00",
+  "issued_sha256": "dbe923bf1f1d71ae21689ad0c73768375a98f387f6e802e61e79acec8da0a6d4",
+  "scores_sha256": "5dfe20f082b5285017e272ac657a300b3c3d17a718eebf90c030ea5b998b85dd",
+  "forecast_hours": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72
+  ],
+  "retrospective": true,
+  "independent_issues": 1,
+  "scientific_acceptance": false,
+  "model_selection": false,
+  "support": "All BOTH forecasts, common geometry before IGRA sampling. P1 unqualified.",
+  "climate": "Profiles: NOAA on covered pairs. Stations: train station-month means.",
+  "height": "Measured IGRA geopotential > 25000 m * g0. U and V scored separately.",
+  "source": {
+    "checkpoint_sha256": "5190c5309f4b82757837ed8069b828e8ebd9ffd1f38bd350606506d63a19bbac",
+    "wp_sha256": "f264c032def5a80bb9fad455a3ef8f0693dc09091e72c02e5586fdb2f8e7d2b5",
+    "commit": "073eae07c848dd309641fdfe33576ed0d3e5381a",
+    "target_windows_read": false
+  },
+  "global_72h": {
+    "cold_base": {
+      "peak_ms": 228.57147216796875,
+      "above_150": 54
+    },
+    "cold_M11": {
+      "peak_ms": 228.5714874267578,
+      "above_150": 54
+    },
+    "cold_M10": {
+      "peak_ms": 228.5724334716797,
+      "above_150": 54
+    },
+    "cold_M01": {
+      "peak_ms": 18.506214141845703,
+      "above_150": 0
+    },
+    "cold_M00": {
+      "peak_ms": 18.50621223449707,
+      "above_150": 0
+    },
+    "cold_L0": {
+      "peak_ms": 225.09596252441406,
+      "above_150": 49
+    },
+    "cold_F0": {
+      "peak_ms": 228.68849182128906,
+      "above_150": 53
+    },
+    "cold_localized": {
+      "peak_ms": 228.57125854492188,
+      "above_150": 54
+    },
+    "cold_balanced": {
+      "peak_ms": 297.0139465332031,
+      "above_150": 175
+    },
+    "cold_combined": {
+      "peak_ms": 297.0138244628906,
+      "above_150": 175
+    },
+    "cold_projected": {
+      "peak_ms": 296.97802734375,
+      "above_150": 166
+    },
+    "stations_base": {
+      "peak_ms": 459.8450927734375,
+      "above_150": 406
+    },
+    "stations_M11": {
+      "peak_ms": 459.8450927734375,
+      "above_150": 406
+    },
+    "stations_M10": {
+      "peak_ms": 459.82891845703125,
+      "above_150": 406
+    },
+    "stations_M01": {
+      "peak_ms": 18.506214141845703,
+      "above_150": 0
+    },
+    "stations_M00": {
+      "peak_ms": 18.506214141845703,
+      "above_150": 0
+    },
+    "stations_L0": {
+      "peak_ms": 456.3722839355469,
+      "above_150": 399
+    },
+    "stations_F0": {
+      "peak_ms": 467.7337341308594,
+      "above_150": 406
+    },
+    "stations_localized": {
+      "peak_ms": 228.56491088867188,
+      "above_150": 62
+    },
+    "stations_balanced": {
+      "peak_ms": 560.5349731445312,
+      "above_150": 350
+    },
+    "stations_combined": {
+      "peak_ms": 294.1340637207031,
+      "above_150": 172
+    },
+    "stations_projected": {
+      "peak_ms": 552.7871704101562,
+      "above_150": 323
+    },
+    "soundings_base": {
+      "peak_ms": 228.57113647460938,
+      "above_150": 54
+    },
+    "soundings_M11": {
+      "peak_ms": 228.57125854492188,
+      "above_150": 54
+    },
+    "soundings_M10": {
+      "peak_ms": 228.57241821289062,
+      "above_150": 54
+    },
+    "soundings_M01": {
+      "peak_ms": 18.50621223449707,
+      "above_150": 0
+    },
+    "soundings_M00": {
+      "peak_ms": 18.506214141845703,
+      "above_150": 0
+    },
+    "soundings_L0": {
+      "peak_ms": 225.09596252441406,
+      "above_150": 49
+    },
+    "soundings_F0": {
+      "peak_ms": 228.68882751464844,
+      "above_150": 53
+    },
+    "soundings_localized": {
+      "peak_ms": 228.57113647460938,
+      "above_150": 54
+    },
+    "soundings_balanced": {
+      "peak_ms": 297.0138244628906,
+      "above_150": 175
+    },
+    "soundings_combined": {
+      "peak_ms": 297.0135803222656,
+      "above_150": 175
+    },
+    "soundings_projected": {
+      "peak_ms": 296.97802734375,
+      "above_150": 166
+    },
+    "both_base": {
+      "peak_ms": 459.8450927734375,
+      "above_150": 406
+    },
+    "both_M11": {
+      "peak_ms": 459.8450622558594,
+      "above_150": 406
+    },
+    "both_M10": {
+      "peak_ms": 459.82891845703125,
+      "above_150": 406
+    },
+    "both_M01": {
+      "peak_ms": 18.50621223449707,
+      "above_150": 0
+    },
+    "both_M00": {
+      "peak_ms": 18.506214141845703,
+      "above_150": 0
+    },
+    "both_L0": {
+      "peak_ms": 456.3722839355469,
+      "above_150": 399
+    },
+    "both_F0": {
+      "peak_ms": 467.7336120605469,
+      "above_150": 406
+    },
+    "both_localized": {
+      "peak_ms": 228.5648956298828,
+      "above_150": 62
+    },
+    "both_balanced": {
+      "peak_ms": 560.53515625,
+      "above_150": 350
+    },
+    "both_combined": {
+      "peak_ms": 294.134033203125,
+      "above_150": 172
+    },
+    "both_projected": {
+      "peak_ms": 552.7876586914062,
+      "above_150": 323
+    }
+  },
+  "profiles": {
+    "temperature": {
+      "targets": 4737,
+      "units": "K",
+      "full": {
+        "n": 4737,
+        "rmse": {
+          "both_base": 7.9819701523361815,
+          "both_combined": 7.899467981269524,
+          "both_localized": 7.899473845995002
+        }
+      },
+      "climate": {
+        "n": 4668,
+        "rmse": {
+          "both_base": 7.945860094677503,
+          "both_combined": 7.862109605337914,
+          "both_localized": 7.862116930657564,
+          "climate": 3.4996616125017748
+        }
+      },
+      "persistence": {
+        "n": 592,
+        "rmse": {
+          "both_base": 9.434583198486909,
+          "both_combined": 9.338160490422698,
+          "both_localized": 9.338135476002801,
+          "persistence": 3.2241723220327674
+        }
+      }
+    },
+    "specific_humidity": {
+      "targets": 2454,
+      "units": "kg kg-1",
+      "full": {
+        "n": 2454,
+        "rmse": {
+          "both_base": 0.002065954958817749,
+          "both_combined": 0.0020627934809243974,
+          "both_localized": 0.002062792563213196
+        }
+      },
+      "climate": {
+        "n": 2454,
+        "rmse": {
+          "both_base": 0.002065954958817749,
+          "both_combined": 0.0020627934809243974,
+          "both_localized": 0.002062792563213196,
+          "climate": 0.0015042685678009148
+        }
+      },
+      "persistence": {
+        "n": 232,
+        "rmse": {
+          "both_base": 0.0027372971652917747,
+          "both_combined": 0.0027337747431625437,
+          "both_localized": 0.002733774908749476,
+          "persistence": 0.001918015955759116
+        }
+      }
+    },
+    "u": {
+      "targets": 7294,
+      "units": "m s-1",
+      "full": {
+        "n": 7294,
+        "rmse": {
+          "both_base": 12.997220148237448,
+          "both_combined": 12.496156556417274,
+          "both_localized": 12.83093640012155
+        }
+      },
+      "climate": {
+        "n": 7130,
+        "rmse": {
+          "both_base": 12.817495232938112,
+          "both_combined": 12.280995547526954,
+          "both_localized": 12.628606614205108,
+          "climate": 7.244184208347802
+        }
+      },
+      "persistence": {
+        "n": 529,
+        "rmse": {
+          "both_base": 12.27567471436331,
+          "both_combined": 12.3733561952985,
+          "both_localized": 11.771439805162183,
+          "persistence": 9.484566368807805
+        }
+      }
+    },
+    "v": {
+      "targets": 7294,
+      "units": "m s-1",
+      "full": {
+        "n": 7294,
+        "rmse": {
+          "both_base": 8.127528361141612,
+          "both_combined": 6.514333874194061,
+          "both_localized": 7.986329104277854
+        }
+      },
+      "climate": {
+        "n": 7130,
+        "rmse": {
+          "both_base": 8.109190784628344,
+          "both_combined": 6.526503265183688,
+          "both_localized": 7.978187335961213,
+          "climate": 6.391122941932297
+        }
+      },
+      "persistence": {
+        "n": 529,
+        "rmse": {
+          "both_base": 8.818424320318748,
+          "both_combined": 7.322718982404464,
+          "both_localized": 8.613818830535246,
+          "persistence": 7.81290849256596
+        }
+      }
+    },
+    "geopotential": {
+      "targets": 1856,
+      "units": "m2 s-2",
+      "full": {
+        "n": 1856,
+        "rmse": {
+          "both_base": 3083.643664136979,
+          "both_combined": 3065.94448249683,
+          "both_localized": 3065.9482921458416
+        }
+      },
+      "climate": {
+        "n": 1835,
+        "rmse": {
+          "both_base": 2949.803724524562,
+          "both_combined": 2930.9812463269855,
+          "both_localized": 2930.9831601192445,
+          "climate": 750.2294365355775
+        }
+      },
+      "persistence": {
+        "n": 784,
+        "rmse": {
+          "both_base": 2854.9844998233266,
+          "both_combined": 2838.330025768705,
+          "both_localized": 2838.3215370738517,
+          "persistence": 948.4626146243982
+        }
+      }
+    }
+  },
+  "stations": {
+    "station_temperature": {
+      "targets": 4212,
+      "units": "K",
+      "full": {
+        "n": 4200,
+        "rmse": {
+          "both_base": 5.775316875327669,
+          "both_combined": 5.780544814903628,
+          "both_localized": 5.780544994426023
+        }
+      },
+      "climate": {
+        "n": 4200,
+        "rmse": {
+          "both_base": 5.775316875327669,
+          "both_combined": 5.780544814903628,
+          "both_localized": 5.780544994426023,
+          "climate": 6.0928123407979164
+        }
+      },
+      "persistence": {
+        "n": 4113,
+        "rmse": {
+          "both_base": 5.799278721026621,
+          "both_combined": 5.804271347992471,
+          "both_localized": 5.804271509792671,
+          "persistence": 5.379704488798446
+        }
+      }
+    },
+    "station_dew_point": {
+      "targets": 4032,
+      "units": "K",
+      "full": {
+        "n": 4008,
+        "rmse": {
+          "both_base": 5.688709200581277,
+          "both_combined": 5.732571508136405,
+          "both_localized": 5.732575570800392
+        }
+      },
+      "climate": {
+        "n": 4008,
+        "rmse": {
+          "both_base": 5.688709200581277,
+          "both_combined": 5.732571508136405,
+          "both_localized": 5.732575570800392,
+          "climate": 6.298756506674884
+        }
+      },
+      "persistence": {
+        "n": 3916,
+        "rmse": {
+          "both_base": 5.739080342767729,
+          "both_combined": 5.783308271955097,
+          "both_localized": 5.783312479176399,
+          "persistence": 4.880848153278519
+        }
+      }
+    },
+    "station_eastward_wind": {
+      "targets": 3857,
+      "units": "m s-1",
+      "full": {
+        "n": 3847,
+        "rmse": {
+          "both_base": 3.363535601992255,
+          "both_combined": 3.371695318712167,
+          "both_localized": 3.3716952866475856
+        }
+      },
+      "climate": {
+        "n": 3847,
+        "rmse": {
+          "both_base": 3.363535601992255,
+          "both_combined": 3.371695318712167,
+          "both_localized": 3.3716952866475856,
+          "climate": 3.392171493242154
+        }
+      },
+      "persistence": {
+        "n": 3743,
+        "rmse": {
+          "both_base": 3.3617503003566958,
+          "both_combined": 3.3691194014263317,
+          "both_localized": 3.3691193782656703,
+          "persistence": 3.5161640951753395
+        }
+      }
+    },
+    "station_northward_wind": {
+      "targets": 3857,
+      "units": "m s-1",
+      "full": {
+        "n": 3847,
+        "rmse": {
+          "both_base": 3.0610928856246566,
+          "both_combined": 3.0726059079335784,
+          "both_localized": 3.07260691225171
+        }
+      },
+      "climate": {
+        "n": 3847,
+        "rmse": {
+          "both_base": 3.0610928856246566,
+          "both_combined": 3.0726059079335784,
+          "both_localized": 3.07260691225171,
+          "climate": 3.0792175343330532
+        }
+      },
+      "persistence": {
+        "n": 3743,
+        "rmse": {
+          "both_base": 3.071555546528965,
+          "both_combined": 3.0822028941793156,
+          "both_localized": 3.0822039158129946,
+          "persistence": 3.161097758260423
+        }
+      }
+    },
+    "station_pressure": {
+      "targets": 2740,
+      "units": "Pa",
+      "full": {
+        "n": 2724,
+        "rmse": {
+          "both_base": 1087.8569473567336,
+          "both_combined": 1092.7821440262048,
+          "both_localized": 1092.7820705757993
+        }
+      },
+      "climate": {
+        "n": 2724,
+        "rmse": {
+          "both_base": 1087.8569473567336,
+          "both_combined": 1092.7821440262048,
+          "both_localized": 1092.7820705757993,
+          "climate": 1094.7358284199634
+        }
+      },
+      "persistence": {
+        "n": 2637,
+        "rmse": {
+          "both_base": 1101.731410123047,
+          "both_combined": 1106.753985788787,
+          "both_localized": 1106.7539139393523,
+          "persistence": 969.5092762057869
+        }
+      }
+    },
+    "station_mean_sea_level_pressure": {
+      "targets": 3128,
+      "units": "Pa",
+      "full": {
+        "n": 3089,
+        "rmse": {
+          "both_base": 1189.4977297799358,
+          "both_combined": 1193.4828354460597,
+          "both_localized": 1193.4824546215448
+        }
+      },
+      "climate": {
+        "n": 3089,
+        "rmse": {
+          "both_base": 1189.4977297799358,
+          "both_combined": 1193.4828354460597,
+          "both_localized": 1193.4824546215448,
+          "climate": 1234.7990192328405
+        }
+      },
+      "persistence": {
+        "n": 2999,
+        "rmse": {
+          "both_base": 1201.1551051042304,
+          "both_combined": 1204.8429029150013,
+          "both_localized": 1204.8425416107625,
+          "persistence": 974.0861907114365
+        }
+      }
+    }
+  },
+  "gt25": {
+    "u": {
+      "targets": 189,
+      "units": "m s-1",
+      "full": {
+        "n": 189,
+        "rmse": {
+          "both_base": 18.243654122922596,
+          "both_combined": 15.416739071513005,
+          "both_localized": 18.409269501313496
+        }
+      },
+      "climate": {
+        "n": 168,
+        "rmse": {
+          "both_base": 18.071283751182325,
+          "both_combined": 15.954472553274611,
+          "both_localized": 18.257421098324873,
+          "climate": 3.697412034014031
+        }
+      },
+      "persistence": {
+        "n": 26,
+        "rmse": {
+          "both_base": 17.591496516530928,
+          "both_combined": 18.57901851235399,
+          "both_localized": 17.82191636982756,
+          "persistence": 5.1952292542878835
+        }
+      }
+    },
+    "v": {
+      "targets": 189,
+      "units": "m s-1",
+      "full": {
+        "n": 189,
+        "rmse": {
+          "both_base": 10.061027431262572,
+          "both_combined": 4.375892576907539,
+          "both_localized": 9.87155154936705
+        }
+      },
+      "climate": {
+        "n": 168,
+        "rmse": {
+          "both_base": 9.46692764970474,
+          "both_combined": 4.440221108713305,
+          "both_localized": 9.252445992565054,
+          "climate": 3.083572028637803
+        }
+      },
+      "persistence": {
+        "n": 26,
+        "rmse": {
+          "both_base": 8.82480267767544,
+          "both_combined": 3.737428516524267,
+          "both_localized": 8.270807460443823,
+          "persistence": 3.7005888454976548
+        }
+      }
+    }
+  },
+  "noaa_height_bands_upper_inclusive_m": {
+    "2000": {
+      "u": {
+        "n": 267,
+        "rmse": {
+          "both_base": 10.323604958152186,
+          "both_combined": 9.975340415300625,
+          "both_localized": 10.328131944380413,
+          "climate": 8.452370062764611
+        }
+      },
+      "v": {
+        "n": 267,
+        "rmse": {
+          "both_base": 8.288568796324284,
+          "both_combined": 8.18814287483778,
+          "both_localized": 8.313440170400202,
+          "climate": 7.920380377307273
+        }
+      }
+    },
+    "5000": {
+      "u": {
+        "n": 190,
+        "rmse": {
+          "both_base": 10.899188809661124,
+          "both_combined": 11.36504612927126,
+          "both_localized": 10.881589692449056,
+          "climate": 8.202274045213885
+        }
+      },
+      "v": {
+        "n": 190,
+        "rmse": {
+          "both_base": 9.5895483264072,
+          "both_combined": 8.636841979173022,
+          "both_localized": 9.689624592747828,
+          "climate": 8.316943895150198
+        }
+      }
+    },
+    "10000": {
+      "u": {
+        "n": 428,
+        "rmse": {
+          "both_base": 13.570644044037733,
+          "both_combined": 14.135813941707529,
+          "both_localized": 13.152117563620724,
+          "climate": 10.909688838945682
+        }
+      },
+      "v": {
+        "n": 428,
+        "rmse": {
+          "both_base": 11.24857163701223,
+          "both_combined": 8.736704582480321,
+          "both_localized": 11.15792719872412,
+          "climate": 9.555379515555403
+        }
+      }
+    },
+    "15000": {
+      "u": {
+        "n": 322,
+        "rmse": {
+          "both_base": 16.847042367836476,
+          "both_combined": 16.515478616573695,
+          "both_localized": 16.307051857732915,
+          "climate": 12.413014084071891
+        }
+      },
+      "v": {
+        "n": 322,
+        "rmse": {
+          "both_base": 12.716288328289682,
+          "both_combined": 10.518959697367555,
+          "both_localized": 12.607509149902853,
+          "climate": 11.245630668038396
+        }
+      }
+    },
+    "20000": {
+      "u": {
+        "n": 268,
+        "rmse": {
+          "both_base": 9.359923551975125,
+          "both_combined": 9.05114803234396,
+          "both_localized": 8.893831842517463,
+          "climate": 5.621806141087845
+        }
+      },
+      "v": {
+        "n": 268,
+        "rmse": {
+          "both_base": 7.134371456095788,
+          "both_combined": 5.090845989528551,
+          "both_localized": 6.98338233932351,
+          "climate": 5.1313810075029975
+        }
+      }
+    },
+    "25000": {
+      "u": {
+        "n": 192,
+        "rmse": {
+          "both_base": 13.942183393983367,
+          "both_combined": 12.242975361143937,
+          "both_localized": 13.96160419976164,
+          "climate": 4.185420982224247
+        }
+      },
+      "v": {
+        "n": 192,
+        "rmse": {
+          "both_base": 6.063593747285018,
+          "both_combined": 4.428099407572146,
+          "both_localized": 5.9606016675886835,
+          "climate": 3.290703404614049
+        }
+      }
+    },
+    "gt25": {
+      "u": {
+        "n": 168,
+        "rmse": {
+          "both_base": 18.071283751182325,
+          "both_combined": 15.954472553274611,
+          "both_localized": 18.257421098324873,
+          "climate": 3.697412034014031
+        }
+      },
+      "v": {
+        "n": 168,
+        "rmse": {
+          "both_base": 9.46692764970474,
+          "both_combined": 4.440221108713305,
+          "both_localized": 9.252445992565054,
+          "climate": 3.083572028637803
+        }
+      }
+    }
+  }
+}

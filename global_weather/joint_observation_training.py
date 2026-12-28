@@ -29,7 +29,7 @@ from .observation_training import checkpoint_path, digest, save, sync_directory
 from .observations import utc
 from .pipeline.io import digest as digest_payload
 from .profile_normalization import load_normalization
-from .profile_physics import parse_policy, screen_humidity
+from .profile_physics import parse_policy
 from .profile_training import DEFAULT_CONFIG as PROFILE_DEFAULT_CONFIG, identity, _restore_rng
 from .profile_training_v2 import objective
 from .station_anomaly_model import anomaly_loss
@@ -49,6 +49,7 @@ WIND_PILOT_EPOCH_2 = {
 JOINT_SOURCE_FILES = (
     'grid.py', 'joint_observation_model.py', 'joint_observation_training.py',
     'joint_observation_data.py', 'mesh8_climatology.py', 'observation_data.py',
+    'station_pressure_qc.py', 'station_variable_qc.py', 'providers/ghcnh.py',
     'profile_hydrostatic_model.py', 'profile_model_v2.py', 'profile_physics.py',
     'profile_seasonal_model.py', 'station_climatology.py',
     'analysis/observation_operator.py', 'analysis/batched_profile_operator.py',
@@ -309,16 +310,14 @@ def supported_issues(dataset, split, limit, rollout_hours):
 
 def _batch(model, dataset, issue, limit, rollout_hours, *, do_backward=False, surface_weight=0.5,
            target_limit=None, segment_hours=6, segmented_validation=False):
-    sample_options = {'target_horizon_hours': rollout_hours}
+    report = {}
+    sample_options = {'target_horizon_hours': rollout_hours, 'policy': model.physical_policy, 'report': report}
     if target_limit is not None:
         sample_options['target_limit'] = target_limit
     raw, mask, target, target_mask, inputs, targets = dataset.sample(issue, limit, **sample_options)
     x, m = normalized_history(model, raw, mask, issue)
-    policy = model.physical_policy
-    inputs, _ = screen_humidity(inputs, policy)
     cutoff = utc(issue) + timedelta(hours=rollout_hours)
     targets = [row for row in targets if utc(row['observed_at']) <= cutoff]
-    targets, report = screen_humidity(targets, policy)
     steps = rollout_hours // 3
     target = target[:steps]
     target_mask = target_mask[:steps]
@@ -554,6 +553,8 @@ def _station_climatology(dataset, path, *, allow_fit):
         station = StationClimatology.load(path)
         if station.metadata.get('joint_train_provenance') != provenance:
             raise ValueError('Joint station climatology train provenance differs or is missing.')
+        if station.metadata.get('schema') != StationClimatology.SCHEMA:
+            raise ValueError('Joint training requires station anomaly scales. Use a new experiment.')
         return station
     if not allow_fit:
         raise ValueError('Resume or frozen station climatology is missing.')
@@ -562,6 +563,7 @@ def _station_climatology(dataset, path, *, allow_fit):
     station = StationClimatology.fit(dataset.surface.values[first:stop], dataset.surface.mask[first:stop],
                                     times, np.ones(len(times), dtype=bool))
     station.metadata['joint_train_provenance'] = provenance
+    station.metadata['data_kind'] = dataset.surface.manifest.get('data_kind', 'unknown')
     with tempfile.TemporaryDirectory(prefix='.joint-climatology-', dir=path.parent) as tmp:
         prepared = Path(tmp) / path.name
         station.save(prepared)
@@ -597,6 +599,7 @@ def _load_joint_warm_start(path, expected, device):
 def train(dataset_path, norm_path, output, config, climatology_path=None, static_path=None, warm_start=None):
     config = _config(config)
     dataset = JointObservationDataset(dataset_path)
+    dataset.surface.require_pressure_qc()
     if dataset.horizon_hours != 72:
         raise ValueError('Joint dataset identity currently requires the reviewed 72-hour guarded archive.')
     if config['rollout_hours'] > dataset.horizon_hours:

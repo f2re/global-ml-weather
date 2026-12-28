@@ -1,0 +1,18 @@
+{
+ "task_id":"GS72-TRAIN-20261226","model_id":"joint-physical","purpose":"research",
+ "hypothesis":"Retraining the graph dynamics of measured anomalies, controlling their kinetic energy and penalizing false and missed 30 m/s winds improves the joint 72h forecast.",
+ "parent":"6c408a62d06a2de2adfe9c1929460116dcc8414712b31296cded8308a04d6ce2",
+ "frozen_encoder":"5190c5309f4b82757837ed8069b828e8ebd9ffd1f38bd350606506d63a19bbac",
+ "data":"9754e12890944b95e6fde06fea130a14668242ef622d204b647547eb4132c85b",
+ "training":"2023-2024 GHCNh+IGRA; 2025 validation only. Uniformly spaced supported issue indices; 42h split guards. Frozen station and GraphCast scales.",
+ "windows":{"train":24,"validation":8},"max_inputs":2000,"max_targets":2000,
+ "seed":461,"epochs":8,"lr":0.001,"clip":1.0,"weight_decay":0.01,"segment_steps":4,
+ "variants":{"free":[false,0],"budget":[true,0],"tail":[true,0.2]},
+ "selection":"Minimum held-out 2025 mean of normalized profile Huber plus 0.5 station Huber plus 0.2 extreme penalty. Ties earliest. Compare all fixed variants, primary tail. No selection on replay.",
+ "test":"Previously seen 2026-01-20 06Z both and cold, 02-12 05-14 08-13 00Z both. Common IGRA and GHCNh support. 12h input, 24 x 3h steps, 37 levels.",
+ "controls":["NOAA LTM 1991-2020","persistence","interface","station analysis","base"],
+ "screens":["beat NOAA and interface in all five profiles and upper U/V per issue and pooled","no station regression versus analysis","FAR down 2 percentage points without POD loss per lead vs interface at 30 m/s","peak <=150 m/s, absolute 48-72 peak change <10 m/s, hydro error <0.2 m2/s2"],
+ "budget":{"process_seconds":1800,"total_node_hours":2,"disk_gib":12,"ram_gib":30,"vram_gib":4,"network_download":0},
+ "stop":"hash mismatch, split violation, nonfinite gradients or outputs, resource ceiling; no duplicate runners or overwrites",
+ "scientific_acceptance":false
+}

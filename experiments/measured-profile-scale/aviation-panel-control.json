@@ -1,0 +1,12 @@
+{
+  "task_id": "AV20-P-C",
+  "parent": "aviation-panel.json",
+  "frozen_years": "2005–24 or 2023–24. Normalization by own training period only. All split dates Atlantic UTC 11/23, no overlapping validation/test windows.",
+  "factors": [
+    "long vs short",
+    "with and without nearest causal IGRA 1000/925/850/700 hPa, 1200 km max"
+  ],
+  "draws": "Long eligible station-issues per epoch. Repeated shuffled short data for identical draws. 12 epochs. AdamW .002. No test-based selection.",
+  "selection": "Lowest macro average normalized MSE for real quantities and Brier for binary labels on common validation support, divided by 2023-24 train scales. Ties earlier epoch, simpler variant. Retain all four. Diagnostic only.",
+  "test": "2026 on common valid station-month, training and observation masks. Exact intervals. Pairwise comparison with persistence submask. No claim of deployment."
+}

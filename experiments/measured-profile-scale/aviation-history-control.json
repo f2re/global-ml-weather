@@ -1,0 +1,10 @@
+{
+  "task_id": "AV20U-C",
+  "parent": "aviation-profile-history.json",
+  "hypothesis": "Additional history reduces paired RMSE against 2023-24. Report all 20 differences, no selection on test.",
+  "train": "2023-24 guarded, repeated shuffled passes to match station-issue draws per epoch and optimizer steps to 2005-24",
+  "validation": "2025, independent epoch selection",
+  "test": "2026 common measured pressure cells only",
+  "budget": "within same AV20 resources",
+  "scientific_acceptance": false
+}

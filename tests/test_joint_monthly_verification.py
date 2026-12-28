@@ -109,7 +109,7 @@ def test_forecast_stage_never_samples_targets_and_preserves_preterrain_state(tmp
     class PastOnly:
         surface = SimpleNamespace(latlon=np.array([[1., 2.]]))
         fingerprint = {'data': 'fixed'}
-        def forecast_history(self, when, limit):
+        def forecast_history(self, when, limit, *, policy, report):
             assert when == issue and limit == 2000
             return np.ones((12, 1, 6)), np.ones((12, 1, 6), bool), inputs
         def sample(self, *args): pytest.fail('Forecast called target-bearing sample.')
@@ -181,7 +181,7 @@ def test_two_stages_raw_error_pairs_and_complete_aggregate(tmp_path, monkeypatch
                     manifest={'stations': [{'id': 'known'}]}, mask=np.ones((8760, 1, 6), bool))
         profile = SimpleNamespace(root=profile_root)
         fingerprint = {'source': 'fixed'}
-        def forecast_history(self, when, limit):
+        def forecast_history(self, when, limit, *, policy, report):
             return np.full((12, 1, 6), 279.), np.ones((12, 1, 6), bool), [old]
         def sample(self, *args): pytest.fail('Forecast opened target-bearing sample.')
         def verify(self): pass

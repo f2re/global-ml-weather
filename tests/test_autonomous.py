@@ -323,7 +323,7 @@ def test_autonomous_chain_contract_with_injected_synthetic_providers(tmp_path,mo
         rows=[]
         for sample in planned['samples']:
             issue=utc(sample['issue_time']);observed=issue-timedelta(hours=2)
-            rows.append({'observation_id':'test/'+sample['id'],'source':'station','variable':'t2m',
+            rows.append({'observation_id':f'GHCNh/TEST0000000/{observed.isoformat()}/t2m','source':'station','variable':'t2m',
                 'value':280.,'units':'K','latitude':0.,'longitude':0.,'observed_at':observed.isoformat(),
                 'available_at':(observed+timedelta(hours=1)).isoformat(),'valid':True,'revision':0})
         return rows,{'test_fixture':True}
@@ -358,3 +358,15 @@ def test_autonomous_chain_contract_with_injected_synthetic_providers(tmp_path,mo
     count=len(calls);second=execute(request,root)
     assert second==first and len(calls)==count
     assert 'test-credential-never-persisted' not in ''.join(p.read_text() for p in root.rglob('*.json'))
+
+    state = json.loads((root / 'stages.json').read_text())
+    station_qc = state['stages']['ghcnh']['result'].pop('station_qc')
+    assert station_qc['counts']['checked_t2m'] == len(planned['samples'])
+    atomic_json(root / 'stages.json', state)
+    with pytest.raises(ValueError, match='Контроль станции GHCNh'):
+        execute(request, root)
+    state['stages']['ghcnh']['result']['station_qc'] = station_qc
+    state['stages']['ghcnh']['result'].pop('pressure_qc')
+    atomic_json(root / 'stages.json', state)
+    with pytest.raises(ValueError, match='Контроль давления GHCNh'):
+        execute(request, root)

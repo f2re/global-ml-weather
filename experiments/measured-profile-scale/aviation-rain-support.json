@@ -1,0 +1,12 @@
+{
+  "task_id": "AV20-P-R",
+  "parent": "aviation-panel-control.json",
+  "purpose": "research",
+  "scope": "Post-hoc after observing AV20-P failures. Never supersede original test or claim blind acceptance.",
+  "hypothesis": "Station-years reporting only positive hourly totals bias uncensored all-hour rainfall norms and forecasts.",
+  "policy": "Quarantine hourly precipitation and derived wet flag for training station-years with observed positive but zero measured dry hours after guards. Preserve raw files. Never impute dry hours or clip large rain.",
+  "train": "Both histories and both input variants unchanged except support. Same 98828 draws per epoch and 12 epochs. Refit norms and weights. Select epoch on 2025 only.",
+  "evaluation": "Keep 2025-26 labels fixed. Compare old and new on intersection of all eight forecasts. No new selection using test.",
+  "limits": {"gpu":1,"vram_gib":3.5,"ram_gib":32,"disk_gib":1,"wall_seconds":1800,"network":false},
+  "scientific_acceptance": false
+}

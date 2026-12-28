@@ -1,0 +1,28 @@
+{
+  "task_id": "AV20-P",
+  "purpose": "research",
+  "operator": "Authorized NOAA GHCNh 2005–2022, maximum 25 GiB traffic, 8 GiB disk, streaming at remote host",
+  "scope": "Matched longitudinal panel. 12 sites chosen by 2023-24 native coverage, locations and IGRA ID matches. No inference to all 241 sites.",
+  "source": "e67ddb728850bf2f418f3111eaadbb986994e1087ec1ca46ac86d5ad2fa4f27d",
+  "cache": "Reuse AV20 requests.jsonl. 24 GiB max payload reservations incl. probe; 5 GiB gzip max. No network in training.",
+  "hypothesis": "A 20 year station plus IGRA history improves over 2 years at matched locations and steps",
+  "train": "2005-24 or 2023-24 12h history, 42h guard at annual boundaries",
+  "validation": "2025",
+  "test": "2026 retrospective only, named station panel, sparse common masks",
+  "baseline": [
+    "persistence",
+    "monthly station means",
+    "short fit"
+  ],
+  "resources": {
+    "gpu_type": "RTX 4090",
+    "gpu_count": 1,
+    "vram_gib": 3.5,
+    "ram_gib": 32,
+    "gpu_hours_limit": 1,
+    "wall_seconds_limit": 7200
+  },
+  "seed": 20261220,
+  "epochs": 12,
+  "scientific_acceptance": false
+}

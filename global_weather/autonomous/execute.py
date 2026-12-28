@@ -112,6 +112,8 @@ def write_observations(path, records):
 
 
 def execute(plan_path, root, *, cds_key=None, cancelled=None):
+    from .. import station_variable_qc
+    from ..station_pressure_qc import POLICY, PressureQuarantine
     from ..providers.ghcnh import read_records, fetch_station, station_index, BASE
     from ..providers.http import download
     from ..providers.era5 import requests_for, retrieve
@@ -159,6 +161,10 @@ def execute(plan_path, root, *, cds_key=None, cancelled=None):
             database=out/"observations.sqlite"
             with sqlite3.connect(database) as db:
                 db.execute('CREATE TABLE observations (id TEXT PRIMARY KEY, observed TEXT, available TEXT, record TEXT)')
+                boundaries = tuple(min(utc(s['issue_time']) for s in plan['samples'] if s['split'] == split)
+                                   - timedelta(hours=12) for split in ('validation', 'test'))
+                quarantine = PressureQuarantine(db, boundaries)
+                station_qc = station_variable_qc.StationQuarantine(db, boundaries)
                 for station in candidates:
                     rows=[];station_receipts=[]
                     stages.progress('ghcnh',station=station,accepted_stations=len(accepted))
@@ -167,24 +173,40 @@ def execute(plan_path, root, *, cds_key=None, cancelled=None):
                             path,receipt=fetch_station(station,year,cache/'ghcnh',network=experiment.network,
                                         max_bytes=min(100_000_000,remaining(cache/'ghcnh'/f"GHCNh_{station}_{year}.psv")),cancelled=stages.cancelled)
                             records,quality=read_records(path,acquired_at=receipt['acquired_at'],
-                                latency_minutes=experiment.latency_minutes,start=start.isoformat(),end=end.isoformat())
+                                latency_minutes=experiment.latency_minutes,start=start.isoformat(),end=end.isoformat(),
+                                retain_pressure_outliers=True)
                             rows.extend(records);station_receipts.append(dict(station=station,year=year,**receipt,quality=quality))
                         if not rows:raise ValueError('Нет пригодных данных выбранного периода.')
                     except ValueError as exc:
                         failures.append({'station':station,'reason':str(exc)})
                         if chosen:raise
                         continue
-                    accepted.append(station);receipts.extend(station_receipts)
+                    receipts.extend(station_receipts)
+                    rejected = quarantine.screen(rows) | station_qc.screen(rows)
+                    if len(rejected) == len(rows):
+                        reason = 'После контроля станции нет пригодных данных станции.'
+                        if chosen:
+                            raise ValueError(reason)
+                        failures.append({'station':station, 'reason':reason})
+                        continue
+                    accepted.append(station)
                     for row in rows:
+                        if row['observation_id'] in rejected:
+                            continue
                         db.execute('INSERT INTO observations VALUES (?,?,?,?)',(row['observation_id'],row['observed_at'],row['available_at'],json.dumps(row,ensure_ascii=False,allow_nan=False)))
                     if not chosen and len(accepted)>=experiment.station_count:break
                 if len(accepted)<(len(chosen) or experiment.station_count):raise ValueError('Недостаточно пригодных станций выбранного периода. Измените их число или задайте список.')
+                pressure_qc = quarantine.report()
                 db.execute('CREATE INDEX times ON observations(observed,available)')
                 count=db.execute('SELECT count(*) FROM observations').fetchone()[0]
-            result={'stations':accepted,'records':count,'requested_station_count':len(chosen) or experiment.station_count,
+            result={'stations':accepted,'pressure_qc':pressure_qc,'station_qc':station_qc.report(),'records':count,'requested_station_count':len(chosen) or experiment.station_count,
                     'failures':failures,'sources':receipts,'historical_availability_known':False}
             atomic_json(out/'receipt.json',result);return result
         station_dir,station_report=stages.run('ghcnh',acquire_stations)
+        if station_report.get('pressure_qc', {}).get('policy') != POLICY:
+            raise ValueError('Контроль давления GHCNh изменился. Создайте новый каталог эксперимента.')
+        if station_report.get('station_qc', {}).get('policy') != station_variable_qc.POLICY:
+            raise ValueError('Контроль станции GHCNh изменился. Создайте новый каталог эксперимента.')
         def acquire_era5(out):
             files={'pressure':[],'surface':[],'static':[]};receipts=[]
             queries=requests_for(plan)

@@ -213,6 +213,7 @@ def train(
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     dataset = ObservationDataset(dataset_path)
+    dataset.require_pressure_qc()
 
     horizon_hours = int(cfg.get('horizon_hours', 72))
     lead_step = int(cfg.get('lead_step_hours', 3))

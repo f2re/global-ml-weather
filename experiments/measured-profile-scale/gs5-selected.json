@@ -1,0 +1,63 @@
+{
+  "plan": "487fd4ae6248f24a4f24b314739ea05478cad33941753ff8651c96944717852e",
+  "commit": "5dce89d581eda236c1b8eeedee9a847b94c93ea1",
+  "cache": "dc0670e18c351b6337dd8797f50800290daf4a9f46b7577843f3a905638e3cf6",
+  "primary": "hard_stratified",
+  "weights": "458a7a1779e858c5a183c3da3cc28dab60505e22b50c64719b2623f27cc1647b",
+  "folds": [
+    {
+      "window": "2023H2",
+      "train": 148227,
+      "evaluation": 146101,
+      "unweighted": 0.0762070194871959,
+      "hard": 0.07605824820203144
+    },
+    {
+      "window": "2024H1",
+      "train": 294328,
+      "evaluation": 158350,
+      "unweighted": 0.05763439460381486,
+      "hard": 0.057779988968454404
+    },
+    {
+      "window": "2024H2",
+      "train": 452678,
+      "evaluation": 146336,
+      "unweighted": 0.07078574886974313,
+      "hard": 0.07080603115236064
+    }
+  ],
+  "validation": {
+    "unweighted_global": {
+      "brier": 0.05312012314863462,
+      "raw_brier": 0.05342202615012057,
+      "selected": [
+        "3",
+        "39"
+      ]
+    },
+    "hard_global": {
+      "brier": 0.05322704447783654,
+      "raw_brier": 0.05354084071987927,
+      "selected": [
+        "3",
+        "9",
+        "33",
+        "39"
+      ]
+    },
+    "hard_stratified": {
+      "brier": 0.05254290610526855,
+      "raw_brier": 0.05354084071987927,
+      "selected": [
+        "3",
+        "9",
+        "39",
+        "51",
+        "69"
+      ]
+    }
+  },
+  "seconds": 22.740027636755258,
+  "test_opened": false
+}

@@ -1,0 +1,11 @@
+{
+  "task_id": "AV20-W",
+  "parent": "aviation20.json",
+  "purpose": "research",
+  "scope": "Frozen direct-10 on the single previously diagnosed WP cycle. No optimization or model selection.",
+  "hypothesis": "Pressure alone drives station-induced growth. Compare only pressure and no pressure against all or no stations, with fixed IGRA.",
+  "design": "Full factorial for T/Td, U/V, Ps/MSLP plus single Ps and single MSLP. Same masks and latencies. Seal all forecasts before scoring.",
+  "metrics": ["peak speed at +72 h", "paired profile U, V RMSE", "paired station errors"],
+  "limits": {"gpu": 1, "vram_gib": 3.5, "ram_gib": 32, "disk_gib": 1, "seconds": 360, "network": false},
+  "scientific_acceptance": false
+}

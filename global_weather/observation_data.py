@@ -13,6 +13,8 @@ import numpy as np
 from .pipeline.dataset import utc
 from .pipeline.io import atomic_json, digest, read_json, sha256
 from .providers.ghcnh import read_records, qc_good
+from . import station_variable_qc
+from .station_pressure_qc import POLICY, export_quarantine, screen_database
 
 VARIABLES = ('t2m', 'td2m', 'u10', 'v10', 'surface_pressure', 'mslp')
 NATIVE_VARIABLES = ('station_temperature', 'station_dew_point', 'station_eastward_wind',
@@ -80,7 +82,8 @@ def _records(path, start=START, end=END):
         if receipt.get('sha256') != sha256(path):
             raise ValueError('GHCNh source hash mismatch.')
         records, _ = read_records(path, acquired_at=receipt['acquired_at'],
-                                  latency_minutes=60, start=start.isoformat(), end=end.isoformat())
+                                  latency_minutes=60, start=start.isoformat(), end=end.isoformat(),
+                                  retain_pressure_outliers=True)
         yield from records
     elif path.suffix == '.sqlite':
         with sqlite3.connect(path.resolve().as_uri()+'?mode=ro', uri=True) as connection:
@@ -111,7 +114,7 @@ def _checked(record, start=START, hours=HOURS):
            q.get('Measurement_Code', '').strip() in {'E','D','I'} for q in quality.values()):
         return None
     identity = record.get('observation_id', '').split('/')
-    if len(identity) != 4 or identity[0] != 'GHCNh':
+    if len(identity) != 4 or identity[0] != 'GHCNh' or not identity[1] or identity[3] != variable:
         raise ValueError('Unknown native observation identity.')
     observed, available = utc(record['observed_at']), utc(record['available_at'])
     if available < observed:
@@ -127,7 +130,7 @@ def _checked(record, start=START, hours=HOURS):
     return identity[1], hour, v, available, observed
 
 
-def _unique(cache, database, *, train_only=False, retained=None, start=START, train_end=TRAIN_END, end=END, hours=HOURS):
+def _unique(cache, database, *, train_only=False, retained=None, start=START, train_end=TRAIN_END, val_end=VAL_END, end=END, hours=HOURS):
     sources=[]
     all_paths = _sources(cache)
     with sqlite3.connect(database) as db:
@@ -175,7 +178,10 @@ def _unique(cache, database, *, train_only=False, retained=None, start=START, tr
             if sha256(path) != before:
                 raise ValueError('Observation source changed during preparation.')
             sources.append({'path':str(path.resolve()),'sha256':before,'role':'observations'})
-    return sources
+        boundaries = (train_end, val_end)
+        qc = screen_database(db, boundaries)
+        station_qc = station_variable_qc.screen_database(db, boundaries)
+    return sources, qc, station_qc
 
 
 def admit(cache, output, *, station_limit=1024, minimum_coverage=.05, campaign='legacy_2021_2022'):
@@ -187,8 +193,18 @@ def admit(cache, output, *, station_limit=1024, minimum_coverage=.05, campaign='
     stats={}; geometry={}
     with tempfile.TemporaryDirectory(prefix='station-admission-',dir=Path(output).parent) as temp:
         database=Path(temp)/'unique.sqlite'
-        sources=_unique(cache,database,train_only=True, start=start, train_end=train_end, end=end, hours=hours)
+        sources, qc, station_qc=_unique(cache,database,train_only=True, start=start, train_end=train_end, val_end=val_end, end=end, hours=hours)
         with sqlite3.connect(database) as db:
+            journal = Path(temp) / 'pressure.ndjson'
+            export_quarantine(db, journal)
+            qc['journal_sha256'] = sha256(journal)
+            qc['journal'] = f"{Path(output).name}.{qc['journal_sha256']}.ndjson"
+            journal.replace(Path(output).parent / qc['journal'])
+            journal = Path(temp) / 'station.ndjson'
+            station_variable_qc.export_quarantine(db, journal)
+            station_qc['journal_sha256'] = sha256(journal)
+            station_qc['journal'] = f"{Path(output).name}.station.{station_qc['journal_sha256']}.ndjson"
+            journal.replace(Path(output).parent / station_qc['journal'])
             for (text,) in db.execute('SELECT record FROM observations'):
                 record=json.loads(text); station,hour,v,_,_=_checked(record, start=start, hours=hours)
                 stats.setdefault(station,[set() for _ in VARIABLES])[v].add(hour)
@@ -209,7 +225,7 @@ def admit(cache, output, *, station_limit=1024, minimum_coverage=.05, campaign='
     if not accepted:
         raise ValueError('No stations pass train-only admission.')
     report={'schema':'native-station-admission-1','stations':accepted,'rejected':rejected,
-            'minimum_coverage':minimum_coverage,'period':[start.isoformat(),train_end.isoformat()],
+            'station_qc':station_qc,'pressure_qc':qc,'minimum_coverage':minimum_coverage,'period':[start.isoformat(),train_end.isoformat()],
             'campaign': campaign,
             'selection':'any_native_variable_hourly_coverage_train_only_then_station_id',
             'sources':sources,'variables':list(NATIVE_VARIABLES)}
@@ -222,11 +238,13 @@ def _prepare(cache, admission_path, output, campaign='legacy_2021_2022'):
     admission=read_json(admission_path); stations=admission['stations']
     if admission.get('schema')!='native-station-admission-1' or not 1<=len(stations)<=1024:
         raise ValueError('Invalid frozen station admission.')
+    if admission.get('pressure_qc', {}).get('policy') != POLICY or admission.get('campaign') != campaign:
+        raise ValueError('Station admission needs matching pressure QC and campaign.')
     indices={station['id']:i for i,station in enumerate(stations)}
     if len(indices)!=len(stations):
         raise ValueError('Duplicate station IDs.')
     start, train_end, val_end, end, hours = campaign_bounds(campaign)
-    sources=_unique(cache,output/'observations.sqlite',retained=set(indices), start=start, train_end=train_end, end=end, hours=hours)
+    sources, qc, station_qc=_unique(cache,output/'observations.sqlite',retained=set(indices), start=start, train_end=train_end, val_end=val_end, end=end, hours=hours)
     for source in admission.get('sources', []):
         if sha256(source['path'])!=source['sha256']:
             raise ValueError('Admission train data changed.')
@@ -279,7 +297,7 @@ def _prepare(cache, admission_path, output, campaign='legacy_2021_2022'):
               'source_roles':{'input':'GHCNh','target':'GHCNh','norm':'train_GHCNh','static':None,'external_verification':'ERA5_separate_frozen_model_only'},
               'availability':'assumed_archive_latency_not_historical_receipt',
               'global_profile_acceptance':'BLOCKED_no_vertical_targets_and_unknown_instrument_heights',
-              'sources':sources,'admission_sha256':sha256(admission_path),
+              'station_qc':station_qc,'pressure_qc':qc,'sources':sources,'admission_sha256':sha256(admission_path),
               'norm_sha256':sha256(output/'norm.json'),'hourly_sha256':sha256(output/'hourly.npz'),
               'records_sha256':sha256(output/'observations.sqlite')}
     atomic_json(output/'dataset.json',manifest)
@@ -290,8 +308,31 @@ def prepare(cache, admission_path, output, campaign='legacy_2021_2022'):
     """Publish complete data atomically; reuse only unchanged frozen artifacts."""
     import tempfile
     output=Path(output)
+    admission_path = Path(admission_path)
+    admission = read_json(admission_path)
+    station_qc = admission.get('station_qc', {})
+    checksum = station_qc.get('journal_sha256', '')
+    if (station_qc.get('policy') != station_variable_qc.POLICY or len(checksum) != 64 or
+            any(c not in '0123456789abcdef' for c in checksum) or
+            station_qc.get('journal') != f"{admission_path.name}.station.{checksum}.ndjson"):
+        raise ValueError('Invalid station QC admission. Run station admission in a new directory.')
+    journal = admission_path.parent / station_qc['journal']
+    if journal.is_symlink() or not journal.is_file() or sha256(journal) != checksum:
+        raise ValueError('Changed station quarantine journal.')
+    qc = admission.get('pressure_qc', {})
+    checksum = qc.get('journal_sha256', '')
+    if (qc.get('policy') != POLICY or len(checksum) != 64 or
+            any(c not in '0123456789abcdef' for c in checksum) or
+            qc.get('journal') != f"{admission_path.name}.{checksum}.ndjson"):
+        raise ValueError('Invalid pressure QC admission. Run station admission in a new directory.')
+    journal = admission_path.parent / qc['journal']
+    if journal.is_symlink() or not journal.is_file() or sha256(journal) != checksum:
+        raise ValueError('Changed pressure quarantine journal.')
     if output.exists():
         dataset=ObservationDataset(output)
+        dataset.require_pressure_qc()
+        if dataset.manifest.get('pressure_qc', {}).get('policy') != POLICY or dataset.campaign != campaign:
+            raise ValueError('Frozen pressure QC or campaign differs. Use a new dataset ID.')
         if dataset.manifest['admission_sha256']!=sha256(admission_path):
             raise ValueError('Frozen admission changed; use a new dataset ID.')
         for source in dataset.manifest['sources']:
@@ -356,6 +397,26 @@ class ObservationDataset:
                 raise ValueError('Observation windows cross the frozen chronological split.')
             seen.add(issue)
         self.latlon=np.asarray([[s['latitude'],s['longitude']] for s in self.manifest['stations']],dtype=np.float32)
+
+    def require_pressure_qc(self):
+        """Keep older archives readable for audits, outside new training runs."""
+        qc = self.manifest.get('pressure_qc', {})
+        if qc.get('policy') != POLICY:
+            raise ValueError('Training requires a new dataset with matching pressure QC.')
+        station_qc = self.manifest.get('station_qc', {})
+        if (station_qc.get('policy') != station_variable_qc.POLICY
+                or self.manifest.get('storage_role') == 'replay_hourly'):
+            raise ValueError('Training requires screened station development data.')
+        counts = qc['counts']
+        expected = sum(counts.get('quarantined_' + variable, 0) for variable in VARIABLES[4:])
+        path = (self.root / 'observations.sqlite').resolve()
+        with sqlite3.connect(path.as_uri() + '?mode=ro', uri=True) as db:
+            actual = db.execute('SELECT count(*) FROM pressure_quarantine').fetchone()[0]
+            station_count = db.execute('SELECT count(*) FROM station_quarantine').fetchone()[0]
+        if station_count != sum(station_qc['counts'].get('quarantined_' + var, 0) for var in VARIABLES[:4]):
+            raise ValueError('Station quarantine count differs from dataset manifest.')
+        if actual != expected:
+            raise ValueError('Pressure quarantine count differs from dataset manifest.')
 
     def subset(self,split):
         return [i for i,row in enumerate(self.samples) if row['split']==split]

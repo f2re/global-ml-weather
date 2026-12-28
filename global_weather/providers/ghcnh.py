@@ -59,7 +59,7 @@ def qc_good(code, source):
     return False  # Unknown and compound flags must not pass by substring matching.
 
 
-def read_records(path, *, acquired_at, latency_minutes, start=None, end=None):
+def read_records(path, *, acquired_at, latency_minutes, start=None, end=None, retain_pressure_outliers=False):
     if type(latency_minutes) is not int or not 0 <= latency_minutes <= 720:
         raise ValueError("Предполагаемая задержка должна быть в пределах 0–720 минут.")
     acquired = utc(acquired_at)
@@ -100,7 +100,8 @@ def read_records(path, *, acquired_at, latency_minutes, start=None, end=None):
                         counts["estimated_rejected"]+=1;continue
                     if name in ("temperature","dew_point_temperature") and not -100 <= value <= 65:
                         raise ValueError()
-                    if name in ("station_level_pressure","sea_level_pressure") and not 100 <= value <= 1200:
+                    if (name in ("station_level_pressure", "sea_level_pressure")
+                            and not retain_pressure_outliers and not 100 <= value <= 1200):
                         raise ValueError()
                     if name=="wind_speed" and not 0<=value<=150 or name=="wind_direction" and not 0<=value<=360:
                         raise ValueError()

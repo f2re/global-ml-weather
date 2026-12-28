@@ -1,0 +1,11 @@
+{
+  "task_id": "AV20-T",
+  "reason": "Follow-up after inspecting retrospective AV20 failures. Not independent acceptance.",
+  "selection": "2709b8fa77de0d45a88459b4d22ca8273054cefa704fdf0bb5846e41a3a09ae7",
+  "issued": "8b325f7638e38fe319e2f6bd05066b50df78a5aff29a7c524aabbc97ca592115",
+  "hypothesis": "A validation CSI cutoff improves observed event CSI relative to 0.5.",
+  "channels": ["visibility_lt_1000m", "ceiling_lt_300m", "wet_1h"],
+  "validation": "2025 only, max CSI per 1-6h and 9-72h window, ties prefer higher threshold. No split ties.",
+  "test": "previous 23 issues only once after fixed thresholds, all results retained",
+  "scientific_acceptance": false
+}

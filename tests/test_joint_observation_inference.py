@@ -64,7 +64,7 @@ def test_issue_bundle_binds_grib_inputs_and_prevents_overwrite(tmp_path, monkeyp
     class PastOnly:
         surface = SimpleNamespace(latlon=np.array([[45., 0.]]))
         fingerprint = {'input_sha256': 'a'*64}
-        def forecast_history(self, when, limit):
+        def forecast_history(self, when, limit, *, policy, report):
             assert when == issue
             return values, mask, profiles
         def sample(self, *args):

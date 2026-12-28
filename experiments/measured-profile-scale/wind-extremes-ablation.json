@@ -1,0 +1,14 @@
+{
+  "experiment_id":"joint-frozen-trunk-wind-events-v1",
+  "before_optimization":true,
+  "arms": {
+    "wind":"WindHead over damped output. MSE of ENU scalars in GraphCast scales with tripled weight at pressure <5000 Pa, averaged over components.",
+    "local":"Station-local encoder, unweighted standardized point MSE",
+    "tail":"Same initialization with weight 4 on measured T or wind tail, otherwise 1",
+    "events":"Same weighted point loss plus unweighted BCE over eligible observations"
+  },
+  "selection":"Minimum respective 2025 validation objective, first minimum. Compare best and final. Set alarm cutoffs separately by maximum validation CSI with first maximum. Compare only to baselines on matched support.",
+  "controls":"At inference switch stencil, damping, wind readout, local features, tail weighting, event loss and probabilistic decision separately. Wind and station readouts are independent given the same base trajectory.",
+  "test_use":"Retrospective diagnosis only. No retuning against these three issues.",
+  "status":"registered"
+}

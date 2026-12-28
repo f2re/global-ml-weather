@@ -25,7 +25,7 @@ def cache(tmp_path):
     root=tmp_path/'cache';root.mkdir();records=[]
     for hour in range(100):
         for variable in range(6):
-            records.append(row(START+timedelta(hours=hour),variable,value=280.+hour+variable))
+            records.append(row(START+timedelta(hours=hour),variable,value=(280+hour/4,270+hour/4,hour/10,-hour/10,100000+hour,100100+hour)[variable]))
     # Extreme holdout values and a future-only station cannot affect admission/norms.
     records.append(row(TRAIN_END+timedelta(hours=1),value=1e7))
     records.append(row(TRAIN_END+timedelta(hours=2),station='USW00000002'))
@@ -40,14 +40,14 @@ def test_train_only_admission_and_norms_with_causal_inputs(tmp_path):
     manifest=prepare([root],admission,tmp_path/'dataset')
     assert prepare([root],admission,tmp_path/'dataset')==manifest
     ds=ObservationDataset(tmp_path/'dataset')
-    assert ds.mean[0]==pytest.approx(329.5)
+    assert ds.mean[0]==pytest.approx(292.375)
     assert manifest['source_roles']['static'] is None
     assert manifest['global_profile_acceptance'].startswith('BLOCKED')
     sample=ds.sample(ds.subset('train')[0])
     assert sample['input'].shape==(12,1,6) and sample['target'].shape==(24,1,6)
     assert not sample['input_mask'][-1].any()  # Hour-24 records arrive at hour 25.
     assert sample['input_mask'][:-1].all()
-    assert sample['target'][0,0,0]==307.  # Real fixture measurement at +3 h.
+    assert sample['target'][0,0,0]==286.75  # Real fixture measurement at +3 h.
     assert np.isfinite(sample['normalized_input']).all()
     assert sample['normalized_input'][-1].tolist()==[[0.]*6]
     train_last=ds.samples[ds.subset('train')[-1]]['hour']

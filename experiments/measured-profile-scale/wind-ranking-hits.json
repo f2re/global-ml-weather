@@ -1,0 +1,67 @@
+{
+  "schema": "global-weather-experiment-1",
+  "task_id": "WP-H-20261220",
+  "experiment_id": "wind-rank-alerts-only",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "git_sha": "f4c4ff52f35bf54e7768c734fb8a5ea68ac5ed0c",
+  "mandate_revision": "f4c4ff52f35bf54e7768c734fb8a5ea68ac5ed0c",
+  "config_sha256": "965e0a158cf4d8d3218baf4273afc7401271573ab2566e6b0b7697d314173531",
+  "normalization_sha256": "1dbc3ae9513ceb4e2a6e56660a5876ff0dc76b53d5013009c6f430a4478fc4d8",
+  "checkpoint_sha256": "4c44a333909af334b814056cf0c6d277d66868fb4bb981ea09f683bf6a4664a1",
+  "data_manifest_sha256": "817122a66689f1418caa62034db8ca781a9b76f3b06ff638a537fd57e8dc7d28",
+  "stage": "c2d23d16db7115213e3da338fd173081a498e2d076db96892d3ffde2cbbb211e",
+  "issued": "505b021f9d5c5622b672859d016c1f8f5a8965f45e64833bab5fd9ec45bbc655",
+  "hypothesis": "Excluding below-cutoff examples from pairwise loss avoids proxy inversion and reaches both goals across leads. Secondary experiment fixed before inspecting WP test results.",
+  "falsifying_observation": "Either raw ranking requirement fails at any lead against WG. Never replace failed leads.",
+  "baseline": [
+    "frozen WG",
+    "matched pointwise training",
+    "persistence",
+    "train station-month frequency"
+  ],
+  "data_sources": [
+    "same WF GHCNh QC 241 stations and lower IGRA",
+    "direct-10 joint-physical frozen inputs and normalization"
+  ],
+  "splits": {
+    "train": "same WF 1448 2023-24 issues",
+    "validation": "same 32 WF 2025 issues",
+    "test": "retrospective only, primary WF fresh 23 dates, repeat remaining 66 in four cohorts",
+    "guard": [
+      42,
+      42
+    ]
+  },
+  "fit": "WF ABC with matched initialization, AdamW .002 clip 2. Frozen WR scores, other training year within lead gives cutoff at 65 percent recall. Same lead and year matched only hits vs false alarms above cutoff within 0.6 logit of cutoff. 768 pairs/step, equal lead weights. Add 0.035 times softplus(negative-positive) to pointwise. Select validation minimum FAR at WG hits or higher, maximize passing leads then worst gain then mean gain then lower Brier then earlier epoch.",
+  "epochs": 12,
+  "batch": 16384,
+  "seed": 20261220,
+  "fields": "2026-01-20T06:00:00Z 12 h history GHCNh 60 min IGRA 120 min; direct-10, 2000 scalars maximum, Mesh-4 analysis and 24 forecasts. Seal before station and IGRA diagnostics.",
+  "thresholds": {
+    "extreme_event_metrics": [
+      "WG FAR minus rank FAR >=0.02 and no loss of hits for all 24 leads individually on identical masks, undefined fails"
+    ],
+    "uncertainty": "10000 paired issue resamples, 48 Bonferroni contrasts per cohort, seed 20261207"
+  },
+  "resources": {
+    "gpu_type": "RTX 4090",
+    "gpu_count": 1,
+    "vram_gib": 3.5,
+    "ram_gib": 32,
+    "disk_gib": 8,
+    "gpu_hours_limit": 0.5,
+    "wall_seconds_limit": 1800,
+    "network_authorized": false
+  },
+  "stop_conditions": [
+    "nonfinite loss or gradient",
+    "changed inputs or support",
+    "budget expiry",
+    "empty pair strata"
+  ],
+  "status": "registered",
+  "scientific_acceptance": false,
+  "base_selection": "a66337ad0a5b8e032b38ad990d221c2037ac72465cec0ab0a8a79919a15fee4c",
+  "parent_plan": "26f7a02a65cd3f9194e15e33f5e6f8d9962c63f6b28616b24ebe0b26f5458e36"
+}

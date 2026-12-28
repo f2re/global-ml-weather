@@ -1,0 +1,96 @@
+{
+  "schema": "global-weather-experiment-1",
+  "task_id": "AV20-20261220",
+  "experiment_id": "aviation-observation-forecast",
+  "git_sha": "249c1c0f3af3c87e6f7ab86d6c6446b53d6f8e19",
+  "mandate_revision": "249c1c0f3af3c87e6f7ab86d6c6446b53d6f8e19",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "roles": [
+    "coordinator",
+    "data-steward",
+    "model-engineer",
+    "executor",
+    "verification"
+  ],
+  "hypothesis": "A dedicated station decoder that includes measured ceiling, visibility and weather history improves normalized validation loss beyond the six-variable reference. Lower-air IGRA adds information.",
+  "falsifying_observation": "No lower 2025 loss on matched support. No test-based replacement. For global assimilation compare all, surface, upper, neither on WP once, diagnostic only.",
+  "baseline": [
+    "station-month train norm",
+    "last measurement",
+    "same six native inputs",
+    "frozen direct-10"
+  ],
+  "data_sources": [
+    "NOAA GHCNh frozen 241 stations",
+    "NOAA IGRA lower-air WF observations",
+    "WP frozen forecast and inputs"
+  ],
+  "stage": "c2d23d16db7115213e3da338fd173081a498e2d076db96892d3ffde2cbbb211e",
+  "surface": "a3887bb5ff101aef56372196f89a423721260c332d8a57167ff478dac85c2d72",
+  "test_surface": "667f2989ca26ef0150167ec4edc044d4c5ed21df4e71e6678261723f4ce6cee7",
+  "wp": "f264c032def5a80bb9fad455a3ef8f0693dc09091e72c02e5586fdb2f8e7d2b5",
+  "splits": {
+    "train": "2023-24 WF 1448 issues. Separate archive objective 2005-24, never silently mix runs.",
+    "validation": "2025 WF 32",
+    "test": "2026 WF fresh 23 retrospective. WP assimilation 2026-01-20T06Z.",
+    "guard": [
+      42,
+      42
+    ]
+  },
+  "epochs": 12,
+  "seed": 20261220,
+  "leads": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72
+  ],
+  "thresholds": {
+    "selection": "Lowest mean of per-channel masked validation MSE of normalized anomalies or event Brier; ties earlier epoch then simpler. No unobserved targets. Diagnostics FAR and POD at 0.5, events visibility <1000m, ceiling <300m, 1h precipitation >0. Only issue events with both classes in training.",
+    "scientific": "No new operational acceptance. Retain WG gate and independent prospective, pressure P1 and hazard validation requirements."
+  },
+  "resources": {
+    "gpu_type": "RTX 4090",
+    "gpu_count": 1,
+    "vram_gib": 3.5,
+    "ram_gib": 32,
+    "disk_gib": 8,
+    "gpu_hours_limit": 2,
+    "wall_seconds_limit": 7200,
+    "network_authorized": false
+  },
+  "stop_conditions": [
+    "inputs or SHA mismatch",
+    "nonfinite values or gradients",
+    "budget expiry",
+    "lack of training support for all products"
+  ],
+  "status": "registered",
+  "scientific_acceptance": false
+}

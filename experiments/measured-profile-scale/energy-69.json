@@ -1,0 +1,15 @@
+{
+  "task_id":"GS72-ENERGY-20261225","model_id":"joint-physical","purpose":"reproduce",
+  "parent":"e3c5c9ebd5b202914103e9d634d4b3942d02d57efe443d43ec6a921b3c27519d",
+  "checkpoint":"5190c5309f4b82757837ed8069b828e8ebd9ffd1f38bd350606506d63a19bbac",
+  "archive":"2026-01-20T06Z cold and both, 2026-02-12/05-14/08-13T00Z both. All previously inspected. 12h input. 25 frames. No fitting on these issues.",
+  "hypotheses":[
+    "Cell 877 at 1 hPa accelerates from work of prior pressure perturbations. Separate initial background, carried and current work, dissipation and decoder.",
+    "Divergent kinetic energy dissipation removes the spike without changing inertial rotation. Compare original 96 substeps and controlled 96.",
+    "A separate frozen surface readout restores all six native forecasts. Evaluate a second causal anomaly readout.",
+    "IGRA innovations against the allowed monthly NOAA context reduce RMSE. Evaluate a separate anomaly product and hydrostatic projection. Keep model output outside coverage. Compare same operator and report nominal NOAA separately."
+  ],
+  "screens":["no speed over 150 m/s on any frame","absolute peak change 48 to 72 below 10 m/s","layer defect <0.2 m2/s2","energy work closure 1e-5 J/kg","surface non-regression per variable","paired RMSE below NOAA in U,V,T,q,Phi and upper U,V, by issue and pooled"],
+  "limits":{"process_seconds":1800,"disk_GiB":6,"RAM_GiB":24,"VRAM_GiB":4,"network_download_bytes":0},
+  "training":false,"selection":false,"operational":false,"scientific_acceptance":false
+}

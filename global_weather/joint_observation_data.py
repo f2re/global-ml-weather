@@ -31,6 +31,7 @@ from .observation_data import (
 from .observation_training import digest, save
 from .observations import utc
 from .profile_training import ProfileDataset, bounded_records
+from .profile_physics import _collocation, screen_humidity
 
 BOUNDARIES = {'train': (START, TRAIN_END), 'validation': (TRAIN_END, VAL_END),
               'test': (VAL_END, END)}
@@ -99,6 +100,42 @@ def _validate_issue(issue, horizon_hours, *, guarded=True, boundaries=None, arch
                 raise ValueError('Joint forecast window crosses split/group guard.')
             return issue, split, offset // HOUR
     raise ValueError('Issue lies outside frozen observation archive.')
+
+
+def admitted_profiles(rows, limit, *, policy=None, report=None, **segments):
+    """Screen full causal scalars before sampling. Keep co-located T/q and U/V together."""
+    if policy is None:
+        return bounded_records(rows, limit, **segments)
+    supported = [r for r in rows if 100 <= r['pressure_pa'] <= 100000]
+    retained, qc = screen_humidity(supported, policy)
+    candidates = bounded_records(retained, limit, **segments)
+    if len(retained) > limit:
+        pairs = {'temperature': 'specific_humidity', 'specific_humidity': 'temperature',
+                 'u': 'v', 'v': 'u'}
+        partners = {}
+        for row in retained:
+            if row['variable'] in pairs:
+                key = (_collocation(row), row['variable'])
+                if key[0] is not None:
+                    partners[key] = row if key not in partners else None
+        selected = {}
+        for row in candidates:
+            if row['observation_id'] in selected:
+                continue
+            key = _collocation(row) if row['variable'] in pairs else None
+            peer = partners.get((key, pairs.get(row['variable'])))
+            if peer is not None and partners.get((key, row['variable'])) is row:
+                if len(selected) + 2 > limit:
+                    continue
+                selected[peer['observation_id']] = peer
+            selected[row['observation_id']] = row
+            if len(selected) == limit:
+                break
+        candidates = list(selected.values())
+    if report is not None:
+        report.update(qc, original_count=len(rows), outside_pressure_axis=len(rows) - len(supported),
+                      sampled_count=len(candidates))
+    return candidates
 
 
 class JointObservationDataset:
@@ -203,7 +240,7 @@ class JointObservationDataset:
                 rows = [rows[i] for i in np.linspace(0, len(rows) - 1, limit, dtype=int)]
         return rows
 
-    def forecast_history(self, issue, limit=2000):
+    def forecast_history(self, issue, limit=2000, *, policy=None, report=None):
         """Return raw surface history/masks and scalars; never query future targets."""
         if type(limit) is not int or limit < 1:
             raise ValueError('Profile scalar limit must be a positive integer.')
@@ -214,11 +251,11 @@ class JointObservationDataset:
         hours = np.arange(hour - 11, hour + 1)
         mask = self.surface.mask[hours] & (self.surface.available[hours] <= hour * 3600)
         values = np.where(mask, self.surface.values[hours], 0).astype(np.float32)
-        profiles = bounded_records(self.profile.records(issue - timedelta(hours=12), issue,
-                                                         issue=issue), limit)
+        profiles = admitted_profiles(self.profile.records(issue - timedelta(hours=12), issue, issue=issue),
+                                     limit, policy=policy, report=report)
         return values, mask.copy(), profiles
 
-    def sample(self, issue, limit=2000, *, target_horizon_hours=None, target_limit=None):
+    def sample(self, issue, limit=2000, *, target_horizon_hours=None, target_limit=None, policy=None, report=None):
         """Raw surface inputs/targets plus unmodified actual-pressure profile scalars."""
         if type(limit) is not int or limit < 1:
             raise ValueError('Profile scalar limit must be a positive integer.')
@@ -236,11 +273,12 @@ class JointObservationDataset:
         target_hours = hour + np.asarray(self.lead_hours)
         targets = self.surface.values[target_hours].copy()
         target_mask = self.surface.mask[target_hours].copy()
-        profile_inputs = bounded_records(self.profile.records(issue - timedelta(hours=12), issue,
-                                                              issue=issue, split=split), limit)
-        profile_targets = bounded_records(
+        profile_inputs = admitted_profiles(
+            self.profile.records(issue - timedelta(hours=12), issue, issue=issue, split=split),
+            limit, policy=policy, report=report.setdefault('history', {}) if report is not None else None)
+        profile_targets = admitted_profiles(
             self.profile.records(issue, issue + timedelta(hours=target_horizon), split=split),
-            target_limit,
+            target_limit, policy=policy, report=report.setdefault('target', {}) if report is not None else None,
             segment_origin=issue if target_horizon > 6 else None,
             segment_hours=6 if target_horizon > 6 else None,
         )

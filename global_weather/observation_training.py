@@ -115,6 +115,7 @@ def validation(model, dataset, device, split):
 
 def _train(dataset_path, output, config):
     dataset = ObservationDataset(dataset_path)
+    dataset.require_pressure_qc()
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')

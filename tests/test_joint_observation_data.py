@@ -358,3 +358,28 @@ def test_segmented_rollout_loss_averages_active_profile_segments(monkeypatch):
         p_eval, *_ = jtrain._batch(net, StubDataset(target_seg0 + target_seg1), issue, 100, 9,
                                   segmented_validation=True)
     assert float(p_eval) == pytest.approx(float(p_both), abs=1e-6)
+
+
+def test_joint_prescreens_full_level_before_sampling_and_keeps_pairs():
+    from global_weather.joint_observation_data import admitted_profiles
+    from global_weather.profile_physics import parse_policy
+
+    def scalar(name, value, p=50000):
+        return dict(profile_id='launch', latitude=60., longitude=20., observed_at=START.isoformat(),
+                    variable=name, observation_id=f'{name}/{p}', value=value, pressure_pa=p)
+
+    policy = parse_policy({'humidity_min_pressure_pa': 30000.})
+    rows = [scalar('temperature', 245.), scalar('specific_humidity', .05),
+            scalar('specific_humidity', .001, 29000), scalar('temperature', 290., 101000),
+            scalar('u', 5.), scalar('v', 6.)]
+    report = {}
+    admitted = admitted_profiles(rows, 3, policy=policy, report=report)
+    assert sorted(row['variable'] for row in admitted) == ['temperature', 'u', 'v']
+    assert report['outside_pressure_axis'] == 1
+    assert report['reasons']['humidity_paired_thermodynamic_gross_error'] == 1
+    assert report['reasons']['humidity_explicit_pressure_sensitivity_exclusion'] == 1
+    assert admitted_profiles(rows[-2:], 1, policy=policy) == []
+    rows = [scalar('temperature', 285.), scalar('specific_humidity', .003)] + rows[-2:]
+    for limit in (2, 3):
+        result = admitted_profiles(rows, limit, policy=policy)
+        assert {r['variable'] for r in result} in ({'u', 'v'}, {'temperature', 'specific_humidity'})

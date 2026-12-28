@@ -1,0 +1,24 @@
+{
+  "task_id": "GS72-COLD-20261225",
+  "purpose": "reproduce",
+  "model_id": "joint-physical",
+  "principal": "operator request for diagnosis and correction of residual cold runaway and hydrostatic imbalance",
+  "parent_receipt": "dbe923bf1f1d71ae21689ad0c73768375a98f387f6e802e61e79acec8da0a6d4",
+  "issue": "2026-01-20T06:00:00Z",
+  "checkpoint_sha256": "5190c5309f4b82757837ed8069b828e8ebd9ffd1f38bd350606506d63a19bbac",
+  "history_hours": 12, "hours": 72, "step": 3, "levels": 37,
+  "arms": ["cold", "both"],
+  "hypotheses": [
+    "Test whether the initial column or its evolving anomaly dominates the equatorial PG impulse.",
+    "Taper terrain contrasts relative to the first above-ground level. Keep the terrain geometry.",
+    "Project both T and Phi onto the hydrostatic constraint using fixed GraphCast scales. Compare with the original Phi-only projection.",
+    "If equatorial growth persists, check coupling of pressure tendencies to divergence instead of subtracting an initial acceleration."
+  ],
+  "controls": ["base", "localized", "fixed_phi", "terrain", "column", "terrain_column", "joint"],
+  "mechanism_gate": "Keep explicit PG, Coriolis and learned increments. Compare finite fields on 25 frames, own and common masks, layer closure, latitude and support.",
+  "engineering_screen": "Both cold and both: no speeds above 150 m/s across all leads on own and common support, no missing frames, hydrostatic thickness residual <0.2 m2/s2. A diagnostic threshold, not an operational wind limit.",
+  "promotion_screen": "No degradation in paired U, V, upper V and station RMSE. No selection or acceptance on a seen issue.",
+  "limitations": "One inspected direct-10 archive. No qualified P1. Not a new forecasting trial.",
+  "budget": {"seconds_per_process": 1800, "disk_GiB": 6, "RAM_GiB": 24, "VRAM_GiB": 4, "new_dataset_bytes": 0},
+  "training": false, "scientific_acceptance": false
+}

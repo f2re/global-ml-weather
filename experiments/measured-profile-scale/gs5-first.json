@@ -1,0 +1,134 @@
+{
+  "n": 100,
+  "events": 1,
+  "issues": 2,
+  "interface": {
+    "alerts": 0,
+    "hits": 0,
+    "false": 0,
+    "misses": 1,
+    "far": null,
+    "pod": 0.0,
+    "rmse": [
+      5.197190619383344,
+      4.238606959866528
+    ],
+    "bias": [
+      0.5130800254209327,
+      -2.744980557402508
+    ],
+    "mae": [
+      4.398201079729756,
+      3.5264969559882764
+    ]
+  },
+  "noaa": {
+    "alerts": 0,
+    "hits": 0,
+    "false": 0,
+    "misses": 1,
+    "far": null,
+    "pod": 0.0,
+    "rmse": [
+      5.197190619383344,
+      4.238606959866528
+    ],
+    "bias": [
+      0.5130800254209327,
+      -2.744980557402508
+    ],
+    "mae": [
+      4.398201079729756,
+      3.5264969559882764
+    ]
+  },
+  "gfs": {
+    "alerts": 0,
+    "hits": 0,
+    "false": 0,
+    "misses": 1,
+    "far": null,
+    "pod": 0.0,
+    "rmse": [
+      2.7372862174584345,
+      3.080536846884901
+    ],
+    "bias": [
+      0.8985531396236353,
+      0.2262612247695801
+    ],
+    "mae": [
+      1.984012885296701,
+      2.2736735199691656
+    ]
+  },
+  "previous": {
+    "alerts": 0,
+    "hits": 0,
+    "false": 0,
+    "misses": 1,
+    "far": null,
+    "pod": 0.0,
+    "status": "undefined",
+    "reduction": null,
+    "change": null,
+    "brier": 0.00876062317214708
+  },
+  "unweighted_global": {
+    "alerts": 0,
+    "hits": 0,
+    "false": 0,
+    "misses": 1,
+    "far": null,
+    "pod": 0.0,
+    "status": "undefined",
+    "reduction": null,
+    "change": null,
+    "brier": 0.01029105912627559
+  },
+  "hard_global": {
+    "alerts": 0,
+    "hits": 0,
+    "false": 0,
+    "misses": 1,
+    "far": null,
+    "pod": 0.0,
+    "status": "undefined",
+    "reduction": null,
+    "change": null,
+    "brier": 0.010029536520396044
+  },
+  "hard_stratified": {
+    "alerts": 0,
+    "hits": 0,
+    "false": 0,
+    "misses": 1,
+    "far": null,
+    "pod": 0.0,
+    "status": "undefined",
+    "reduction": null,
+    "change": null,
+    "brier": 0.01089347591378113
+  },
+  "vs": {
+    "previous": {
+      "status": "undefined",
+      "reduction": null,
+      "change": null
+    },
+    "noaa": {
+      "status": "undefined",
+      "reduction": null,
+      "change": null
+    },
+    "gfs": {
+      "status": "undefined",
+      "reduction": null,
+      "change": null
+    }
+  },
+  "index": "895ef239f981032adc431afea5095b39dda97eebba4089f2363369c961abd8bd",
+  "selection": "115090a69ef414d123b40d84a416c341f91d19b7ab6baa987538c3d2114e0fd5",
+  "available": 100,
+  "diagnostic_only": true
+}
