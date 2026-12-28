@@ -2,7 +2,6 @@
 from argparse import ArgumentParser
 from pathlib import Path
 
-import matplotlib
 import numpy as np
 from scipy.io import netcdf_file
 
@@ -75,6 +74,7 @@ def plot(folder, scores, output):
     if sha256(folder/'issued.json') != results['issued_sha256']:
         raise ValueError('Wrong scores')
     summary = pinned(folder/'summary.json', receipt['summary_sha256'])
+    import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
 
