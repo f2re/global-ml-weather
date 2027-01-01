@@ -1,0 +1,387 @@
+{
+  "plan": "96c7a9a98cee920b54d6ac025179d36f8dc93d7a3911b799de303b5d06a99d81",
+  "commit": "c3786cba089ee4feda3b4c428739d95be95d8da1",
+  "original": "623819bc7dad49b8274efd9d9677a0c8293afcb49b495c98e0d98523f92f2d88",
+  "original_vectors_identical": false,
+  "matched_counts_identical": true,
+  "max_metric_delta_ms": 3.1086244689504383e-15,
+  "additional": {
+    "index_sha256": "151208506a0de1cc5537da91499f031f33d614f076fe46c64f6b413348d4aa36",
+    "units": "m s-1",
+    "levels_pa": [
+      1000,
+      1500,
+      2000,
+      3000,
+      4000,
+      5000,
+      7000,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000,
+      35000,
+      40000,
+      45000,
+      50000,
+      55000,
+      60000,
+      65000,
+      70000,
+      75000,
+      80000,
+      85000,
+      90000,
+      92500,
+      95000,
+      97500,
+      100000
+    ],
+    "by_issue": {
+      "20220201T00_both": {
+        "manifest": "5e444dbf584c3d83db206e09763a9bc37f7581b1e5b4c30251e49a11f97d99a7",
+        "issue": "2022-02-01T00:00:00+00:00",
+        "grid": [
+          360,
+          181
+        ],
+        "coords_sha256": "8284887c6bc3c589c45a1307320624a935e4d4fa14db7fd64c15b5df3fe37ab5",
+        "uv_sha256": "ad68f2ca0cbcfd6b8fc28c380134562f95255bec041d5a23d25bdb00c9f5d601",
+        "n": 2000,
+        "valid": 1967,
+        "before_first": 0,
+        "underground": 11,
+        "outside_pressure": 22
+      },
+      "20220308T12_both": {
+        "manifest": "5a81cb5da2c4e569448ee995a690148d58ca11af340b1f437f5d6e3c6c9ac4b3",
+        "issue": "2022-03-08T12:00:00+00:00",
+        "grid": [
+          360,
+          181
+        ],
+        "coords_sha256": "51cd8a737a876109f5ee1545c943942a272f510ad1b0807e2aaf31117dc3e8a8",
+        "uv_sha256": "931a82e157af23197b9b818a1c1111dca358a9ad2cbd65771df4e879bd040882",
+        "n": 1999,
+        "valid": 1959,
+        "before_first": 0,
+        "underground": 12,
+        "outside_pressure": 28
+      },
+      "20220508T12_both": {
+        "manifest": "61e1b8c40af201bedeb3ab002cd75c359ed2d1c69380f8de125c08ec6c0e3bac",
+        "issue": "2022-05-08T12:00:00+00:00",
+        "grid": [
+          360,
+          181
+        ],
+        "coords_sha256": "64dd81d2d2ec59e0c3770e252790e1f0c019deacfc3210a1e0c847405bc9b152",
+        "uv_sha256": "8c930ef73982dc1051e9e6ca6af8e80083ca48c9fc032b76cfe1749851a1a7a9",
+        "n": 1999,
+        "valid": 1958,
+        "before_first": 0,
+        "underground": 21,
+        "outside_pressure": 20
+      },
+      "20220601T00_both": {
+        "manifest": "5772aac216fab33579114521d81105629ebc7ad7076757f97c6360a4a3a6c0fd",
+        "issue": "2022-06-01T00:00:00+00:00",
+        "grid": [
+          360,
+          181
+        ],
+        "coords_sha256": "b0c5cddb509fe0c96be8c44bd8ceb553b42af0153a0e3e60047bb78c521d241d",
+        "uv_sha256": "6f1f4062e4d74add9317ca504c6830418390e5bf277372beafbcae709d0ab3ba",
+        "n": 1999,
+        "valid": 1950,
+        "before_first": 0,
+        "underground": 31,
+        "outside_pressure": 18
+      },
+      "20220801T00_both": {
+        "manifest": "2941ef502a09bf72ae932a72a57418d367a6cdfae3c32ab463eb719e58d6e4c4",
+        "issue": "2022-08-01T00:00:00+00:00",
+        "grid": [
+          360,
+          181
+        ],
+        "coords_sha256": "8aa059080df4850e6313891f7d2b980dbc91eb4d96e0a75cdf81679063b033e4",
+        "uv_sha256": "1887975fc5a899a6e734a765b9b433c65d97e09438f0462680ddc26430720529",
+        "n": 1998,
+        "valid": 1953,
+        "before_first": 0,
+        "underground": 28,
+        "outside_pressure": 17
+      },
+      "20220908T12_both": {
+        "manifest": "42fbc3ed2c37cd1ae374783d1a452d8890c1bdfb81881f1c4b924fdadf23196a",
+        "issue": "2022-09-08T12:00:00+00:00",
+        "grid": [
+          360,
+          181
+        ],
+        "coords_sha256": "017139e8d6074cb4d03661fe3d1e41041a487815ef0d0b9c2f54ae0668c97cff",
+        "uv_sha256": "ab0b2912dc77e10366b6ec09eb302374ab1cc82f5283f7567e775d73614a4eb5",
+        "n": 2000,
+        "valid": 1952,
+        "before_first": 0,
+        "underground": 26,
+        "outside_pressure": 22
+      },
+      "20221108T12_both": {
+        "manifest": "bdf7cadffa6ede3d473163dba8d0935c0c68dc6fd996b77046a30e75f8d81ed7",
+        "issue": "2022-11-08T12:00:00+00:00",
+        "grid": [
+          360,
+          181
+        ],
+        "coords_sha256": "7dee426433fffe8f986f0ab966390e83ec6169b715cf57be41a9389c6fbf36a4",
+        "uv_sha256": "960487d16f45a0db76713589cf1362266fc1c3198cfe72b719f0245f0093b201",
+        "n": 1997,
+        "valid": 1938,
+        "before_first": 0,
+        "underground": 17,
+        "outside_pressure": 42
+      },
+      "20221201T00_both": {
+        "manifest": "6ac8cf2f1d863a667551687297c42999ef88cba8c54e03d460814396ca44de90",
+        "issue": "2022-12-01T00:00:00+00:00",
+        "grid": [
+          360,
+          181
+        ],
+        "coords_sha256": "6808f25f1743d7f19e78e4a46c288f377cc09a0f3f12a88ce80318c2e76b5061",
+        "uv_sha256": "0d7f7fcdf682b07cf6d83c8dbc1c20dde00942f499d8a74f6061e4ff21e566d3",
+        "n": 1998,
+        "valid": 1949,
+        "before_first": 0,
+        "underground": 20,
+        "outside_pressure": 29
+      }
+    },
+    "by_lead": {
+      "3": {
+        "n": 0,
+        "valid": 0,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 0
+      },
+      "6": {
+        "n": 234,
+        "valid": 228,
+        "before_first": 0,
+        "underground": 3,
+        "outside_pressure": 3
+      },
+      "9": {
+        "n": 56,
+        "valid": 54,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 2
+      },
+      "12": {
+        "n": 2161,
+        "valid": 2112,
+        "before_first": 0,
+        "underground": 27,
+        "outside_pressure": 22
+      },
+      "15": {
+        "n": 231,
+        "valid": 225,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 6
+      },
+      "18": {
+        "n": 215,
+        "valid": 211,
+        "before_first": 0,
+        "underground": 4,
+        "outside_pressure": 0
+      },
+      "21": {
+        "n": 43,
+        "valid": 43,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 0
+      },
+      "24": {
+        "n": 2252,
+        "valid": 2219,
+        "before_first": 0,
+        "underground": 19,
+        "outside_pressure": 14
+      },
+      "27": {
+        "n": 256,
+        "valid": 245,
+        "before_first": 0,
+        "underground": 1,
+        "outside_pressure": 10
+      },
+      "30": {
+        "n": 225,
+        "valid": 219,
+        "before_first": 0,
+        "underground": 2,
+        "outside_pressure": 4
+      },
+      "33": {
+        "n": 49,
+        "valid": 48,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 1
+      },
+      "36": {
+        "n": 2220,
+        "valid": 2161,
+        "before_first": 0,
+        "underground": 29,
+        "outside_pressure": 30
+      },
+      "39": {
+        "n": 245,
+        "valid": 233,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 12
+      },
+      "42": {
+        "n": 196,
+        "valid": 192,
+        "before_first": 0,
+        "underground": 1,
+        "outside_pressure": 3
+      },
+      "45": {
+        "n": 36,
+        "valid": 36,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 0
+      },
+      "48": {
+        "n": 2249,
+        "valid": 2205,
+        "before_first": 0,
+        "underground": 22,
+        "outside_pressure": 22
+      },
+      "51": {
+        "n": 246,
+        "valid": 233,
+        "before_first": 0,
+        "underground": 1,
+        "outside_pressure": 12
+      },
+      "54": {
+        "n": 148,
+        "valid": 144,
+        "before_first": 0,
+        "underground": 2,
+        "outside_pressure": 2
+      },
+      "57": {
+        "n": 44,
+        "valid": 44,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 0
+      },
+      "60": {
+        "n": 2230,
+        "valid": 2193,
+        "before_first": 0,
+        "underground": 17,
+        "outside_pressure": 20
+      },
+      "63": {
+        "n": 255,
+        "valid": 242,
+        "before_first": 0,
+        "underground": 1,
+        "outside_pressure": 12
+      },
+      "66": {
+        "n": 168,
+        "valid": 163,
+        "before_first": 0,
+        "underground": 3,
+        "outside_pressure": 2
+      },
+      "69": {
+        "n": 38,
+        "valid": 38,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 0
+      },
+      "72": {
+        "n": 2193,
+        "valid": 2138,
+        "before_first": 0,
+        "underground": 34,
+        "outside_pressure": 21
+      }
+    },
+    "by_layer": {
+      "p_le_100": {
+        "n": 5396,
+        "valid": 5198,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 198
+      },
+      "p_100_300": {
+        "n": 4473,
+        "valid": 4473,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 0
+      },
+      "p_300_700": {
+        "n": 3385,
+        "valid": 3385,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 0
+      },
+      "p_gt_700": {
+        "n": 2736,
+        "valid": 2570,
+        "before_first": 0,
+        "underground": 166,
+        "outside_pressure": 0
+      }
+    },
+    "outside_cycles": 127866,
+    "files": 192,
+    "scientific_acceptance": false,
+    "n": 15990,
+    "valid": 15626,
+    "before_first": 0,
+    "underground": 166,
+    "outside_pressure": 198
+  },
+  "tables": {
+    "additional": {
+      "sha256": "ae62ee7dbe51cf11d981d6d7d3edce1dd1cee9f7e7b2713474c4be4fe5dfcd02",
+      "releases": 8,
+      "pairs": 15626,
+      "support": "cbd26d6363e861dcdf6480ffeb4cf5c22728739849deb52472b92d04b0841107"
+    },
+    "year": {
+      "sha256": "0e793885be4dd44e68aff9caade1bf61e227abdc448c29a86ec1c4202a39de63",
+      "releases": 12,
+      "pairs": 23424,
+      "support": "251b950464ae2e206179f326c5811ba7db76329601307db52ef9c849212756a6"
+    }
+  },
+  "new_acceptance": false
+}

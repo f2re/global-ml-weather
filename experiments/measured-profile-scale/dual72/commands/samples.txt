@@ -1,0 +1,4 @@
+# edd6470718959bad02c1cbd254727a0a871855f9
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 2b1f1668ea5a62724783dc3c5a08d008249363aab5caac27e23ef48e90c2b7e3
+export CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1; timeout 2400 "$py" -u -m scripts.dual72_history "$work/history" "$net" "$old" "$train" "$wp" "$add" "$axis" "$inventory" --stage samples --seal f71b677831d2823f61292750ec34b137b09a36fe9bba3545fe2fac7a12764efb

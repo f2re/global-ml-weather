@@ -1,0 +1,4 @@
+# aeaea3fb3ca25eb84aef19f4c2a9bc151c40f454
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 957bf03229608e70212160fd647e5847a353849be53ce34bc36dc782ecc01a80
+flock -n "$root/issue.lock" timeout 2400 "$py" -u -m scripts.dual72_issue "$root" "$work/history" "$stable" "$net" "$axis" 5108e078738206bf9e1f4d720b1dcabd55001fdd81771c1a7f900c32706b184b 1ef8e50ffbc6a6772f7abe96971f7d7c07ffd28cac52214442246c297f52db48 --split test --policy 3c578630498761eadf341c9a56fe6d7b1c320e15b4da414bdf295435e1560706

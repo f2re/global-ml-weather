@@ -1,0 +1,42 @@
+{
+  "task_id": "DUAL72-20270101",
+  "parent": "055cb21ba458d4ea130af50add76d29a0025e5ec",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "scientific_acceptance": false,
+  "roles": [
+    "coordinator",
+    "data-steward",
+    "model-engineer",
+    "executor",
+    "verification",
+    "release-auditor"
+  ],
+  "hypothesis": "Separate discovery of missed wind events and selective cancellation of false alarms transfer across seasons without loss of layer recall. Test expansion on p>700 hPa separately.",
+  "alternative": "Rare extremes and covariate shift can make the validated policy ineffective or harmful.",
+  "layer_plan": "47bced69f9ec095204431cc39657ca2cf13ea9b89e2af1f27ce5363e13a250ed",
+  "data": "Existing GHCNh and IGRA history, 101 launch sites, only measured pairs above terrain. Same 12h history, +3..72h, 37 levels and fixed physical features. No change to STABLE72 auxiliary core or norms. No GFS input.",
+  "calendar": "2005..2022 each month, day 8 for odd months and 1 for even. UTC [0,9,12,21][(year-2005+month-1)%4] until 2020 then 12*((year-2021+month-1)%2). All >108h from prior windows. Historical dates only, same network. Later core training acknowledged.",
+  "train": "RANK72 train issues through 2012 only plus 96 disjoint new dates in 2005-12. Up to 2000 UV pairs per new date by metadata hash. Add next 4000 unique eligible p>700 hPa after this prefix per train issue only. No additional positives based on observed speed.",
+  "validation": "2013-2016, 48 fresh dates only. For each lead and pressure layer choose a joint pair of detection and cancellation thresholds using validation only. Require net hits at least control separately for each season and two 2-year blocks. At least 10 events and 8 control hits. Require two fewer false positives overall. Else keep control. Fixed threshold grid .05.. .95 step .05 plus disabled. Minimize FAR, break ties by more hits then fewer changes.",
+  "train_method": "Two disjoint logistic regressions, below 30 m/s predict event and above or equal predict false alarm. 113 physical RANK72 predictors plus their lower layer interactions. L2 .001 except global intercept. Compare with no low-level extension, and single-action ablations using the chosen policy. Report fixed 0.5 cutoff as diagnostic.",
+  "primary": "dual",
+  "test": "2017..22, 72 new dates, first 2000 pairs by metadata each. Operational gate vs speed>=30: >=5pp FAR gain with no fewer net hits for all 24 leads, four layers and no recall losses within any populated lead-layer cell. Report undefined cases, seasonal results, matched controls and whole-issue paired uncertainty.",
+  "gfs": [
+    "2022-01-08T12:00:00+00:00",
+    "2022-04-01T00:00:00+00:00",
+    "2022-07-08T12:00:00+00:00",
+    "2022-10-01T00:00:00+00:00"
+  ],
+  "controls": "Persistence and NOAA LTM on common support. Secondary GFS on 4 seasonally fixed 2022 cycles with 1 degree wind and surface pressure at +3..72h each from NOAA AWS public archive. Match valid time, terrain and coordinates, no extrapolation. No substitution for unavailable comparisons.",
+  "budget": {
+    "gfs_bytes": 1610612736,
+    "disk_gib": 2,
+    "tmpfs_gib": 22,
+    "ram_gib": 32,
+    "vram_gib": 3,
+    "node_hours": 2,
+    "stage_seconds": 2400
+  },
+  "stop": "Stop affected stage on mismatched pins, incomplete cases, split contamination, chronology failure or budget breach. Keep manifests, forecasts and source hashes. Release only verified derived temporary tensors after scoring."
+}

@@ -1,0 +1,4 @@
+# 13e231aac185d9b8cad755ed5ce6b4365062c154
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 99681e1e06d252f4ed4bdbd5f1c4417e160fdb50f7834a7d1b403f970e8d230a
+export CUDA_VISIBLE_DEVICES=""; timeout 1800 "$py" -u -m scripts.dual72_extend "$work"

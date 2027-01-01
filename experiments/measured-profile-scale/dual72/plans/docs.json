@@ -1,0 +1,11 @@
+{
+  "profile": "RU-TECH-1",
+  "limits": {
+    "procedure_words": 25,
+    "description_words": 30
+  },
+  "include": [
+    "experiments/measured-profile-scale/DUAL72_20270101.md",
+    "docs/decisions/0068-dual-wind-alerts.md"
+  ]
+}

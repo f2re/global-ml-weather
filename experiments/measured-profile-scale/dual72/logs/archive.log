@@ -1,0 +1,134 @@
+Fri Jan  1 08:42:25 UTC 2027
+edd6470718959bad02c1cbd254727a0a871855f9
+...........                                                              [100%]
+=============================== warnings summary ===============================
+../../../home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14
+  /home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 1 warning in 2.75s
+IGRA 1 AOM00066160 {'targets': 1718}
+IGRA 2 AOM00066285 {}
+IGRA 3 AQM00091765 {'inputs': 10420, 'targets': 99006}
+IGRA 4 ARM00087155 {'targets': 47086, 'inputs': 3420}
+IGRA 5 ARM00087418 {'inputs': 2310, 'targets': 25983}
+IGRA 6 ARM00087585 {}
+IGRA 7 ASM00094155 {'targets': 44351, 'inputs': 4298}
+IGRA 8 ASM00094299 {'inputs': 5811, 'targets': 67941}
+IGRA 9 ASM00094302 {'targets': 83500, 'inputs': 6258}
+IGRA 10 ASM00094326 {'inputs': 3805, 'targets': 41017}
+IGRA 11 ASM00094510 {'targets': 46800, 'inputs': 3210}
+IGRA 12 ASM00094638 {'targets': 47220, 'inputs': 4493}
+IGRA 13 ASM00094653 {'targets': 11154, 'inputs': 1553}
+IGRA 14 ASM00094711 {'targets': 29853, 'inputs': 2298}
+IGRA 15 ASM00094767 {'inputs': 3698, 'targets': 32306}
+IGRA 16 ASM00094776 {'targets': 44446, 'inputs': 3453}
+IGRA 17 ASM00094821 {'targets': 33644, 'inputs': 3039}
+IGRA 18 ASM00094865 {}
+IGRA 19 ASM00094866 {'inputs': 9198, 'targets': 104371}
+IGRA 20 ASM00094995 {'targets': 51203, 'inputs': 4180}
+IGRA 21 ASM00095527 {'targets': 34199, 'inputs': 2839}
+IGRA 22 AUM00011010 {'targets': 38887, 'inputs': 6459}
+IGRA 23 BEM00006447 {'targets': 8610, 'inputs': 666}
+IGRA 24 BEM00006458 {'targets': 40257, 'inputs': 3440}
+IGRA 25 BRM00082193 {'targets': 72292, 'inputs': 5499}
+IGRA 26 BRM00082400 {'targets': 47334, 'inputs': 3542}
+IGRA 27 BRM00082705 {'targets': 49983, 'inputs': 4016}
+IGRA 28 BRM00083566 {'targets': 54167, 'inputs': 4697}
+IGRA 29 BRM00083649 {'inputs': 4108, 'targets': 47117}
+IGRA 30 BRM00083779 {'targets': 70174, 'inputs': 5621}
+IGRA 31 BRM00083840 {'targets': 61319, 'inputs': 4345}
+IGRA 32 CHM00053463 {'targets': 74635, 'inputs': 5747}
+IGRA 33 CHM00053772 {'targets': 75949, 'inputs': 5959}
+IGRA 34 CHM00054218 {'targets': 81507, 'inputs': 6481}
+IGRA 35 CHM00054727 {'targets': 83233, 'inputs': 6511}
+IGRA 36 CIM00085442 {'targets': 45464, 'inputs': 3583}
+IGRA 37 CNM00067002 {'inputs': 82, 'targets': 588}
+IGRA 38 EIM00003953 {'inputs': 13924, 'targets': 131887}
+IGRA 39 EZM00011520 {'inputs': 19166, 'targets': 168653}
+IGRA 40 FJM00091680 {'targets': 68067, 'inputs': 5739}
+IGRA 41 FPM00091925 {'targets': 43680, 'inputs': 3322}
+IGRA 42 FPM00091958 {'targets': 41275, 'inputs': 6096}
+IGRA 43 FRM00007110 {'targets': 86295, 'inputs': 6567}
+IGRA 44 GMM00010184 {'targets': 103021, 'inputs': 7583}
+IGRA 45 GMM00010238 {'inputs': 21709, 'targets': 179094}
+IGRA 46 GMM00010739 {'targets': 103932, 'inputs': 8767}
+IGRA 47 GMM00010771 {'inputs': 21740, 'targets': 180850}
+IGRA 48 GMM00010868 {'targets': 96759, 'inputs': 7520}
+IGRA 49 IDM00096237 {'targets': 68167, 'inputs': 5039}
+IGRA 50 INM00042101 {'targets': 35430, 'inputs': 3638}
+IGRA 51 INM00042111 {'targets': 7271, 'inputs': 640}
+IGRA 52 INM00042189 {'targets': 818, 'inputs': 60}
+IGRA 53 INM00042348 {'targets': 13268, 'inputs': 1568}
+IGRA 54 IVM00065548 {'targets': 3014, 'inputs': 26}
+IGRA 55 JAM00047401 {'targets': 86784, 'inputs': 6625}
+IGRA 56 JAM00047582 {'targets': 87623, 'inputs': 6552}
+IGRA 57 JAM00047827 {'targets': 89145, 'inputs': 6646}
+IGRA 58 KSM00047135 {'targets': 2811, 'inputs': 275}
+IGRA 59 KSM00047138 {'targets': 105256, 'inputs': 8402}
+IGRA 60 KSM00047158 {'inputs': 21571, 'targets': 184851}
+IGRA 61 MAM00067083 {'inputs': 3430, 'targets': 44298}
+IGRA 62 NZM00093417 {'inputs': 10419, 'targets': 83486}
+IGRA 63 PLM00012425 {'targets': 98356, 'inputs': 7390}
+IGRA 64 POM00008508 {'targets': 42455, 'inputs': 2950}
+IGRA 65 RMM00091376 {'inputs': 11246, 'targets': 100666}
+IGRA 66 RSM00031770 {'targets': 64852, 'inputs': 4973}
+IGRA 67 RSM00032150 {'targets': 72929, 'inputs': 5217}
+IGRA 68 SEM00063985 {'targets': 43977, 'inputs': 3269}
+IGRA 69 SFM00068263 {'targets': 60185, 'inputs': 5798}
+IGRA 70 SFM00068816 {'targets': 75206, 'inputs': 5927}
+IGRA 71 UKM00003502 {'targets': 16992, 'inputs': 2512}
+IGRA 72 UKM00003693 {'targets': 3832, 'inputs': 592}
+IGRA 73 UKM00003743 {'targets': 49782, 'inputs': 8073}
+IGRA 74 UKM00003882 {'targets': 68343, 'inputs': 5492}
+IGRA 75 USM00070133 {'inputs': 9395, 'targets': 91772}
+IGRA 76 USM00070231 {'targets': 91191, 'inputs': 9731}
+IGRA 77 USM00070361 {'inputs': 10086, 'targets': 95904}
+IGRA 78 USM00072248 {'inputs': 11587, 'targets': 104723}
+IGRA 79 USM00072249 {'inputs': 11325, 'targets': 99900}
+IGRA 80 USM00072251 {'inputs': 10794, 'targets': 102842}
+IGRA 81 USM00072261 {'inputs': 10214, 'targets': 93629}
+IGRA 82 USM00072317 {'inputs': 9081, 'targets': 90700}
+IGRA 83 USM00072318 {'inputs': 10146, 'targets': 95264}
+IGRA 84 USM00072364 {'inputs': 10317, 'targets': 95020}
+IGRA 85 USM00072365 {'inputs': 9705, 'targets': 88591}
+IGRA 86 USM00072381 {'targets': 19111, 'inputs': 3360}
+IGRA 87 USM00072388 {'targets': 61683, 'inputs': 6181}
+IGRA 88 USM00072402 {'inputs': 11800, 'targets': 102780}
+IGRA 89 USM00072426 {'inputs': 10420, 'targets': 94824}
+IGRA 90 USM00072440 {'inputs': 10515, 'targets': 99933}
+IGRA 91 USM00072476 {'inputs': 9585, 'targets': 90325}
+IGRA 92 USM00072520 {'inputs': 11255, 'targets': 94387}
+IGRA 93 USM00072528 {'inputs': 9691, 'targets': 94520}
+IGRA 94 USM00072582 {'inputs': 9472, 'targets': 90138}
+IGRA 95 USM00072634 {'inputs': 11038, 'targets': 96220}
+IGRA 96 USM00072672 {'inputs': 9157, 'targets': 88759}
+IGRA 97 USM00074003 {'targets': 1816}
+IGRA 98 USM00074004 {'targets': 56519, 'inputs': 6868}
+IGRA 99 USM00074560 {'inputs': 10164, 'targets': 97913}
+IGRA 100 USM00074612 {'targets': 1240, 'inputs': 55}
+IGRA 101 USM00074646 {'inputs': 16268, 'targets': 133144}
+GHCNh 2005 12
+GHCNh 2006 24
+GHCNh 2007 36
+GHCNh 2008 48
+GHCNh 2009 60
+GHCNh 2010 72
+GHCNh 2011 84
+GHCNh 2012 96
+GHCNh 2013 108
+GHCNh 2014 120
+GHCNh 2015 132
+GHCNh 2016 144
+GHCNh 2017 156
+GHCNh 2018 168
+GHCNh 2019 180
+GHCNh 2020 192
+GHCNh 2021 204
+GHCNh 2022 216
+Archives f71b677831d2823f61292750ec34b137b09a36fe9bba3545fe2fac7a12764efb
+Fri Jan  1 08:44:51 UTC 2027

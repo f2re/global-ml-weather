@@ -1,0 +1,4 @@
+# c3786cba089ee4feda3b4c428739d95be95d8da1
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) a455779fc71a7a3c294e7d9a749dee1d78d2a00ed684f17894b5d4c2a8f20eec
+export CUDA_VISIBLE_DEVICES=""; timeout 150 "$py" -m pytest -q tests/test_dual72*.py tests/test_gfs_match.py

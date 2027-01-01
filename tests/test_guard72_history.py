@@ -77,3 +77,16 @@ def test_pair_cap_independent_of_values_and_input_order():
 def test_staged_preparation_requires_explicit_correct_seal_mode(stage, seal):
     with pytest.raises(ValueError, match='--seal'):
         run(*([None]*8), stage, seal)
+
+
+def test_lower_expansion_keeps_prefix_no_duplicates_or_value_selection():
+    issue = times()[0]
+    raw = [dict(r, pressure_pa=85000 if i % 2 else 70000) for i in range(1, 81) for r in _pair(issue, i)]
+    ps = {r['provider_message_id']: 100000 for r in raw}
+    base = paired_labels(raw, ps, issue, 10)[0]['rows']
+    rows = paired_labels(raw, ps, issue, 10, extra_lower=20)[0]['rows']
+    assert rows[:20] == base and len(rows) == len({r['observation_id'] for r in rows}) == 60
+    assert all(r['pressure_pa'] > 70000 for r in rows[20:])
+    changed = [dict(r, value=0.) for r in reversed(raw)]
+    extra = paired_labels(changed, ps, issue, 10, extra_lower=20)[0]['rows']
+    assert [r['observation_id'] for r in extra] == [r['observation_id'] for r in rows]

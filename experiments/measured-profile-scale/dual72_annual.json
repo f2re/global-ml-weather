@@ -1,0 +1,13 @@
+{
+  "task_id": "DUAL72-ANNUAL-20270101",
+  "purpose": "Supplementary descriptive GFS comparison after viewing four cycles. Fixed full 2022 holdout. Not a new independent gate.",
+  "plan": "dual72.json",
+  "decision": "abda5d5ce0b77998f0cd4a3f129623d59b25282c092556213877dc6574b8bc42",
+  "controls": "623819bc7dad49b8274efd9d9677a0c8293afcb49b495c98e0d98523f92f2d88",
+  "cycles": "Add the 8 remaining 2022 monthly test releases, retain the first 4, no reassignment of dates. Separately score additional 8 and union 12. No new model training, decision or selection.",
+  "budget": {
+    "gfs_bytes": 1100000000,
+    "previous_reserved": 406362286
+  },
+  "stop": "Total within dual72.json budget. Stop if incomplete or hashes change. Preserve original controls."
+}

@@ -1,0 +1,4 @@
+# cdab638f0d4366c99f5124b30560b47d7f90ffca
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) f2cd55606b97ca09da4eeffe02e8de69041eb6cb8ab23ab47173e1b26044de1a
+export CUDA_VISIBLE_DEVICES="" MPLCONFIGDIR="$root/mpl-suite3" OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1; test ! -e outputs; cp -R "$stable/load-check/outputs" outputs; find outputs -type f -exec sha256sum {} \; ; time timeout 1300 "$py" -m pytest -q -rs

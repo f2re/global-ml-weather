@@ -1,0 +1,9 @@
+Fri Jan  1 08:50:17 UTC 2027
+388fe3ba21c165dbeb0b2f4bd5d933656d4dcc74
+gfs/index.json: OK
+2880 gfs/reserved.txt
+GFS bytes reserved 406362286
+272K	/tmp/dual72-20270101T083904Z-055cb21/sources
+Python 3.10.20
+scipy 1.15.3 torch 2.7.1+cu118 numpy 1.24.4 eccodes 2.46.2
+Fri Jan  1 08:50:19 UTC 2027

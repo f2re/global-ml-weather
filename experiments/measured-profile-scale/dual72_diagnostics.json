@@ -1,0 +1,10 @@
+{
+  "task_id": "DUAL72-LOW-20270101",
+  "parent": "edd6470",
+  "purpose": "secondary diagnostics only, no effect on preregistered selection or acceptance",
+  "gfs_index": "87748dc684656796b5cfbe4f02e0b66e672320216b841204e649e1638f087456",
+  "history": "Same splits as dual72.json, same sealed heads. No new fit. Fixed before any forecast or label scoring.",
+  "lower": "On p>700hPa, speed<30 and non-alarm support, allow at most one false addition per 1000 validation candidates. For each training variant freeze the lowest predicted event probability threshold with that validation negative budget, exclude ties at the first disallowed negative. Report additional hits, false, FAR, POD and AUC in test separately. No cancellations here. Cannot certify FAR when control has zero alerts.",
+  "acceptance": "Report 5pp gain and recall for layers as well as leads. Undefined layers cannot certify improvement.",
+  "external": "Same 4 seasons, GFS diagnostic only, report missing support. No operational promotion."
+}

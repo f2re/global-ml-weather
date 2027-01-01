@@ -1,0 +1,19 @@
+Fri Jan  1 08:49:59 UTC 2027
+388fe3ba21c165dbeb0b2f4bd5d933656d4dcc74
+.................................................                        [100%]
+=============================== warnings summary ===============================
+../../../home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14
+  /home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+49 passed, 1 warning in 3.81s
+87748dc684656796b5cfbe4f02e0b66e672320216b841204e649e1638f087456  /dev/shm/dual72-20270101T083904Z-055cb21/gfs/index.json
+14G	/dev/shm/dual72-20270101T083904Z-055cb21
+522M	/tmp/dual72-20270101T083904Z-055cb21
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           126G   16G  111G  13% /dev/shm
+Fri Jan  1 08:50:04 UTC 2027

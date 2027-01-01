@@ -1,0 +1,4 @@
+# f4ccc917fada58a1189b104519cebb9f54bbe553
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 434d735c5440eca925f683b4c606614a477e62d76a7c5536ccafe52eb96e4c2b
+test ! -e "$work"; mkdir "$work"; export CUDA_VISIBLE_DEVICES=""; df -h "$work"; timeout 2400 "$py" -u -m scripts.dual72_fetch "$work/gfs"

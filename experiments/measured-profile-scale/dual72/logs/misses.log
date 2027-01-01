@@ -1,0 +1,15 @@
+Fri Jan  1 08:52:02 UTC 2027
+d8b5eeb656ba953f18f75268b3ee278acb4b92f0
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../../home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14
+  /home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 2.51s
+{'low': {'n': 24180, 'issues': 72, 'pressure_hpa': {'min': 750.0, 'median': 925.0, 'max': 1000.0}, 'observed_ms': {'min': 0.0, 'median': 6.699999999999999, 'max': 37.6}, 'forecast_ms': {'min': 0.06182381685732103, 'median': 3.6648013881058175, 'max': 14.217702768728005}, 'probability': {'min': 0.00019754449234163823, 'median': 0.0011162729272338567, 'max': 0.01917766716888017}, 'mean_speed_error_ms': -3.454426681509079, 'within_5ms_of_alert': 0, 'within_2ms_of_alert': 0}, 'missed': {'n': 27, 'issues': 19, 'pressure_hpa': {'min': 775.0, 'median': 850.0, 'max': 925.0}, 'observed_ms': {'min': 30.0, 'median': 31.4, 'max': 37.6}, 'forecast_ms': {'min': 1.4382201580463914, 'median': 6.57442487908121, 'max': 13.571852141767435}, 'probability': {'min': 0.00030330720131807777, 'median': 0.0032572985328313967, 'max': 0.013355122547162908}, 'mean_speed_error_ms': -25.364303795041153, 'within_5ms_of_alert': 0, 'within_2ms_of_alert': 0}, 'incorrect_additions': {'n': 8, 'issues': 5, 'pressure_hpa': {'min': 750.0, 'median': 912.5, 'max': 975.0}, 'observed_ms': {'min': 1.0, 'median': 5.55, 'max': 22.0}, 'forecast_ms': {'min': 4.901750292189604, 'median': 9.045209859507619, 'max': 13.677138889662873}, 'probability': {'min': 0.014910075813174615, 'median': 0.01724139311608237, 'max': 0.01917766716888017}, 'mean_speed_error_ms': 1.192267000277331, 'within_5ms_of_alert': 0, 'within_2ms_of_alert': 0}, 'frozen_boundary': 0.014768940746102584, 'events_above_boundary': 0}
+Fri Jan  1 08:52:09 UTC 2027

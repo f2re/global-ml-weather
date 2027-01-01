@@ -1,0 +1,34 @@
+{
+  "20220201T00_both": {
+    "path": "20220201T00_both/manifest.json",
+    "sha256": "5e444dbf584c3d83db206e09763a9bc37f7581b1e5b4c30251e49a11f97d99a7"
+  },
+  "20220308T12_both": {
+    "path": "20220308T12_both/manifest.json",
+    "sha256": "5a81cb5da2c4e569448ee995a690148d58ca11af340b1f437f5d6e3c6c9ac4b3"
+  },
+  "20220508T12_both": {
+    "path": "20220508T12_both/manifest.json",
+    "sha256": "61e1b8c40af201bedeb3ab002cd75c359ed2d1c69380f8de125c08ec6c0e3bac"
+  },
+  "20220601T00_both": {
+    "path": "20220601T00_both/manifest.json",
+    "sha256": "5772aac216fab33579114521d81105629ebc7ad7076757f97c6360a4a3a6c0fd"
+  },
+  "20220801T00_both": {
+    "path": "20220801T00_both/manifest.json",
+    "sha256": "2941ef502a09bf72ae932a72a57418d367a6cdfae3c32ab463eb719e58d6e4c4"
+  },
+  "20220908T12_both": {
+    "path": "20220908T12_both/manifest.json",
+    "sha256": "42fbc3ed2c37cd1ae374783d1a452d8890c1bdfb81881f1c4b924fdadf23196a"
+  },
+  "20221108T12_both": {
+    "path": "20221108T12_both/manifest.json",
+    "sha256": "bdf7cadffa6ede3d473163dba8d0935c0c68dc6fd996b77046a30e75f8d81ed7"
+  },
+  "20221201T00_both": {
+    "path": "20221201T00_both/manifest.json",
+    "sha256": "6ac8cf2f1d863a667551687297c42999ef88cba8c54e03d460814396ca44de90"
+  }
+}

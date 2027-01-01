@@ -1,0 +1,4 @@
+# c3786cba089ee4feda3b4c428739d95be95d8da1
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 140c76e79d001d4c2f71e062e29d50610b883ba2768a40174765e774eae029f7
+cd "$work"; echo "151208506a0de1cc5537da91499f031f33d614f076fe46c64f6b413348d4aa36  additional/index.json" | sha256sum -c -; cp --parents additional/index.json additional/*/manifest.json additional/reserved.txt "$root/sources"; awk '{s+=$1}END{print "GFS bytes reserved",s}' additional/reserved.txt gfs/reserved.txt; du -sh "$work" "$root"

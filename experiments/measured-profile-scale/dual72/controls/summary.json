@@ -1,0 +1,330 @@
+{
+  "issued": "c4e1309cc0bf7f74e4d26854af6fed5989b6b5180d0cdceba0e4fc24e522220f",
+  "climate": "d6543647483f0d470c8923e26ad8a4a33e3caaeb0843027032a7a49e9cef3589",
+  "commit": "388fe3ba21c165dbeb0b2f4bd5d933656d4dcc74",
+  "masks": {
+    "climate": {
+      "n": 142660,
+      "issues": 72,
+      "events": 19887,
+      "support": "eeefcc1407eb836e0c72af130655c601ff891398d5cbed090c92c75a98747b9b",
+      "table": "2af31979568b8aad8c2c81854ff17f833eee1992e98c1d4a0a5b3d33c7100cc5"
+    },
+    "gfs": {
+      "n": 7798,
+      "issues": 4,
+      "events": 969,
+      "support": "adb7d3cc33be06f588e3a4ce3be7cfad051dc6ec64399042e99ab06b3a667363",
+      "table": "9b032598d4ea1103d2e98184663480297b275290a106062a57de29c93943c2af"
+    }
+  },
+  "gfs": {
+    "index_sha256": "87748dc684656796b5cfbe4f02e0b66e672320216b841204e649e1638f087456",
+    "units": "m s-1",
+    "levels_pa": [
+      1000,
+      1500,
+      2000,
+      3000,
+      4000,
+      5000,
+      7000,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000,
+      35000,
+      40000,
+      45000,
+      50000,
+      55000,
+      60000,
+      65000,
+      70000,
+      75000,
+      80000,
+      85000,
+      90000,
+      92500,
+      95000,
+      97500,
+      100000
+    ],
+    "by_issue": {
+      "20220108T12_both": {
+        "manifest": "40b3e2a60324a61b939288274a193ed0f296246ec20691e1a46852ba7cb4e626",
+        "issue": "2022-01-08T12:00:00+00:00",
+        "grid": [
+          360,
+          181
+        ],
+        "coords_sha256": "98a12834e427f691878bb161a5247c5b027322f7c1e29a7d4d18f148eaa802b1",
+        "uv_sha256": "75b13394d2e6c434699791f2b86da82d4721eb43799a58c53b1d00e256b95796",
+        "n": 1996,
+        "valid": 1950,
+        "before_first": 0,
+        "underground": 20,
+        "outside_pressure": 26
+      },
+      "20220401T00_both": {
+        "manifest": "3180133031965c7b0d209de9c1b1d97b90d55b85a569413588960e4e49143137",
+        "issue": "2022-04-01T00:00:00+00:00",
+        "grid": [
+          360,
+          181
+        ],
+        "coords_sha256": "b08d7dfdef3f1d19df39f8fd2f62930c9600d04fe8001400560aa6b6d4083b89",
+        "uv_sha256": "9aeb645bc3cb3337a0f5f98f068f049d5da3d34917a37b576eaa7df975833cb1",
+        "n": 1999,
+        "valid": 1961,
+        "before_first": 0,
+        "underground": 9,
+        "outside_pressure": 29
+      },
+      "20220708T12_both": {
+        "manifest": "d8892ace14b69ce12096650edecae19657a30c02e5a24aa1433785347fcf1e1e",
+        "issue": "2022-07-08T12:00:00+00:00",
+        "grid": [
+          360,
+          181
+        ],
+        "coords_sha256": "11a7ec97c86447dd3a3c340f988ab1ec2ebf171a27130c903b604b09f19d0352",
+        "uv_sha256": "e7e65055fff6a8ebd5474ac022aedd929b6d4cfcec7e8e560b3683408225234f",
+        "n": 1996,
+        "valid": 1950,
+        "before_first": 0,
+        "underground": 31,
+        "outside_pressure": 15
+      },
+      "20221001T00_both": {
+        "manifest": "248902b8cfa77afecbcd43c49c3052c163df664cf2d5b001318429254efba313",
+        "issue": "2022-10-01T00:00:00+00:00",
+        "grid": [
+          360,
+          181
+        ],
+        "coords_sha256": "4fc58a273d758c559f4c8f37a5fa49d7fd07ad136edd3a6f5d843fcf5f08db6d",
+        "uv_sha256": "241632aed75796cbb2ed2cfc2a99aa617c21f3393f307538df94cb9b0bb51315",
+        "n": 1995,
+        "valid": 1937,
+        "before_first": 0,
+        "underground": 23,
+        "outside_pressure": 35
+      }
+    },
+    "by_lead": {
+      "3": {
+        "n": 0,
+        "valid": 0,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 0
+      },
+      "6": {
+        "n": 95,
+        "valid": 93,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 2
+      },
+      "9": {
+        "n": 3,
+        "valid": 3,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 0
+      },
+      "12": {
+        "n": 1132,
+        "valid": 1103,
+        "before_first": 0,
+        "underground": 15,
+        "outside_pressure": 14
+      },
+      "15": {
+        "n": 134,
+        "valid": 125,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 9
+      },
+      "18": {
+        "n": 106,
+        "valid": 103,
+        "before_first": 0,
+        "underground": 2,
+        "outside_pressure": 1
+      },
+      "21": {
+        "n": 17,
+        "valid": 16,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 1
+      },
+      "24": {
+        "n": 1151,
+        "valid": 1131,
+        "before_first": 0,
+        "underground": 9,
+        "outside_pressure": 11
+      },
+      "27": {
+        "n": 111,
+        "valid": 106,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 5
+      },
+      "30": {
+        "n": 89,
+        "valid": 88,
+        "before_first": 0,
+        "underground": 1,
+        "outside_pressure": 0
+      },
+      "33": {
+        "n": 11,
+        "valid": 11,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 0
+      },
+      "36": {
+        "n": 1064,
+        "valid": 1047,
+        "before_first": 0,
+        "underground": 9,
+        "outside_pressure": 8
+      },
+      "39": {
+        "n": 121,
+        "valid": 115,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 6
+      },
+      "42": {
+        "n": 93,
+        "valid": 90,
+        "before_first": 0,
+        "underground": 3,
+        "outside_pressure": 0
+      },
+      "45": {
+        "n": 19,
+        "valid": 19,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 0
+      },
+      "48": {
+        "n": 1132,
+        "valid": 1112,
+        "before_first": 0,
+        "underground": 9,
+        "outside_pressure": 11
+      },
+      "51": {
+        "n": 121,
+        "valid": 117,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 4
+      },
+      "54": {
+        "n": 94,
+        "valid": 92,
+        "before_first": 0,
+        "underground": 1,
+        "outside_pressure": 1
+      },
+      "57": {
+        "n": 15,
+        "valid": 15,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 0
+      },
+      "60": {
+        "n": 1139,
+        "valid": 1111,
+        "before_first": 0,
+        "underground": 19,
+        "outside_pressure": 9
+      },
+      "63": {
+        "n": 110,
+        "valid": 104,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 6
+      },
+      "66": {
+        "n": 102,
+        "valid": 100,
+        "before_first": 0,
+        "underground": 2,
+        "outside_pressure": 0
+      },
+      "69": {
+        "n": 14,
+        "valid": 14,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 0
+      },
+      "72": {
+        "n": 1113,
+        "valid": 1083,
+        "before_first": 0,
+        "underground": 13,
+        "outside_pressure": 17
+      }
+    },
+    "by_layer": {
+      "p_le_100": {
+        "n": 2804,
+        "valid": 2699,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 105
+      },
+      "p_100_300": {
+        "n": 2229,
+        "valid": 2229,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 0
+      },
+      "p_300_700": {
+        "n": 1631,
+        "valid": 1631,
+        "before_first": 0,
+        "underground": 0,
+        "outside_pressure": 0
+      },
+      "p_gt_700": {
+        "n": 1322,
+        "valid": 1239,
+        "before_first": 0,
+        "underground": 83,
+        "outside_pressure": 0
+      }
+    },
+    "outside_cycles": 135870,
+    "files": 96,
+    "scientific_acceptance": false,
+    "n": 7986,
+    "valid": 7798,
+    "before_first": 0,
+    "underground": 83,
+    "outside_pressure": 105
+  },
+  "units": "m s-1",
+  "bias": "forecast - observation",
+  "scientific_acceptance": false,
+  "peak_rss": 1390288896,
+  "peak_reserved": 551550976
+}

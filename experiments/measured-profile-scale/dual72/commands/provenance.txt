@@ -1,0 +1,4 @@
+# 388fe3ba21c165dbeb0b2f4bd5d933656d4dcc74
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) e2c7880fca64d89bccc3da084f3e42bb8206685ff69eb0aaf8734360db41c6f3
+cd "$work"; echo "87748dc684656796b5cfbe4f02e0b66e672320216b841204e649e1638f087456  gfs/index.json" | sha256sum -c -; mkdir "$root/sources"; cp --parents gfs/index.json gfs/*/manifest.json gfs/reserved.txt "$root/sources"; wc -l gfs/reserved.txt; awk '{s+=$1}END{print "GFS bytes reserved",s}' gfs/reserved.txt; du -sh "$root/sources"; "$py" --version; "$py" -c 'import scipy, torch, numpy, eccodes; print("scipy",scipy.__version__,"torch",torch.__version__,"numpy",numpy.__version__,"eccodes",eccodes.__version__)'

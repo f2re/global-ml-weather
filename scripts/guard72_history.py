@@ -112,7 +112,7 @@ def archives(work, net, dates, identity, sources, stations, inventory):
     return seal
 
 
-def paired_labels(rows, ps, issue, limit=2000):
+def paired_labels(rows, ps, issue, limit=2000, *, extra_lower=0):
     """Select complete U/V pairs by metadata alone, without using wind speed."""
     winds = [r for r in rows if r['variable'] in ('u', 'v')
              and issue+3*HOUR <= utc(r['observed_at']) <= issue+72*HOUR]
@@ -127,7 +127,12 @@ def paired_labels(rows, ps, issue, limit=2000):
         raise ValueError('No unique measured wind pairs above terrain')
     # The key includes provider, launch, UTC time, pressure and coordinates.
     pairs.sort(key=lambda pair: hash_bytes(repr(_collocation(pair[0])).encode()).digest())
-    labels = [r for pair in pairs[:limit] for r in pair]
+    selected = pairs[:limit]
+    if extra_lower:
+        if type(extra_lower) is not int or extra_lower < 0:
+            raise ValueError('Invalid low-level expansion')
+        selected += [pair for pair in pairs[limit:] if pair[0]['pressure_pa'] > 70000][:extra_lower]
+    labels = [r for pair in selected for r in pair]
     return dict(rows=labels, target_surface_pa=[ps[r['provider_message_id']] for r in labels]), audit, len(pairs)
 
 
@@ -138,7 +143,7 @@ def initialize(state):
 
 @torch.no_grad()
 def prepare_one(t):
-    work, cfg, model, data, climate, pack, ps = _STATE
+    work, cfg, model, data, climate, pack, ps, extra_lower = _STATE
     rows = extra(work, 'history', pack['sites'], t)
     unique(rows, set(cfg['holdout']))
     groups = {'inputs': [], 'targets': []}
@@ -150,7 +155,7 @@ def prepare_one(t):
     x, mask = arrays['values'], arrays['mask']
     validate_history(x, mask, inputs, t)
     a, updates = analysis(model, data, climate, t, x, mask, inputs)
-    b, qc, pairs = paired_labels(groups['targets'], ps, t)
+    b, qc, pairs = paired_labels(groups['targets'], ps, t, extra_lower=extra_lower.get(t.isoformat(), 0))
     path = work/'samples'/t.strftime('%Y%m%dT%H.pt')
     targets = work/'labels'/path.name
     with path.open('xb') as f:
@@ -173,7 +178,10 @@ def run(work, net, old, train, wp, add, axis, inventory, stage, seal):
                     dates=list(times()), check_dates=calendar, tags={})
 
 
-def _prepare(work, net, old, train, wp, add, axis, inventory, stage, seal, *, dates, check_dates, tags):
+def _prepare(work, net, old, train, wp, add, axis, inventory, stage, seal, *, dates, check_dates, tags,
+             extra_lower=None):
+    if extra_lower and not extra_lower.keys() <= set(tags['splits']['train']):
+        raise ValueError('Expansion outside training dates')
     if (stage == 'samples') != bool(seal):
         raise ValueError('Supply --seal exactly when continuing after archives')
     torch.set_num_threads(1)
@@ -212,7 +220,7 @@ def _prepare(work, net, old, train, wp, add, axis, inventory, stage, seal, *, da
     out = work/'samples'
     out.mkdir(exist_ok=False)
     (work/'labels').mkdir(exist_ok=False)
-    state = work, cfg, model, data, climate, pack, ps
+    state = work, cfg, model, data, climate, pack, ps, extra_lower or {}
     windows = []
     with ProcessPoolExecutor(max_workers=WORKERS, mp_context=get_context('fork'),
                              initializer=initialize, initargs=(state,)) as pool:

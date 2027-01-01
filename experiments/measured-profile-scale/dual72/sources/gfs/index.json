@@ -1,0 +1,18 @@
+{
+  "20220108T12_both": {
+    "path": "20220108T12_both/manifest.json",
+    "sha256": "40b3e2a60324a61b939288274a193ed0f296246ec20691e1a46852ba7cb4e626"
+  },
+  "20220401T00_both": {
+    "path": "20220401T00_both/manifest.json",
+    "sha256": "3180133031965c7b0d209de9c1b1d97b90d55b85a569413588960e4e49143137"
+  },
+  "20220708T12_both": {
+    "path": "20220708T12_both/manifest.json",
+    "sha256": "d8892ace14b69ce12096650edecae19657a30c02e5a24aa1433785347fcf1e1e"
+  },
+  "20221001T00_both": {
+    "path": "20221001T00_both/manifest.json",
+    "sha256": "248902b8cfa77afecbcd43c49c3052c163df664cf2d5b001318429254efba313"
+  }
+}

@@ -1,0 +1,4 @@
+# d8b5eeb656ba953f18f75268b3ee278acb4b92f0
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 3c51213719c0742cd77c07cbf3661a7c0c985216b8fd34973497e8df8e9c1dc4
+export CUDA_VISIBLE_DEVICES=""; timeout 100 "$py" -m pytest -q tests/test_dual72_misses.py; timeout 120 "$py" -m scripts.dual72_misses "$root" abda5d5ce0b77998f0cd4a3f129623d59b25282c092556213877dc6574b8bc42

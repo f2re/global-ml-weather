@@ -1,0 +1,76 @@
+Fri Jan  1 08:49:37 UTC 2027
+cdab638f0d4366c99f5124b30560b47d7f90ffca
+1ad9ac0565a1103873a878ba30d58356203f09b85f7aec0c68e554de93236c3d  outputs/extended_2023_2026/training/station_climatology.npz
+b1cb0c8582dc1b45daeeb7c47b25037fc8726adc149c8305e306149608f67904  outputs/extended_2023_2026/training/epoch-0081/state.pt
+3f6b1ca22cdf7db2425a3d755ceec789cba0549e9b91c166fa36a4b3e0f9b46d  outputs/s2_joint_clearsky_and_amv/training/epoch-0001/state.pt
+bb1d3618a3080b69aefd1398fa9d7924e37b350d4419705680f94d0544c0bfd0  outputs/s1_satellite_radiometric_warmup/training/epoch-0007/state.pt
+........................................................................ [  3%]
+........................................................................ [  6%]
+........................................................................ [ 10%]
+........................................................................ [ 13%]
+........................................................................ [ 16%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+.............s.......................................................... [ 74%]
+........................................................................ [ 78%]
+...................................................................... [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 98%]
+.....................................                                    [100%]
+=============================== warnings summary ===============================
+../../../home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14
+  /home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+../../../home/user/global-ml-weather/.venv/lib/python3.10/site-packages/fastapi/testclient.py:1
+  /home/user/global-ml-weather/.venv/lib/python3.10/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_adaptive.py::test_graphcast_import_is_level_aware_and_records_hashes
+  <frozen importlib._bootstrap>:241: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 16 from C header, got 96 from PyObject
+
+tests/test_batched_profile_operator.py::test_batched_profile_values_support_and_gradients_match_single_rows[local_enu_vector-3-dtype0]
+  /tmp/dual72-20270101T083904Z-055cb21/src-cdab638/global_weather/analysis/batched_profile_operator.py:54: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:254.)
+    return torch.as_tensor(values, dtype=torch.long, device=reference.device)
+
+tests/test_ecosystem.py: 18 warnings
+  /home/user/global-weather-sci20261207-release-final.06n7uN/venv/lib/python3.10/site-packages/rasterio/transform.py:178: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    return Affine.translation(west, north) * Affine.scale(xsize, -ysize)
+
+tests/test_ecosystem.py: 11 warnings
+  /tmp/dual72-20270101T083904Z-055cb21/src-cdab638/global_weather/connectors/raster_bridge.py:70: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    xx, yy = ds.transform*(xx+.5, yy+.5)
+
+tests/test_pipeline.py::test_arrays_reject_objects_and_duplicate_members
+  /home/user/global-ml-weather/.venv/lib/python3.10/zipfile.py:1541: UserWarning: Duplicate name: 'x.npy'
+    return self._open_to_write(zinfo, force_zip64=force_zip64)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_profile_verification_review.py:159: CUDA-specific comparison requires the remote accelerator.
+2122 passed, 1 skipped, 34 warnings, 2 subtests passed in 190.74s (0:03:10)
+
+real	3m12.202s
+user	2m47.031s
+sys	0m15.265s
+Fri Jan  1 08:52:49 UTC 2027
