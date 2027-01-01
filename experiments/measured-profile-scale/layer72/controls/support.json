@@ -1,0 +1,11 @@
+{
+  "commit": "f0f3b83f140bac2e0252484c7fe3bcda55f5edb6",
+  "climate": "d6543647483f0d470c8923e26ad8a4a33e3caaeb0843027032a7a49e9cef3589",
+  "issued": "5629e9f26b3d22af23d3aaa436cbbd9e10c6121b97dfb5556d30653e723da0c9",
+  "n": 285655,
+  "table": "b47be1e36a184643c0dbeafc1b5855729ad9b35d4c8152ece4ccf754813086a6",
+  "primary_gate": false,
+  "support": "3619ec2d554c4731e720efba83d96accf69c53a307f7689f89beee792e5e258a",
+  "peak_rss": 1401466880,
+  "peak_reserved": 551550976
+}

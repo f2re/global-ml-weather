@@ -1,0 +1,4 @@
+# f0f3b83f140bac2e0252484c7fe3bcda55f5edb6
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 3a70f38523d0565d73df1ee7fd2e83a5efacf227a744f1c7e93ffeb376bd35d5
+flock -n "$root/issue.lock" timeout 2400 "$py" -u -m scripts.layer72_controls "$root" "$work" "$rank" "$stable" "$net" "$HOME/global-ml-weather/outputs/climatology-mesh4" ec017d7ef315a84febffb645fe53fac30b38ab5d7e45fa64bca9b1623a228907 93dad3e14acd1e2a2b23d3e2c2040b5c51941103fde1aa42421e41d79a60f612 5629e9f26b3d22af23d3aaa436cbbd9e10c6121b97dfb5556d30653e723da0c9

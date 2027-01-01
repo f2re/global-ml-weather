@@ -1,0 +1,4 @@
+# de6d2eeba0d618742eabc81d194b47ab3cc4d10c
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) a887d47b7785ceee7dfddf422b18abeb3d5a252739bff97f5ab0283e444e6fa8
+timeout 2400 "$py" -u -m scripts.layer72_protected "$root" "$work/confirm" "$rank" "$stable" "$net" "$axis" 41a53cb3ff32356d55a0d59bc26e9dc2887f532663afe58dcbea2055f8b143c7

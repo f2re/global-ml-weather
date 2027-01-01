@@ -1,0 +1,20 @@
+Fri Jan  1 07:46:37 UTC 2027
+60ffc966ebab8d466fe3facfce282acc59b0b6e4
+........................................................................ [ 43%]
+........................................................................ [ 87%]
+....................                                                     [100%]
+=============================== warnings summary ===============================
+../../../home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14
+  /home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/test_guard72_zero.py::test_exact_stable_sampling_and_no_model_specific_deletion
+  /tmp/layer72-20270101T073946Z-7a81f27/src-60ffc96/global_weather/analysis/batched_profile_operator.py:54: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:254.)
+    return torch.as_tensor(values, dtype=torch.long, device=reference.device)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+164 passed, 2 warnings in 5.55s
+Fri Jan  1 07:46:43 UTC 2027

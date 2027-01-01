@@ -1,0 +1,4 @@
+# bfc3bbce747f65549e147d0e64b7cd667a94326a
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 6631f0782904b25e2b9778ec7fb8643b93aea0ebcf6212bf796d0199cf819c9d
+export CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1; timeout 2400 "$py" -u -m scripts.layer72_confirm "$work/confirm" "$net" "$old" "$train" "$wp" "$add" "$axis" "$inventory" --stage archives

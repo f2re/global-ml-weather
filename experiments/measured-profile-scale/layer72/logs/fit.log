@@ -1,0 +1,31 @@
+Fri Jan  1 07:44:32 UTC 2027
+64340a24550e6948b83df256117a2f1bf18f11f3
+........................................................................ [ 74%]
+.........................                                                [100%]
+=============================== warnings summary ===============================
+../../../home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14
+  /home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+97 passed, 1 warning in 4.40s
+p_le_100 75146 6189 10963 10963
+p_le_100 bce {'steps': 66, 'first': 0.6931471805599453, 'last': 0.15406039868004479, 'reason': 'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL', 'first_grad': 2.0628076264779627, 'last_grad': 2.85154519438793e-05}
+p_le_100 near {'steps': 74, 'first': 0.7278045395879426, 'last': 0.18707268986155645, 'reason': 'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL', 'first_grad': 2.0627086591339188, 'last_grad': 2.9053182542509213e-05}
+p_100_300 55700 18395 336360 51741
+p_100_300 bce {'steps': 92, 'first': 0.6931471805599453, 'last': 0.4399720481390041, 'reason': 'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL', 'first_grad': 0.9074577830076924, 'last_grad': 2.3867561313450944e-05}
+p_100_300 near {'steps': 94, 'first': 0.7278045395879426, 'last': 0.4737464943131192, 'reason': 'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL', 'first_grad': 0.9077638086575809, 'last_grad': 2.3335669523220565e-05}
+p_300_700 43621 3953 2824 2824
+p_300_700 bce {'steps': 63, 'first': 0.6931471805599453, 'last': 0.20685095181054136, 'reason': 'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL', 'first_grad': 1.749659568176236, 'last_grad': 1.5622847272354175e-05}
+p_300_700 near {'steps': 59, 'first': 0.7278045395879426, 'last': 0.23946857657965306, 'reason': 'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL', 'first_grad': 1.7497239135403202, 'last_grad': 2.3064058145928825e-05}
+p_gt_700 31031 43 0 0
+p_gt_700 bce {'steps': 20, 'first': 0.6931471805599452, 'last': 0.009906191438139627, 'reason': 'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL', 'first_grad': 2.178308567710677, 'last_grad': 1.43621908642301e-05}
+p_gt_700 near {'steps': 20, 'first': 0.6931471805599452, 'last': 0.009906191438139627, 'reason': 'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL', 'first_grad': 2.178308567710677, 'last_grad': 1.43621908642301e-05}
+all 205498 28580 350147 65528
+all bce {'steps': 68, 'first': 0.6931471805599451, 'last': 0.22697261930399115, 'reason': 'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL', 'first_grad': 1.6309281676992553, 'last_grad': 2.4177161376987425e-05}
+all near {'steps': 67, 'first': 0.7278045395879423, 'last': 0.26117367034515254, 'reason': 'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL', 'first_grad': 1.6310472299746515, 'last_grad': 2.0952819288602755e-05}
+Weights ec017d7ef315a84febffb645fe53fac30b38ab5d7e45fa64bca9b1623a228907
+Fri Jan  1 07:44:51 UTC 2027

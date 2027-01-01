@@ -1,0 +1,16 @@
+{
+  "task_id": "LAYER72-CONFIRM-20270101",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "parent": "f0f3b83f140bac2e0252484c7fe3bcda55f5edb6",
+  "primary": "protected",
+  "weights": "ec017d7ef315a84febffb645fe53fac30b38ab5d7e45fa64bca9b1623a228907",
+  "policy": "93dad3e14acd1e2a2b23d3e2c2040b5c51941103fde1aa42421e41d79a60f612",
+  "issued": "5629e9f26b3d22af23d3aaa436cbbd9e10c6121b97dfb5556d30653e723da0c9",
+  "history": "51d89a6922c4f742cffdeec617dc77bf4fcd1d06708b6ca430b4581bde6cf084",
+  "hypothesis": "Union of unchanged auxiliary >=30 m/s alerts with frozen layer_near alerts cannot lose a single auxiliary hit. Measure added false alarms, FAR and recall without fitting.",
+  "rule": "Use original layer72.json criteria including 5 percentage points lower FAR per lead. No threshold adjustment, same probability scores before protection. Frozen layer_near as paired secondary control.",
+  "calendar": "2005 through 2022, day 23 in March, June, September, December, hour UTC (0,9,12,21)[(year-2005+quarter_index)%4], 72 dates with >108h separation from previous release windows. Evaluated once. Original 144 issues already seen, supplementary diagnostic only.",
+  "budget": "Within original LAYER72 time and resources. No new downloads. Stop on missing dates, mismatched seals or overlap.",
+  "scientific_acceptance": false
+}

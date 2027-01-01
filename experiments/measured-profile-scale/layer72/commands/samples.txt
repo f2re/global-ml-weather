@@ -1,0 +1,4 @@
+# 48d2c05b9ae29a7d8d360f855512d261f9e3dbdd
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) f35ef00e79bc22a6e96f889978b63bd17ee22ae7824739308ac4fc2db1bef8a1
+export CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1; timeout 2400 "$py" -u -m scripts.layer72_calendar "$work" "$net" "$old" "$train" "$wp" "$add" "$axis" "$inventory" --stage samples --seal 23fceef24a97aa17fbb417dcb94d26d12a31426665d31bcca8268af65a19a6a8

@@ -1,0 +1,1872 @@
+{
+  "plan": "47bced69f9ec095204431cc39657ca2cf13ea9b89e2af1f27ce5363e13a250ed",
+  "weights": "ec017d7ef315a84febffb645fe53fac30b38ab5d7e45fa64bca9b1623a228907",
+  "commit": "d00c95e0924a48f31b6f2f6ee80bf104c7258b6e",
+  "split": "test",
+  "cases": {
+    "2005-02-14T09:00:00+00:00": {
+      "analysis": "debafbe8e1d8414f8645c98f1fe338cefed6a499c3fe529c8cc3ac46c4760f22",
+      "labels": "0dc35e4eb9c7419d40260893b23ca175e3b71eede29be6b5faa0285afa1574ca",
+      "uv": "3a31e7488f52e332f24f2ac62647dc223ed623fad39a73330c9fd0aca56f9a97",
+      "stations": 8,
+      "sites": 73,
+      "h3": {
+        "nominal_time_fallback": 60
+      },
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 454,
+      "support_sha256": "90eded5a34a30215763e26dcf7f191df763e9c1489e2a4a9d117176383dd8a61"
+    },
+    "2005-03-14T12:00:00+00:00": {
+      "analysis": "f402ba39370bb8e156ce8b47c51ca031fe6830cb7588faab8c152825e7c4ec2a",
+      "labels": "e61212a987ce51a35ac8a2c5a52db3543976979b2cc1af56b335b5a81ec859dd",
+      "uv": "b14df32b5cbd4f1f697c81818bb5a8a9c8e068b92dd79a98076524173a0ce907",
+      "stations": 7,
+      "sites": 45,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 489,
+      "support_sha256": "76c711b4b15bf0a3391b00f920d44fc262f2600062fc20571a82d9d7ef77ac28"
+    },
+    "2005-05-14T12:00:00+00:00": {
+      "analysis": "aba7e16509dadabd0f4c7428d9eceb9ed2284415c426c4eefcf2e35b13e014cb",
+      "labels": "0ad0e8255a6b8cdd1dc1d28103037198909b59de847642689792e52c7c863e3c",
+      "uv": "6c13839163eee2d71d2ab9fd3e38beecdb73b593b505f786e9ccea3705b58cfe",
+      "stations": 7,
+      "sites": 39,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 173,
+      "support_sha256": "e74485623e50a16b8e0a6fb354c6c777ed8e7dcf58e2bd59dfe083434ec0de01"
+    },
+    "2005-06-14T21:00:00+00:00": {
+      "analysis": "724a6f1d425ac150127dc47eb04b34b86306f3879b06a6ca40c09675bd94d6b9",
+      "labels": "817e423f6486531040581d75c3d3d8e171e4b69e812a5e16f27d258a6f644c4b",
+      "uv": "2d47b43c15529b8f7777748668087601dafbbb5d03726cc945b228b24b0dc3be",
+      "stations": 7,
+      "sites": 68,
+      "h3": {
+        "nominal_time_fallback": 78,
+        "launch_plus_elapsed_seconds": 1
+      },
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 182,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2005-08-14T21:00:00+00:00": {
+      "analysis": "037223906e9413836fbcb703799769ede5c8f753f8a0dbb8a3f7ffb6cf279009",
+      "labels": "af154b89c072bc5a6aa2c08ee4df2286c55607e7f989113805a344e2212ceb67",
+      "uv": "ece51a48519dd48e0009403eab81aca47376fdeddcbaa385a2cd9f0cab3ea658",
+      "stations": 7,
+      "sites": 67,
+      "h3": {
+        "nominal_time_fallback": 31
+      },
+      "raw_pairs": 2000,
+      "pairs": 1995,
+      "events": 99,
+      "support_sha256": "d04811205e83a4a8093597b7ecffd258fc6200e59ab56da15464d1b128c6307d"
+    },
+    "2005-09-14T00:00:00+00:00": {
+      "analysis": "e1ad02d6d1d73386a25e7a643b0a0bc067245657fc45fa7696485302693a5fba",
+      "labels": "5c7723cb92dc1d3969e82b28795218d6a5f97157143e3811d1b3dc8eec1b9ed1",
+      "uv": "a5280b4c2ace9555ba16d31461bd9e2721c00e2785a63d53cfb95ee5569b6a1d",
+      "stations": 7,
+      "sites": 35,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 284,
+      "support_sha256": "08c4f3a0c13bcfdb30af0284d0ccf86ba825f84b8715d6685435d2a05d90a404"
+    },
+    "2005-11-14T00:00:00+00:00": {
+      "analysis": "d81cc0d2c1985f07baf8b5a0ef6941a47b4094438bfe2f58c0090d8f02cf56fc",
+      "labels": "46e1052824f66ee9d6cf50e638c3b4b4f08630441d568de50d9b39160539b582",
+      "uv": "d5364c4cc8b8fb4f4b77ea100162ec785b131895c84924da7cd12994d2c2f0f8",
+      "stations": 7,
+      "sites": 33,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1995,
+      "events": 419,
+      "support_sha256": "7a6f90e07f58825a6cb47117c65fc4e7519c90a8c6e116542c32e9e5eab9e577"
+    },
+    "2005-12-14T09:00:00+00:00": {
+      "analysis": "ed67cb19332b8d141e6b05e77289103a0b430888609b811222d234d990312301",
+      "labels": "4fda09a002fe645ac66426f28c20fecf39c82b2364d15554b6702ef323cb6b14",
+      "uv": "e5301b7aa955092e1d727916db929d20349c62fe25160478bf6b0d60bdc13d06",
+      "stations": 7,
+      "sites": 74,
+      "h3": {
+        "nominal_time_fallback": 55
+      },
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 573,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2006-01-20T09:00:00+00:00": {
+      "analysis": "63ad54c0c7abf9910c18cd00b25737d88cc18473d9d14a4deb99f4ac47b7c1b6",
+      "labels": "0993c633604fed16498a52c3046a1bace2c613e3018c5f8c657905fe631893c0",
+      "uv": "c8c82f4c14d4d9ea1b3b9477d65250aa4e089998684578b5950defe0be5bc149",
+      "stations": 4,
+      "sites": 73,
+      "h3": {
+        "nominal_time_fallback": 79
+      },
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 419,
+      "support_sha256": "175dc6b221175f2048bd5e40539c356da86d6518498c4b2484423cd8135206ba"
+    },
+    "2006-03-14T21:00:00+00:00": {
+      "analysis": "09eefdc0c2c14455968279cd17db9539aad6be018832baab12dce1cb2933be10",
+      "labels": "ab2b3a657be15fb43317cd6651ae928222b6081d541c699e2829563cc73a51d2",
+      "uv": "c30308927dc615069b21fc472b2ef4fac67c56efdde3c358bb31a321c9a74cca",
+      "stations": 5,
+      "sites": 66,
+      "h3": {
+        "nominal_time_fallback": 77
+      },
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 372,
+      "support_sha256": "3b5e1687b589e3c25cc1027b905eb6330dbf6efb116d6623980a5e2c2c20f005"
+    },
+    "2006-04-20T12:00:00+00:00": {
+      "analysis": "1a68192c5c71918a2b74c3623ec164cb64d9c18dc8f7ac33c242c0c9f4b9c94d",
+      "labels": "fecdc3cdb53f931f27c0570541d76b80957927a61238597ffc4e117a76ed47bf",
+      "uv": "d35871b87d382adf30c56dfe348ad4e58f34b078c62ac9b2a73b2fc5720ab35b",
+      "stations": 5,
+      "sites": 44,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 211,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2006-06-14T00:00:00+00:00": {
+      "analysis": "e200620af4bdb34102f7b4c472c2c3bcb13bab7e8da3438c4a88bfb20bf1a3bf",
+      "labels": "f04ecda77798ddbcbeb111c387c885a041aa1e72eaee56c421c7312f2e0a0b75",
+      "uv": "db1a0210d3a0ce597ce7622ddfbae9cde62ea3fe78eb11222df95bebba22789c",
+      "stations": 5,
+      "sites": 35,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 182,
+      "support_sha256": "90983324fee40c0d0c77ee13050c8ffe0b8e09a99df58a13ceff9c03d3373e87"
+    },
+    "2006-07-20T21:00:00+00:00": {
+      "analysis": "7449e4737a62c6510cfd934cd84518f2e89f89f38c8c623d887182e8be2f7f56",
+      "labels": "08ed1fcf3ea66f3667c6a1b6ca00dc6c4995c44709638956385456e784991d42",
+      "uv": "ca286fdca7ddbf9c1ff5392979eb586aed06439ac1ba895d484afdc395543493",
+      "stations": 5,
+      "sites": 64,
+      "h3": {
+        "nominal_time_fallback": 32,
+        "launch_time_fallback": 6
+      },
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 143,
+      "support_sha256": "cc66fb7f49b270f23486e74b1d83e5fa5581b399d22112b60111d2d637e62b98"
+    },
+    "2006-09-14T09:00:00+00:00": {
+      "analysis": "35acc647c32826957219c95c6ef6470d537afa21574410e8463c04cba415ffc3",
+      "labels": "8d1f3aaa6563b4c630523dcac0a87e6e225ab88638f2ed7802f2b036fb1bf4ac",
+      "uv": "6757dfe6a134a2023f71e869f479f3f85853b8824de608ad56b4e3daca81353e",
+      "stations": 5,
+      "sites": 71,
+      "h3": {
+        "nominal_time_fallback": 24
+      },
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 110,
+      "support_sha256": "30fc52847ddaad550a13fbe54ef460610141c10f74919c00c1ab11bcd879175d"
+    },
+    "2006-10-20T00:00:00+00:00": {
+      "analysis": "9b4a6f6cc8dbd52bb73a9b66007de66b3c8c6dd5ec6d1ca7bbf41df8932c739e",
+      "labels": "f3705e8faa3a1a39d9b2346cfbc232228fe58f3a8a621f0ea5f654efccc297af",
+      "uv": "b5bb113de811baceb7fd580b7aefb6331389062dfe60a1b7c5c4cfdba49be7c4",
+      "stations": 5,
+      "sites": 34,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 342,
+      "support_sha256": "5005385e9741c8b17d397fd06dbbe4e9809c05220da09f2f130b72363c7ad606"
+    },
+    "2006-12-14T12:00:00+00:00": {
+      "analysis": "11f4c4fa4b0bf8fe6323dd2c21f322fd3d2ab191015f609c49ace1d87fb761b2",
+      "labels": "54e33433746a6c93edf4e4f2f1724af6735032b2660a574264362cd7d5c4078f",
+      "uv": "7dd7447f7318e3697ce84cdfbeafb8c0fbe0308c1cd44edc69a3052029815748",
+      "stations": 5,
+      "sites": 42,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 513,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2007-01-20T12:00:00+00:00": {
+      "analysis": "51094d45c14c5aca55d2bca4e3615318c2ab8baa79151a593b094f2b92f119ba",
+      "labels": "9f7c234978121802ca9c76f4a9d5e7e6bbb99319ec7144656eb49e7a3a6157bc",
+      "uv": "f03b6a7ed09e5a1508c25cd17807fd7a4928e34184101c90797ced9ef04b05d1",
+      "stations": 6,
+      "sites": 40,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 603,
+      "support_sha256": "6fd1643379b5dcf48490b62502ec79fca5b34f305eb54b67b241ee890d66e917"
+    },
+    "2007-02-14T21:00:00+00:00": {
+      "analysis": "5bc2b68387e67f5f620576075a2e30b52b754b2d4256c4e656542d4717ed9846",
+      "labels": "30fcfd14230728e953c6a7f93c803d72866852b2b8725547d30adeae6227f71f",
+      "uv": "bc071d8cfd92fce77abd65d9370579f1807fc2f7a9fafcebc1bc243555b32244",
+      "stations": 6,
+      "sites": 65,
+      "h3": {
+        "nominal_time_fallback": 37
+      },
+      "raw_pairs": 2000,
+      "pairs": 1993,
+      "events": 352,
+      "support_sha256": "da8f152aae2c1c7cea321b64b615962f43679f07763178291701c779b61930ea"
+    },
+    "2007-04-20T21:00:00+00:00": {
+      "analysis": "e88ac3f6dd61de91c827cb673c7fb88817cd24ebc3c2f70ba907d152b1de647c",
+      "labels": "c9827c15efaf5f3a8c2372fec6d2e8d0a88df14ad8cb36a7359eabad48be97e4",
+      "uv": "ded835d1e18d97c2f4ad451a4dc60929ad29fe6a0ad8c397cab66736963815bf",
+      "stations": 6,
+      "sites": 68,
+      "h3": {
+        "nominal_time_fallback": 32
+      },
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 241,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2007-05-14T00:00:00+00:00": {
+      "analysis": "4ea2a7b7831239964a1eb38cfcaef7291a487e59a40558a041ceb773ba71b04e",
+      "labels": "cff11dab9fd8330aebcfe9c74ff56809810ba271aed16dbe0f74ae2869c5eb4f",
+      "uv": "7989320a4de1007db25173d7edd5d39e4512ceb1b0bf7eb1fd98fc3508a62b1b",
+      "stations": 6,
+      "sites": 29,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 195,
+      "support_sha256": "6c2f97efe0973cc0249dc727f36549c09c80962dcc3615037b7a5c893c8e27fc"
+    },
+    "2007-07-20T00:00:00+00:00": {
+      "analysis": "ff03e9eefea475bdf6573131364e1ff993985efc7cc0dbdc84c6a2d00397627c",
+      "labels": "3a175b828257c6feaf73d3cfd8f3aa2d5f0b860c8e3c271a51fa7bc46e44f44b",
+      "uv": "06210563a9549b06f3c271930c957b9ab4b88a91133a2c309b4fba93efa8f015",
+      "stations": 6,
+      "sites": 33,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 173,
+      "support_sha256": "f078862d05c4040a33668c1b7e51c892067eef7d22406f9773736388eed8c0d4"
+    },
+    "2007-08-14T09:00:00+00:00": {
+      "analysis": "a63decb5151489fdda1aaf987d576cc868e3b501e133d7cb413ef593fe8534d8",
+      "labels": "e7ba784a04b519361550955f072f266b55921f754adf2b22db299d211d73e83d",
+      "uv": "d355e7e76e5b971e04b134a870946812f0244e7e0e589a1ca7972b53b47c53dc",
+      "stations": 6,
+      "sites": 74,
+      "h3": {
+        "nominal_time_fallback": 25
+      },
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 201,
+      "support_sha256": "8d5a5f0d2fa4438becb05021dd6b590cb7841bf5d56065de490b073f5fd2909b"
+    },
+    "2007-10-20T09:00:00+00:00": {
+      "analysis": "41a98bd006749c7ac29926db752a28d251fdb20790ecc4350faa3d05b2be2666",
+      "labels": "e778e0fffddfa61bf1980d6a13c2cddc4164527299caf51fe34375ab043423dc",
+      "uv": "02f549dab9a9bbfe589fbac73bbf811d32c71aa08a1fa55557c9990e5e05336a",
+      "stations": 6,
+      "sites": 75,
+      "h3": {
+        "nominal_time_fallback": 28
+      },
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 307,
+      "support_sha256": "ba27dba433d33d0a2e4ad675523f8b6fc08f8de71892498d4cb50151e559def4"
+    },
+    "2007-11-14T12:00:00+00:00": {
+      "analysis": "c0943a612ad26476eba3a82a7536df9d7debf7bfdbf80d428ec077fd20a6ee6f",
+      "labels": "fd44d9a5a7459ffcc3682039727b5981289cb214148c139b0d872c506ab37d59",
+      "uv": "fa947f8cf039e4ae44d43ec200ddb499446aead1625f966593710be583de8936",
+      "stations": 6,
+      "sites": 41,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 335,
+      "support_sha256": "9aed4fe0cf5b9db30a79e7d87e8adb3c80967399611ff946b329e5dbbfccac2d"
+    },
+    "2008-02-14T00:00:00+00:00": {
+      "analysis": "39af2de36d3cb2dfbcf62dd658932ba726ea9811296957675886aee428209a96",
+      "labels": "83a0a6fcb4123a220720f0b2b007749c8b94850eb4a7a4b14117e34f89752a90",
+      "uv": "5fc180049e3ccea26ff2e13b9b82490486f7d69c56190a0ccfc50d6f722fb0e9",
+      "stations": 4,
+      "sites": 32,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 343,
+      "support_sha256": "6e46b23fe86ff3541b187524c370979a9dc128761ca1b9ed5e2187a35b22ba1f"
+    },
+    "2008-03-14T09:00:00+00:00": {
+      "analysis": "a1247ee63f9a86532d5bff9cb0644c408ce6215c2242721c4785aa999f47e443",
+      "labels": "ea9616cded93dadd556723a394e19950af691012777deb3b8d925bf7090f596c",
+      "uv": "d6238d1c44a58bc6458e9428d64110bac682d5d8b757116907ac21e706472c09",
+      "stations": 4,
+      "sites": 75,
+      "h3": {
+        "nominal_time_fallback": 21
+      },
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 314,
+      "support_sha256": "d16f35256f2eea00e0b94fdab1e4a7973cabd52bddc01c42dd9b2a86b0029022"
+    },
+    "2008-05-14T09:00:00+00:00": {
+      "analysis": "e81ca3ffbb13dced8f0b82adae245e6d90f1f2bcbda62a23937de53d7a1965f0",
+      "labels": "11cba041b3d27fc361e0933045f2f9e5d23aa76a68c06f0493931bd02fae48c6",
+      "uv": "665eef66c069f94311fda1096ccafa6f4a37dbee83a166acabbc7f1853e509be",
+      "stations": 4,
+      "sites": 71,
+      "h3": {
+        "nominal_time_fallback": 28
+      },
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 277,
+      "support_sha256": "814dd366db46ee39f7f13764350ffb150d0d5642d4cf62d41d02ea22c239f06a"
+    },
+    "2008-06-14T12:00:00+00:00": {
+      "analysis": "0b7258767319c45e987d858410be7f651c88e299edc08b37ff9664a98c336a2b",
+      "labels": "883e389e440446894d95d03ac2e24091232ab8e788df34450c5141ce111a724d",
+      "uv": "06d687aeedbde944bef4f69b5c00d9a4e882f29461e3b8b13d97806df9e87c9c",
+      "stations": 4,
+      "sites": 36,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 154,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2008-08-14T12:00:00+00:00": {
+      "analysis": "6907f69406c04c67dc55ce45e168d4ee018cad59bfe572300fc7c22068e29249",
+      "labels": "92d17faba735bc6e5030fc4b55f67975c0346fbac0d1528dafc5dc20492fa3d1",
+      "uv": "0024dae0e2f3a7c083551fbecf71be2bc7b71bc12b92f2bcebabb75f882d2c8e",
+      "stations": 4,
+      "sites": 42,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 162,
+      "support_sha256": "263a80e550c1a22429725d09262ec3b513767924ca82213046aa649413feaa57"
+    },
+    "2008-09-14T21:00:00+00:00": {
+      "analysis": "cd4105d6d8948649a17a100d563841765f1ebfee408152c6eca9612ee4c54faa",
+      "labels": "aba6a6ae3c7836b03ac3b66aac1cddf3b99aed1def7401c6f305730dc85b946b",
+      "uv": "fda915f49a51584845372f14ce3b8402b8a7961591298b25996be9682c3d2aa1",
+      "stations": 4,
+      "sites": 65,
+      "h3": {
+        "nominal_time_fallback": 33
+      },
+      "raw_pairs": 2000,
+      "pairs": 1994,
+      "events": 186,
+      "support_sha256": "a43980c9f9e2fb00b3dd90be8f1ebe6a4bc259f9a7a838350d052afc77f017f0"
+    },
+    "2008-11-14T21:00:00+00:00": {
+      "analysis": "2c5df614d21d30a53932526ab43026ffa2ea08e065bd64919baf25233fc28330",
+      "labels": "64b38caf9c8aa92ab3c2b5c6e5e332b7ddd5cd3d09eed37781e8350789f9e143",
+      "uv": "1783e6bd1679b147d2216a1e9e677f3042482d9fac10347d8b73759aead43e05",
+      "stations": 4,
+      "sites": 71,
+      "h3": {
+        "nominal_time_fallback": 47
+      },
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 380,
+      "support_sha256": "8569ed4eb8cdff5de6224cb9f08183bfe2de874f6e16abf24bb2661b8f8e34b5"
+    },
+    "2008-12-14T00:00:00+00:00": {
+      "analysis": "f62bdfe101ef8cab354dcfc485ba28a3a4e0529b5e3af7bf28ae94a97033c29c",
+      "labels": "c63432b0ddc86152c21ad5a4dc46a3c80ec67e8ed99b74f9095817cfd795dd71",
+      "uv": "e69216427cb5ea324f2aa7e04d63a38c0a52952239fedcb6fc2e20913a1df761",
+      "stations": 4,
+      "sites": 33,
+      "h3": {
+        "nominal_time_fallback": 2
+      },
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 445,
+      "support_sha256": "618c5184fd18ad7800d54a082ea84e2d39fe11c9b46253477427797735608e2c"
+    },
+    "2009-01-20T00:00:00+00:00": {
+      "analysis": "8fdc0029fa1cfb1da7ad9950d41fb270ce1575ef378fcae23d77a2c3ba93578f",
+      "labels": "6ae524b44e31fbf2a24e7c9cd8e4b4d76ceb4fc345f83649f6132072f6f936ce",
+      "uv": "0fe1be882bc3b0bbbe2c8027d172d96528db04d1838632ff51f7094317c6494d",
+      "stations": 7,
+      "sites": 32,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 376,
+      "support_sha256": "580d8e932150e303241674bad7a8b32bbe5308bafdfa1648f66e2b5d6f99f0b5"
+    },
+    "2009-03-14T12:00:00+00:00": {
+      "analysis": "903e6d677a3268ac788cdde55eaa5b33296bba76534e7924a7d454d4892ed11b",
+      "labels": "4fe2d0e88cd7328ee8330827d71a8fd38e7ec32019d25c6370b9bbcde04379af",
+      "uv": "4dd8eb5c7564aae413f3b814a1f35553e67132c12913353be466993038a332cc",
+      "stations": 7,
+      "sites": 40,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 289,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2009-04-20T09:00:00+00:00": {
+      "analysis": "c2d4fd29349761841271daf0cf732850d19311cc36661cd37244228c55f30f63",
+      "labels": "bc0877da4c5a7f3eb8aca8374ed53a322c26f04c1bc5edbb08d2c51e39262953",
+      "uv": "80bed6e33ed70215885a4d9c872e62acb8ea1b8c2c5169cf8d6992a349980f39",
+      "stations": 7,
+      "sites": 76,
+      "h3": {
+        "nominal_time_fallback": 20
+      },
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 173,
+      "support_sha256": "6f7506ee1fbcb8911ece487e8f25c5892e0e6b5565fb64d81cf73722cb443ea8"
+    },
+    "2009-06-14T21:00:00+00:00": {
+      "analysis": "c2f83adcef2488c9aef641ef8c2ebfa99bfcea266cf860788a26f765e8e3f68a",
+      "labels": "cfd93ee521b961322951f5a6e90152aeb0433ed508195ae213cd0920524f765a",
+      "uv": "f66484636788327592f07dd10ad896fd14b7904f9501848e21877324e0eeea45",
+      "stations": 6,
+      "sites": 68,
+      "h3": {
+        "nominal_time_fallback": 35
+      },
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 253,
+      "support_sha256": "0732294b44bc586a66fa9bc931e0771daadebfca61861c115a81fda8bffa35f5"
+    },
+    "2009-07-20T12:00:00+00:00": {
+      "analysis": "e4ebbe55e57589594512efe17611eb4e90fb2414a92d8647802131419889704b",
+      "labels": "b2e4464b4aa2e431bb50b428e3dffc489e36b2456f29b71fddd7c1eaf6e79889",
+      "uv": "553d799acff8599a138e07680df657b91a7b0279be6218c5f3b0d47777104224",
+      "stations": 7,
+      "sites": 38,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 289,
+      "support_sha256": "046073a535d9b7b20a6d721f8e4d5fe5df7f704185fe809cfa3a28d27403a757"
+    },
+    "2009-09-14T00:00:00+00:00": {
+      "analysis": "162420b954780476de741243b9c20624fcfe848c522aa806ec0b6460e59173f4",
+      "labels": "2bc0fa6ffe11054ad32a535b065ad9fdd3967f353e21423837dd4ac8b636385e",
+      "uv": "64d24a4b1296e2d9171932eeec25109299b068d6cc7383bc85be39064f66c752",
+      "stations": 6,
+      "sites": 35,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 182,
+      "support_sha256": "89c5c73975cc088274a07780c23bd1e9b1b4cda43b0ee4f6dfef36b4b80a79bc"
+    },
+    "2009-10-20T21:00:00+00:00": {
+      "analysis": "aff8e98ceaae8e40c057399a7cbc286b570a873ef57d6c95c13c5913f6db2277",
+      "labels": "a62b77f9d6515a6900a2ccdc5d3a677ff87060a8c51a52ff524df33d762c706d",
+      "uv": "f869d6fb33a0d1925d24b841bdfed6a1d51a92ef3199bb428b27251a3bc3e925",
+      "stations": 7,
+      "sites": 69,
+      "h3": {
+        "nominal_time_fallback": 43
+      },
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 243,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2009-12-14T09:00:00+00:00": {
+      "analysis": "0a4434d510a0dfb001715c3e00811a5529bdfb955ed8c2fd4d3132d9d2bad80c",
+      "labels": "0c8dd234db4be79ef9ebc8159a79a3007cc62a153b3ea6181721581763fe10a7",
+      "uv": "d4d6bde09334e692fb462cd63aa59dd5fbcfc31b0926e12ec3139276f04e930a",
+      "stations": 7,
+      "sites": 72,
+      "h3": {
+        "nominal_time_fallback": 42
+      },
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 335,
+      "support_sha256": "da005de5766b6204539fbaefc078f67d032a4bcb159dcddcbdfe57b8f29e82d7"
+    },
+    "2010-01-20T09:00:00+00:00": {
+      "analysis": "0ef702ac4404da30ff28e27bd2d16aaefc5133258627bcc99b5a00774a64db80",
+      "labels": "9cb9f6740ad4531712a9ae2cd01bf1cbd81a8d9eb161a21e611de6712c0b8a94",
+      "uv": "97465b2b478cba5c58d529b36ecfd34af1ef028cd6b6500bfc2e5a7bcdcdafa3",
+      "stations": 7,
+      "sites": 73,
+      "h3": {
+        "nominal_time_fallback": 38
+      },
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 394,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2010-02-14T12:00:00+00:00": {
+      "analysis": "209328fc74181d97db3577e5d7f263fd5407011e4b928e31146c3bdbfceca816",
+      "labels": "d23e996ccb1f34f661a0d532a80957010458d22b8fc6790e085cc8a6c28eedd3",
+      "uv": "0873646a2946c801194f2679d261b398bb6e8d7a7a54965a9aab1c77aa17af62",
+      "stations": 7,
+      "sites": 39,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 294,
+      "support_sha256": "5be7a208dc0f24b1536e63c0778e2edbf275965b8b4c7dd09239d11d7555cc97"
+    },
+    "2010-04-20T12:00:00+00:00": {
+      "analysis": "13a2cb71af1d369fa7812fc51480281c49ba7518c289d5a931ce767bd426eaee",
+      "labels": "6ca516742b97e8b2a712027c37baedbb07219ea0ae31e8dced6fd907790c7b5f",
+      "uv": "16da735dafe066e8178378a22df85fea8329c496dbe029e759ecc07c957c3623",
+      "stations": 7,
+      "sites": 44,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 316,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2010-05-14T21:00:00+00:00": {
+      "analysis": "923cb71797e18349e2c9c83cf52431258f283b826cb5ceb7e430053352f23ec5",
+      "labels": "a4351e1a58d350d7cef284d1d19e0d3f000430f9beeeac40d1d74686ec9718a3",
+      "uv": "5f5bb41b48ce3e766ded8dd0d1325ad1460df3915de0e3104eeeafba1cfd6293",
+      "stations": 7,
+      "sites": 71,
+      "h3": {
+        "nominal_time_fallback": 35
+      },
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 174,
+      "support_sha256": "49bfd9b71fb5271ff485129d33d4d369a2cd36e01457a6dc0db995bc70b85936"
+    },
+    "2010-07-20T21:00:00+00:00": {
+      "analysis": "4c78014958f9b488990c9d37731cabcda26fb774d714242335e1f9e4948b7281",
+      "labels": "135eea14fa181f72318cd84babd5df945e673facef84b9ee40622752d5002858",
+      "uv": "114cf6a9abbb6499f28ed60409c4fa1dc5cafc83e432c8ad3a0fa68a76b64cf9",
+      "stations": 7,
+      "sites": 67,
+      "h3": {
+        "nominal_time_fallback": 32
+      },
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 126,
+      "support_sha256": "b56f00a4063bd8fcfdf88f4fc2802ddc175bc1943975ae53dccd56c65fc9d6b3"
+    },
+    "2010-08-14T00:00:00+00:00": {
+      "analysis": "115247f21a2e810027770a7bff5cef9a465751f7cc5e5c86a8cd160f86c13064",
+      "labels": "0daa90dc10bf20136443a632a4e86173399e480373647fb0239b75344733f9c6",
+      "uv": "f6eb89dded82f407345345c17897e0e9a1f0119847760b2a1fd3621bfa0f68f3",
+      "stations": 7,
+      "sites": 35,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 214,
+      "support_sha256": "2b1df2d853d72a525e4b8c3827f8374c028e98dfe70f9162c4cbeb15993b9a25"
+    },
+    "2010-10-20T00:00:00+00:00": {
+      "analysis": "68bac61f2ed93d68ec0d1cd192fc6e60bf7460506b54725648cff6a8038e4993",
+      "labels": "0fba9e2137c0610e307669380c9f4995b964476bf7eeadd0eaab4b0aa7ba0e66",
+      "uv": "987795de45f8a5ba95ad63b24d62955239669a4f8ba602e8a19ee0f9752b6570",
+      "stations": 7,
+      "sites": 40,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 298,
+      "support_sha256": "3906f3d9186f8fd7e5907bff79e1587c89f7ffb21b825066851d21f34e7279a2"
+    },
+    "2010-11-14T09:00:00+00:00": {
+      "analysis": "af6e2c47691fbc66b6b67ea0a13d0bfa47894cf9a40e6381e4032b9dfce10543",
+      "labels": "e2fa6c7c87892253a507decdde507d2b916ee75d332ffd56e83f86495cf0eba9",
+      "uv": "9cbdf0fc2b56694057f136273006f85ba83aaeb03ce4b61e1b83c049a41bef69",
+      "stations": 7,
+      "sites": 75,
+      "h3": {
+        "nominal_time_fallback": 35
+      },
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 373,
+      "support_sha256": "a9ac622c0630d748c0bce54b03c447bb1b8d58369a76b011488a49252620e283"
+    },
+    "2011-02-14T21:00:00+00:00": {
+      "analysis": "0ea6847b4932f2a240c67f89e75268f520407b989e4a6c0af17b7c1f81458a82",
+      "labels": "cb8442965679872aef3cd58788030c22a7b037ea756c395f0c07d46bac568a57",
+      "uv": "5d3f5f568b0ff72e4ff7b41c3c54c17426292d90fc1fa0d3305411fa31b8df4b",
+      "stations": 7,
+      "sites": 67,
+      "h3": {
+        "nominal_time_fallback": 31
+      },
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 325,
+      "support_sha256": "064c8a34a64c19608be5456c60e5f5e9d28c6c5760f4bafad25071f6809a1911"
+    },
+    "2011-03-14T00:00:00+00:00": {
+      "analysis": "55809dc31f95722b271677ab5a642280f6a1a35e48132bd776607cede219dd56",
+      "labels": "9a2cd058a581a0fce0f6b653fad028422a705f693e11beb9cfeb8181e7278f59",
+      "uv": "ba4a3cd492bb88216e3f6caecc4fc6d86412de74aab9040fcef993536b646bf0",
+      "stations": 7,
+      "sites": 34,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 211,
+      "support_sha256": "8dc83137a7c2f0b6fcbaf8de945d2516f4a4df7e6dc3a00cf786eeb3d4c8d97c"
+    },
+    "2011-05-14T00:00:00+00:00": {
+      "analysis": "c7aa632b15e3f443519c7780bb51be93d891a31150fe91b400e78dfc4705c167",
+      "labels": "923c3d19d789fcbd00df58ca68c5a50a471cb755fe4d3bb5358ea22648de7474",
+      "uv": "53f01438ba9e1f22dd11e6b1cfbce739508eca3ca4eb37d7de4582aeddf35963",
+      "stations": 7,
+      "sites": 35,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 256,
+      "support_sha256": "34d6d79969fa42686d2c644dc880a9794dd6bc7e0c71d7ea14860f795d5a1ffb"
+    },
+    "2011-06-14T09:00:00+00:00": {
+      "analysis": "9eb33cbcac03e977403c1e6ae057d924d4c4387314aeac5d63ee90490a51aa30",
+      "labels": "9500df429403b778b469edff8bb1957a9443f0dc672f72a2bbf41d31b5eea721",
+      "uv": "753b15816379b0f0c77df26f3b1c0c4c02bb57b4b13725d076b124c9ddef0f3c",
+      "stations": 7,
+      "sites": 75,
+      "h3": {
+        "nominal_time_fallback": 22
+      },
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 181,
+      "support_sha256": "02c9c487f63ef9a1000154c37a406faf6f26adff232eede3c66e6d1b47203b33"
+    },
+    "2011-08-14T09:00:00+00:00": {
+      "analysis": "2e9d9587a1c36d976267c8fcffb2844f4ffa9500ce61498c3ddf18bb172b2397",
+      "labels": "00e8d6a0390ee5fa8200d35cbffd4e3c96d9a6f7b7c4b7ed27490cc82c95af34",
+      "uv": "e521f0fa7136acd6d9063a499810ef14c3b3e9928af8ee29b47eae11c3203333",
+      "stations": 7,
+      "sites": 72,
+      "h3": {
+        "nominal_time_fallback": 21
+      },
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 187,
+      "support_sha256": "4a7f5c79f25b197556e23f17f65595b29329ab28d30bd996c3d3556b09e1d1c7"
+    },
+    "2011-09-14T12:00:00+00:00": {
+      "analysis": "2275ddf87dc0e615294ae58ec6abca4ce2e2d5502c202fc707d9d041daae0ca6",
+      "labels": "2b550c28ab99b05670007a6b301f86f4c6fa2f5558a10ddc36b4d9231f56fee2",
+      "uv": "7232dcfde070109d7694ff6502c50ad754a0cbd4c4fe14935518ceefbf68c6ec",
+      "stations": 7,
+      "sites": 38,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1992,
+      "events": 251,
+      "support_sha256": "1b923162cc333facacca6681e7ecae490a9f51d0a9ba46993337463ca42f191f"
+    },
+    "2011-11-14T12:00:00+00:00": {
+      "analysis": "54df47425618b30c6314241b6e07d106d8eed97240ff6e4ba1367543ed2296e1",
+      "labels": "6494a9b1347d4c0d5bb0fe6f8c13c0844082af86ef5afc71f90d5c8f2e3258d0",
+      "uv": "6b02fbff50ca99c881727b798cf6e81e88531681c55cf4d318e2c89f73c2e8f2",
+      "stations": 7,
+      "sites": 38,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 395,
+      "support_sha256": "d213b11ef8b0310a8744d5ea5dc22299bb7a25cf50e85d8d6ebe291a748ff9fc"
+    },
+    "2011-12-14T21:00:00+00:00": {
+      "analysis": "f52dd3cee5956c7be29a1e32967cb6b3ca3bac4cb44de4e9f8773509e698d8a0",
+      "labels": "f7687d6cb876bce91c5a9d6ecf70388265d59532fcfb9362164645e7d67d9d7e",
+      "uv": "6ad52519c5126fc3dcc5d859facae07190db24c7f7193d679b8cc590e530e970",
+      "stations": 7,
+      "sites": 69,
+      "h3": {
+        "nominal_time_fallback": 26,
+        "launch_time_fallback": 4
+      },
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 575,
+      "support_sha256": "7610ef68d80b5288fd2145559cb1496be06eee64caaf24c19a17f8a36e30ca3b"
+    },
+    "2012-01-20T21:00:00+00:00": {
+      "analysis": "7e3a521d5193ebee5210b69a49d0925fe14c8a102b6bdf5b894bb1894814c764",
+      "labels": "061c1329febfa5c928ed6429dcc9ac278dd0c621f95b1f5c4ff11de9e5344b69",
+      "uv": "4243053c4be48156a95b38f7ec4cffe74d18b385ed9f690798d406af5a8f4356",
+      "stations": 7,
+      "sites": 68,
+      "h3": {
+        "nominal_time_fallback": 29
+      },
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 425,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2012-03-14T09:00:00+00:00": {
+      "analysis": "123cacf2c1902a44ad667231aa1f50147a84930d7da71dd13d3dd9bcadf797c2",
+      "labels": "78f276eadf22b29b025734809e31a4e03b998ce81c36f8f0a166f8edcd5d7c4d",
+      "uv": "d5685713042c9cec62383ebdd7949c3316730f63c9539efbfb443abdc58bd8fd",
+      "stations": 7,
+      "sites": 77,
+      "h3": {
+        "nominal_time_fallback": 24
+      },
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 194,
+      "support_sha256": "627c6aff362006b55227287c1e8ad7986fee754e25e44b8fa200e56cdca444b9"
+    },
+    "2012-04-20T00:00:00+00:00": {
+      "analysis": "c78196215d96ea1a1b7e8ec35d52d1c8794fe2b4d6d340abb4543f45c793ed03",
+      "labels": "bf4c072c3f5aafa6675f0c11337ff1fd990e3c25afc92df1530ff54dc31a861e",
+      "uv": "1d4aaf628bed17864c4f90061d4aa3465b0e77eaec0962ef9651bb6e03167a40",
+      "stations": 7,
+      "sites": 34,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 167,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2012-06-14T12:00:00+00:00": {
+      "analysis": "6d767513cdac4e9253aa882fef896e39621644390daaa2dbe0841930f0e0871d",
+      "labels": "c6e909cfad802fa2ae3e2bb5874603164331c53e3135aac85274853de86aeaf3",
+      "uv": "acfcc4d3a1281322d6ae4c61f581299cebf81913648427a1ac5e2321c0ff5d64",
+      "stations": 7,
+      "sites": 38,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 205,
+      "support_sha256": "6ff2532889d1ecbd1627f27b9cee3a991134a4669b52cfaaf35603f54bdb533d"
+    },
+    "2012-07-20T09:00:00+00:00": {
+      "analysis": "d1d014010183b16310740ffdb8ea7bd59ba430792b8574c4139e5b5792d92f69",
+      "labels": "02c4979b2ca1b4ef0d7101d334383c99566dcb0654abebce4d65a9a8c174699a",
+      "uv": "1c36a57c88114025a7c901d414bca8008899fa4331dd10253d8886a8653ddd46",
+      "stations": 7,
+      "sites": 74,
+      "h3": {
+        "nominal_time_fallback": 23
+      },
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 109,
+      "support_sha256": "46e2d5e4816440f8078e83ceac92d1aec63e17631812c04b72167e0aab285d6a"
+    },
+    "2012-09-14T21:00:00+00:00": {
+      "analysis": "e70c5b4b348c9ece6b4ea4d6061ff84c3e9fdb4fbb3a69a369d91fc7177fad68",
+      "labels": "27034cc3cf44770757b13f75d57d5308e76b38ef74e70f7cdf3da82b86d8e12b",
+      "uv": "d2a5a9b8e0d88648abd32d8ea13ee4039c9e6ee2d6d0863c5efc1070c38df020",
+      "stations": 7,
+      "sites": 72,
+      "h3": {
+        "nominal_time_fallback": 30
+      },
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 136,
+      "support_sha256": "ba39208d4c8d1123051ffe48beaa4fb72da3c267994348caae17cd0c69bd170c"
+    },
+    "2012-10-20T12:00:00+00:00": {
+      "analysis": "1512d6b4b600e5efd9e00de2d88a2f993eee18f2a3a970dc0e35221288e1e7b8",
+      "labels": "142fff14a0c3a262ac7829e7115a98332d9c9040b170716bea9b8a20131dcce3",
+      "uv": "81aa37028dada0185a87519970d9a47407c20f4f5a8f26a7db663f62e7f8d351",
+      "stations": 7,
+      "sites": 37,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 227,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2012-12-14T00:00:00+00:00": {
+      "analysis": "cedb1f4f81dffbe749bcf7f74ad47319887ce31d955c268f7e7ffca1fc5368ba",
+      "labels": "1ad45322c4071b940ce276906d408003b719f6010457aea08390e4867dd1bb11",
+      "uv": "092ae63dc450a36c8ea4a546163af9197c4a46af6216818fffa36ff6bfaddcff",
+      "stations": 7,
+      "sites": 33,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 414,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2013-01-20T00:00:00+00:00": {
+      "analysis": "6cde6e8099d519fc7315f0142c6d30d229b43147cf3ef2c133a096ea3c434ef9",
+      "labels": "1ac233b0cfefb2fd18c54383c527e7701573b312da6e548b8cc870d93b35ae20",
+      "uv": "d9768af257a28e946d84fae340904fea5bd7dbbe6bcb7a9a2debd2d467686521",
+      "stations": 7,
+      "sites": 34,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 409,
+      "support_sha256": "c466a405fe86e5aa5593d7b5f46fa3631070e19af3144d3bfb2b43f26d922d36"
+    },
+    "2013-02-14T09:00:00+00:00": {
+      "analysis": "f5d89f44c80803b6fb79b54bc9aa65ff06dec450d5b0f17d91a79db594ec5d66",
+      "labels": "a576675984509a03f421c57200ee4bfa0d5dc559cadd4ea86cf94e1573e64da0",
+      "uv": "c97c09fec78b077607e90b15bb95125abfe898a1d4d50cf75e34ccff03883a5c",
+      "stations": 6,
+      "sites": 77,
+      "h3": {
+        "nominal_time_fallback": 12
+      },
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 384,
+      "support_sha256": "fa6c5ae4ed66f5885662f1cfb1e2e6b375bc3248031d7e6d0d326b91714fda50"
+    },
+    "2013-04-20T09:00:00+00:00": {
+      "analysis": "fbc478c4d8e19ffa589cf5068de5081414de0b9177483be643277b2b28ef757c",
+      "labels": "e7a638ce5cd763c14e71a21030ec3760f354f00d7c4ab757f3d876c2a0047f78",
+      "uv": "befa7341a4098a2ee24d8d1414214a7b09d49ad8561a5511eb164af6a459b3c8",
+      "stations": 7,
+      "sites": 71,
+      "h3": {
+        "nominal_time_fallback": 4
+      },
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 285,
+      "support_sha256": "9ddd637078e49c5d09da7039fb96b98107b78936324da8c9a05303638089e9df"
+    },
+    "2013-05-14T12:00:00+00:00": {
+      "analysis": "27cf1d26d49edf543865008c28c7120ff7318005233523462572b64663182f1c",
+      "labels": "f8504073e83604d229e2a3bb813918f566207fe203c25785bf74571f09e5fc01",
+      "uv": "d4f36d546b91f6fba99e2bd9688bdf23b72ce7bd8232cc251148dccf0dbdd224",
+      "stations": 7,
+      "sites": 37,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 186,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2013-07-20T12:00:00+00:00": {
+      "analysis": "f8f0b6d22d78348299ea6d1ebe5cf4225586abcc346207ae4670b838eac45d7c",
+      "labels": "591f234fa13652af26c2d43258c9693941689f239f832cdc55bfb71f64045e63",
+      "uv": "c197d0a71bedb878d4e62468c20b811fe2c19f39600715b018c02fb45a755aee",
+      "stations": 7,
+      "sites": 36,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 126,
+      "support_sha256": "d92ef77b65ceeb2a762cf067195f7354e19eed120319229c6bbac0569262b842"
+    },
+    "2013-08-14T21:00:00+00:00": {
+      "analysis": "e0b3fa32d6d904b2a2a5b6a6f6992bd31646bfc191ebdde9dfbfd7f0075e4f53",
+      "labels": "a8febfa2d9da6cc6e8f3aedc7630cb2af2c3ed7abbde91198ed76f4a668a846a",
+      "uv": "07ed7f229d86e95ccbd5671f7637921caea5a889b22f6685d9d38ce79e752344",
+      "stations": 7,
+      "sites": 71,
+      "h3": {
+        "nominal_time_fallback": 6
+      },
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 139,
+      "support_sha256": "b5fa422baf7c77b07eb5960b58817f1acdf7bdaf7fb2746e8f4a4fd3f04d3b81"
+    },
+    "2013-10-20T21:00:00+00:00": {
+      "analysis": "e81c1a7b57cbc2b0ad44746028e70fe9ab0428f96454447b6c0898e6b81a022f",
+      "labels": "dcb19e7997d902889374676698d02803b09095b6c5a46d0624e873861a2c669d",
+      "uv": "f09f75c10aa96bb00d1d7a5fc364784dac74c432df99c27f5d4916804c5a003b",
+      "stations": 7,
+      "sites": 66,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1994,
+      "events": 348,
+      "support_sha256": "4916dc5b62ef0ffaad97fa3e469be145d239163f27a7007b54b5eff7217710ec"
+    },
+    "2013-11-14T00:00:00+00:00": {
+      "analysis": "a84b4ea8539cb4480d11a1a7cd1d1193a3c60d032638b117eaf328bdf390d590",
+      "labels": "96718e3a69fdd317cd307e14d17000a90d4436de5bedbefb278ec163ca55c30d",
+      "uv": "088be9532d13ca9944c1302cf2b237f96318d7309ade7959c313e34b7439dddc",
+      "stations": 7,
+      "sites": 32,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 406,
+      "support_sha256": "a2c5ff04f6127134baf58c3586d60ad2225e83ad5004a939d037bb59734b21bf"
+    },
+    "2014-02-14T12:00:00+00:00": {
+      "analysis": "add44cad429b732de4afb073a3622a3471d7442a1f3487c747d51d2de2a8794d",
+      "labels": "2c6f9f865d9d02f3e5e4325a9b771771d855bd342c0a6e3e313fc0b431d525cb",
+      "uv": "fef379da9953e005f80113dcc0c40543fdca969bf067afed3b0fb829281e9796",
+      "stations": 7,
+      "sites": 40,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 449,
+      "support_sha256": "86202cebbc95d7a509e7cda7b42bfee57e34a855e261a0d86ed9480f62ebca6a"
+    },
+    "2014-03-14T21:00:00+00:00": {
+      "analysis": "687553947bde36ccf8e641b33dd63125fb3d9d95c238f1300d428b155667f22a",
+      "labels": "9e240ee0ad226a9140ff78ce80c44e011fecfa20a0d4e5c93ce202cefa89ccaf",
+      "uv": "efeb43c50265027bf04a49642b74598d245d496b7acca8c9baae35ac1a086294",
+      "stations": 7,
+      "sites": 70,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 486,
+      "support_sha256": "ddc99f05ac906586f9b9878fdc1996f795a5ce929775085649d07d44384bf13f"
+    },
+    "2014-05-14T21:00:00+00:00": {
+      "analysis": "2ef17009ac2fa4685908b8c66a6aa484d384dd8f703617041269b91689c75971",
+      "labels": "de91ca78efc60b3d77855089f28059ce7974c762d15dbdd39a02ab9edd45d030",
+      "uv": "56be3df7eaea7c17633332fd69e7d430970f89f99ce02ff7de97ac6eb384fe22",
+      "stations": 7,
+      "sites": 65,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 264,
+      "support_sha256": "76442996ebf9c8da7f086b11f372e9fa87ce98b4281bdef5b95f1c02904ba88f"
+    },
+    "2014-06-14T00:00:00+00:00": {
+      "analysis": "452f85d0bf6127e72d3d3d0ba8de68acc57f8ed93af1d6f7c410debfae10bf15",
+      "labels": "71461dc0064a785ba74e223ca99b9a11ebfac3290883774c84375e013764bdae",
+      "uv": "812f94c8cf0dda44b1dfdfa1e33fdd4070e40cb45a6dbdc43ac37468f379d7fb",
+      "stations": 7,
+      "sites": 33,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 187,
+      "support_sha256": "bef5afc101d7f81c1d608e8078726439759e44beb0a196395c82187939a5ca53"
+    },
+    "2014-08-14T00:00:00+00:00": {
+      "analysis": "c9f49f8ef660af59870709be0599c8276db84bf3185161865ba56063cd1e31a5",
+      "labels": "3890b58b0903f978c1325ae86041958da7ac8eef07c89e164dbb7c3e97b0fc7b",
+      "uv": "1e622b05aff203439c9e2c2db4b66e7062052a0e2642629e84f0976d91856177",
+      "stations": 7,
+      "sites": 32,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1995,
+      "events": 128,
+      "support_sha256": "5418da60ddb779abf7b5b3868e67825b756d849aa7996b9d9c36cacd2d6df492"
+    },
+    "2014-09-14T09:00:00+00:00": {
+      "analysis": "b39e98c8b7ec8874eecaa203d06249d0a685c5def743ab9b063e8fa6c3f9f8c9",
+      "labels": "bc25be83f70d55c07a744aa85c5244c7bc74be1010c67cb7c51b5c1a14568e49",
+      "uv": "1af0a30ed3c8fce6a6a0361211851b90c09c31966fbd26c76934e360b9744986",
+      "stations": 6,
+      "sites": 71,
+      "h3": {
+        "nominal_time_fallback": 3
+      },
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 188,
+      "support_sha256": "1f9f9cf54ecd7ef2855d0a285508b8676117ff42a93473b0ea92f6d5c457332b"
+    },
+    "2014-11-14T09:00:00+00:00": {
+      "analysis": "935b10318739ffd4639e3f51f694c396165140ae8825fd2b664c85f5c467c22b",
+      "labels": "9426c7f464341bb0c8dfff02cd1c6d2ed8e609d732a621adfb488391e55ef138",
+      "uv": "08032c73416e2ff0d2a876abaa6d8f8c8b770c7eb098fd7d30fdca3e1e56e114",
+      "stations": 7,
+      "sites": 75,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 392,
+      "support_sha256": "df9ee02cc4fcc54aabcacb629d3d973bde6fcf3a3da86d5eda4f4b69f87d729a"
+    },
+    "2014-12-14T12:00:00+00:00": {
+      "analysis": "2335d8e0fc9f93475f6d9a4c724d233b378a5ea459bac1fe74b555c68f0d3e9f",
+      "labels": "b4e5c6dfcfab99492278385b05f6d5c14a76b6b920214e5ebd17e2ee8eae0b7d",
+      "uv": "b96afd22cc4f9e11a3fd7fadfd5fe6e3fa579e846d60297f28cff94e37704e82",
+      "stations": 7,
+      "sites": 37,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 455,
+      "support_sha256": "e38c4c4062a6057dc21e21699e653787c85a8dc51906c9098b9ca8ef81b2559a"
+    },
+    "2015-01-20T12:00:00+00:00": {
+      "analysis": "9600b2132be6edaa1268737054b83e83d9f74a6badccc7789708018707b522c0",
+      "labels": "34a4033a62b4251c8b0a55096b092c08dc7b7bca4e5f14b5f96962f25040901f",
+      "uv": "7dc6dbb2d3b7e2b0995e5e84dca674b539e46b26748ea99e70ff580225f392a7",
+      "stations": 6,
+      "sites": 40,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 252,
+      "support_sha256": "f03dc68379928819c0ec132d6049cb70d9541c85616664f2184d03cce49a5dd0"
+    },
+    "2015-03-14T00:00:00+00:00": {
+      "analysis": "eed02c18848160d481cda9a033ade07eaa71caea5cccd5e345c38dd66bed1f52",
+      "labels": "fdbb58dec6e755c0601725b6afe5555bb344a66dded142c02e5964a8612a5017",
+      "uv": "581a28638fcd35b1932af06d1701a9eb15ab14e4f9d90346e3bc3ee62ce6bf88",
+      "stations": 7,
+      "sites": 34,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1993,
+      "events": 298,
+      "support_sha256": "d64bf2453e4a6ae8894de55155c8b919435550e2fd08f4167321cf4024cdb167"
+    },
+    "2015-04-20T21:00:00+00:00": {
+      "analysis": "a78cd56e217a73df7a71056f0a64e760808d470dc84bc16c6fd13349a54d63b7",
+      "labels": "db8c6bf36063d8592e25bfa22ccc9883e62aa1fb5490ee908ff17996c16f5ec8",
+      "uv": "9d433eafc39d9751431d74246badab6224d7f85fb42014fa179b199b906dae98",
+      "stations": 7,
+      "sites": 70,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 292,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2015-06-14T09:00:00+00:00": {
+      "analysis": "56eb6a8db9dcc16aa5b4b90d6414685be6a7486da87e12ec3454e05c703c4c4a",
+      "labels": "b4f6c959b4c3f1678d3124d493f411126cbc1fe6020085f3ea8897c6887d402f",
+      "uv": "3c796ca2be1df378a4cf1f6639824e78c08540008cd40e215b577965d9fdbb41",
+      "stations": 7,
+      "sites": 69,
+      "h3": {
+        "nominal_time_fallback": 7
+      },
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 129,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2015-07-20T00:00:00+00:00": {
+      "analysis": "723e57edeca1ba418514eda7c55c24af51e6ddfcc77e2900841b3f83d04d58ce",
+      "labels": "1b3645ca81fbf11a6ccf9d66b74e64d21eb82c7f43b6ee41e36de55d076adf9c",
+      "uv": "98a88432b51a4714961dc9b6991ae87825b55725b0e96315ddc0ddeab6f4b4a0",
+      "stations": 7,
+      "sites": 32,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 224,
+      "support_sha256": "a871eeed8d24ceff56249ef3a97e17c9df5a97b820f94276974b124ef61bcf38"
+    },
+    "2015-09-14T12:00:00+00:00": {
+      "analysis": "a6712f1928b4d65b7e6683c544c1645b7e1684b140eec986edda952fc1c7c795",
+      "labels": "ec8914aa72034dc1bddf7d97fe450dcd74a7e7886cad0a355eb0876023efa373",
+      "uv": "fb2696d5c9d6002cd0fef6156fed79f172928fd8b15f493c1322c42580229823",
+      "stations": 7,
+      "sites": 35,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 257,
+      "support_sha256": "682d926676472b26267d12213ba009db09e1b18a81033a19e8aeaeba9acc43b5"
+    },
+    "2015-10-20T09:00:00+00:00": {
+      "analysis": "823b1592b4eba147801889351437ae641eeaea85da0b0436a54f963eced57183",
+      "labels": "f116d780d9ae8d5318ffc56a90cdb2eceac2b02b52f52bfac0055ed7728c5a5f",
+      "uv": "56bb7cf51d3648453e66b7ffded3d7c537a0d0e0601a6711c9efe4e757111748",
+      "stations": 7,
+      "sites": 77,
+      "h3": {
+        "nominal_time_fallback": 3
+      },
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 235,
+      "support_sha256": "2718385688888f40cdd4b0b69dfd4280f754954aa8bd0364bf6aeca6a1188270"
+    },
+    "2015-12-14T21:00:00+00:00": {
+      "analysis": "54733a7e1d00eab132df50dc82fa01f18793ec04ce6df59a90752e5112b574cd",
+      "labels": "e2b7540168fd8a463e5cbed83c2b228861d41b6b7cc28e0cd0e0999ed8931251",
+      "uv": "04b8281d340c40dc34b6d8d5e30160de78f6e33eb9113f4a36fe03a111d355cf",
+      "stations": 7,
+      "sites": 71,
+      "h3": {
+        "launch_time_fallback": 8,
+        "nominal_time_fallback": 4
+      },
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 500,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2016-01-20T21:00:00+00:00": {
+      "analysis": "fde5e566d553a01ecabbb7ef99a8b3f75130ebaa9f2f9139c63537d10edeac5d",
+      "labels": "1c8ab3a7dc89acda58a5bb3b541d008f8195bfcf7dc1eed84f846162227eff39",
+      "uv": "a81e093f927f73878c448067bdaf53a4bbeeddc0c9ae14032df94c2864209bcb",
+      "stations": 7,
+      "sites": 71,
+      "h3": {
+        "launch_time_fallback": 10,
+        "nominal_time_fallback": 7
+      },
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 437,
+      "support_sha256": "85f2c4eac3a72b919d1de1bd16e1dbf54c03a7b15f2874342ff77e6bd73f30cd"
+    },
+    "2016-02-14T00:00:00+00:00": {
+      "analysis": "4e7c7e008b205572bb75a92f97fb18c00530c5b078713ba0044a65a3ecc35b77",
+      "labels": "b60a2f26fd6485e12a1324b025f916fc31746f6f6177fc96b9dac47bfe37465f",
+      "uv": "b2248e066604c112a34837e1a65e2cba6fefe3fe14f42729f23050c7f8ea328f",
+      "stations": 7,
+      "sites": 34,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 428,
+      "support_sha256": "b3502bf0a8d53b17fb2a08200cda5a6ad7e25e466d85147c0275d527ba041a93"
+    },
+    "2016-04-20T00:00:00+00:00": {
+      "analysis": "67a6f3f91a8bfbfb8bdea317cc35674bff2f573d89bf12eb4f0a7db77a1f8012",
+      "labels": "16707d819cccac5e8b5e20804c46dd54056893f60534e1db70987838367aa744",
+      "uv": "0bad466d36a05a0177ebbccda6058ca09e947224812a7ad5385f984407095704",
+      "stations": 7,
+      "sites": 35,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 193,
+      "support_sha256": "4f24936f4766aff9acd59d587879818fabc6c7714ed38474badb9b69b2ac431b"
+    },
+    "2016-05-14T09:00:00+00:00": {
+      "analysis": "c45cec6b777c8d98d4a2224e917e305a4e362c45a01476033f9081e2cf790e46",
+      "labels": "56456cd812201f439b37c37081d447a505b2afa1b62c5f6b907b98d1cf0e7f2a",
+      "uv": "9ae2d3f22dd71ce398392d5349ef1f16e22ec3cc86d6a9001957744efe9c15f3",
+      "stations": 7,
+      "sites": 66,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 237,
+      "support_sha256": "52d1c6ada1480c395f723903e93198e319dca603e5a88a57707091dc3b4c2be1"
+    },
+    "2016-07-20T09:00:00+00:00": {
+      "analysis": "960568b76c1b7fa6f0938d0d556387317a17d1a3e2ceaae11d5d0084b3c1fcb1",
+      "labels": "e08ed836883e900b79f2404bd1f648a4e0eb16a6256233e82b46abf3c0db879d",
+      "uv": "d6250b52a0ef76691320abb86460b5eed958c5ad2e37d5d759cca45fdf2406c0",
+      "stations": 7,
+      "sites": 75,
+      "h3": {
+        "nominal_time_fallback": 5
+      },
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 146,
+      "support_sha256": "b25d5688584f157adbe53198731a1e69cc96cc1f48d2ff145cc0b3f80536f0d5"
+    },
+    "2016-08-14T12:00:00+00:00": {
+      "analysis": "0b86485884df475a806fba5dedd8e36ab97ad97b72e84703aea82df71a64cd5c",
+      "labels": "191e54410d2cd8c60455e4db69e33231f3b92ef728b9b417e608564a5875f4c8",
+      "uv": "f629a9ee0e2c67c448545392f841ea7df25fcb2d0c571423bd562c7aec798927",
+      "stations": 7,
+      "sites": 31,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 132,
+      "support_sha256": "831222d90cf447b060e6aba4082721de8ef240ba1b005b25308379d52e3b9cd3"
+    },
+    "2016-10-20T12:00:00+00:00": {
+      "analysis": "fae973d32b7b3d74526d4b66eda9247bbedba71a55bb4684d88dfc420ba36974",
+      "labels": "206516b58ac08afc7d3eb83acbc2653fe16ab21750000db1e2dbc1118f7ba026",
+      "uv": "6d6b757f8ade7289f2d6cccb051a3547cad0a123243b95cae144a92d9a7f2263",
+      "stations": 7,
+      "sites": 38,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 291,
+      "support_sha256": "a7db074f0a6e14f73bb45110f110f3c3b4727e2f4fe96acc7a80ae1f9ad1e898"
+    },
+    "2016-11-14T21:00:00+00:00": {
+      "analysis": "26557e115032dac467672560cbb4cdc520082d89ef5aa4ee9bb5fb6a3451bae0",
+      "labels": "336b0f0534a3996aebb2abc46c1bd3776a05bf15d0a58954cec3963c3c7e3758",
+      "uv": "3ecee7857fd4cfbacff39cc88e1f51cd2ff83f8fc3776f5597d6dbe6194d23e6",
+      "stations": 7,
+      "sites": 70,
+      "h3": {
+        "launch_time_fallback": 13
+      },
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 353,
+      "support_sha256": "f20d6da8afe6914c6a9937a563f88ef5eb587635eba790cfce76526b3dc16a2b"
+    },
+    "2017-02-14T09:00:00+00:00": {
+      "analysis": "ef1c051151844695ac0e1794b262eafa4052f009a71c51f7465c87c236a6f3ed",
+      "labels": "a47cfd14d24d8e16a0c0afaf794983571c66ec3a97eb03810d21e18a978a3c1a",
+      "uv": "69a7076111e2d1a1b9d89346bb98a99833c08fcbe03a655423bf250764cafa7f",
+      "stations": 7,
+      "sites": 74,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 265,
+      "support_sha256": "265f836f2cf45611b3caed0460e9093b96b6e36711d6e1fa6017fdd60209a83d"
+    },
+    "2017-03-14T12:00:00+00:00": {
+      "analysis": "dfcb84f675d726bbddc0fd3cc5c5362992bd876e0867a158ac68451922450b32",
+      "labels": "e26cc327b0a31d92fea9e373938629d46618912f7748897f910c0bddbc2370be",
+      "uv": "31e442e58a7a6289544ea86d7d310bb6fa50c0e07a456ed736c7886b1b46fbf0",
+      "stations": 7,
+      "sites": 38,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 209,
+      "support_sha256": "3b369b24078827d811d27f37623a19cae1b16aa1395fe8ec8e43b7f446e6bf76"
+    },
+    "2017-05-14T12:00:00+00:00": {
+      "analysis": "aab6ec21fa2e912b998a26ba8fde935b43dbbd5f31f89cf2e0117cbb6a53be01",
+      "labels": "4c7418d05e273f60369468b2644e4818fcbfa65b61155dc58dcc07943d7e2c0f",
+      "uv": "5f7709f04ad02f65f5d9aa012c772bf8076b1a9239054c59d210fcaa6f9b50c9",
+      "stations": 7,
+      "sites": 33,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 234,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2017-06-14T21:00:00+00:00": {
+      "analysis": "c5ac0aa9037b51d9d1345c2ed6fe03dfa0ab0630a450f1d0a9a0843d76361815",
+      "labels": "4498222f80d17f398c9df7e90b4950fd9ee3f30393f5dc88f53109c138145659",
+      "uv": "a82e685ab42d38bf254ea3501675c4f1e101654105e137ed3a8dc341c83ec65a",
+      "stations": 7,
+      "sites": 68,
+      "h3": {
+        "launch_time_fallback": 5
+      },
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 160,
+      "support_sha256": "e4c815d9e829cb463a0aaea1858885c2cf3d8c590bc7a6999e9cd68a33ddde96"
+    },
+    "2017-08-14T21:00:00+00:00": {
+      "analysis": "a890aadc7a0b7c4707531561e9b0dce2cb434bbad284a0125315116533943711",
+      "labels": "a685370ec1af9901cfe0f8fa2d9205b43c342e2f1326a15438b4f5bb9dca63f4",
+      "uv": "d29457ce9a0eac658829ebaf16984083afd475e909849f3dce898b5792766d0e",
+      "stations": 7,
+      "sites": 65,
+      "h3": {
+        "nominal_time_fallback": 11
+      },
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 163,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2017-09-14T00:00:00+00:00": {
+      "analysis": "2ec65c5f53b981f2f02cc447a451d66a978d65cd6a6c2b99205cffcf13465d5c",
+      "labels": "a9af4c9dc47b3f9b38a1a75c9938fc965b5d6710268614f9140ec48ceabe7544",
+      "uv": "c5e19781ea5659f3198d6a73511ba02a60a6828dd7c8a197897236ae6ed3561c",
+      "stations": 6,
+      "sites": 33,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 191,
+      "support_sha256": "ed38322df236e2304b783fe9682bfcf94e42ff5d14ee9181057425e0c7e7998f"
+    },
+    "2017-11-14T00:00:00+00:00": {
+      "analysis": "a3597581588aa60dba186cbe7ae0989ee5c693fbe350ad57cdb092ca9e511bae",
+      "labels": "0d17e3ad53a397904a975b4ba09e67fd42989da5edcb31af3422e8a3ad87fd74",
+      "uv": "91139771811e1792d02fa6db44a31f8e79b99545928a05f4a607e8ed6d17e1d1",
+      "stations": 7,
+      "sites": 37,
+      "h3": {
+        "launch_time_fallback": 5
+      },
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 405,
+      "support_sha256": "0cfd9c81d8e2d90483261cfdc945fbdff78ae6c7c8d86426e7dedaff2fe50995"
+    },
+    "2017-12-14T09:00:00+00:00": {
+      "analysis": "2ae4dbcd3fd135ce0c03489637137b77da8821244eff4792ffbccbaf58d374df",
+      "labels": "64dd8741b8dfcec90157db4c9d761da83ae0aba2d2b0d8e9990c5611893f213b",
+      "uv": "daa46765aa2eb740b00feb3c3f1ffe57ba563e22593b35eb7a337757e34b81af",
+      "stations": 7,
+      "sites": 75,
+      "h3": {
+        "nominal_time_fallback": 3
+      },
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 483,
+      "support_sha256": "ad9bc99c518c6f72ae5d431a0bb09050b2b4fc222e7c3a2b4fb624cd49cda9e1"
+    },
+    "2018-01-20T09:00:00+00:00": {
+      "analysis": "ce25b0eda11082044455ab2e9bcac4781370654038fbed8e00b8af153a949530",
+      "labels": "a67abb3227db31479ace9daee05b82a391cb6747264048958d8f50cb4ef6c3d2",
+      "uv": "71eb944d96a8c8e557a735c5d8362eede1eea2d23e6d679280da2b7e8fa8eb6f",
+      "stations": 7,
+      "sites": 69,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 553,
+      "support_sha256": "3f630cdd7fd5f14907593dea1b46a5fae932c20418379ae8b5a1ccb500c3c4b8"
+    },
+    "2018-03-14T21:00:00+00:00": {
+      "analysis": "7acba5a70bbf7c91fb307cf29a7c52ccf1ca4d918151696a37debc4c85a6b1d9",
+      "labels": "0de472002b13a1e4630d2bd69cee58054074e235e6731d093a4a585c0f101c92",
+      "uv": "12fd1d319797b19c0eb7e34bd7c5367951471021f7656379fc4ebb438e843850",
+      "stations": 6,
+      "sites": 70,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 318,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2018-04-20T12:00:00+00:00": {
+      "analysis": "d09b4c8c6d5bf85390b2c32190f6b6b9cfb7fd73a70b9f8392fb0ac03b708603",
+      "labels": "2276437c225115cf42b7da696e34b8eb358b5e7092574d270346af35f2e1cb7a",
+      "uv": "1abc29550439593fc9ff3123e635d25a805e2c5add974bc975dd97263aa3bb7b",
+      "stations": 7,
+      "sites": 36,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1993,
+      "events": 186,
+      "support_sha256": "36f8fd5bce3c120b7556e457325ea2c3f5760f066ffe3d96ba1ba176c45886d2"
+    },
+    "2018-06-14T00:00:00+00:00": {
+      "analysis": "ff6d7b671427a32413ea3dd444b7128e9dcd01bf3cbeeea24986394aa8374081",
+      "labels": "102daab707fedd9a8fb70b14fbe7881ae9ffea2a42022401750d631788779a1a",
+      "uv": "0a06bd01e22bd2e8d56c31b9bd769d4055384abf6549361065997016a611f4fc",
+      "stations": 7,
+      "sites": 34,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 164,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2018-07-20T21:00:00+00:00": {
+      "analysis": "a3ea57c65acaabb6ddfb9ea4d3cfb2db3483175b57f537643fac1ef367bd172c",
+      "labels": "8852a3be15aa4c48f6de89a798af2d8df28338be345a51aaf998dd8ebb7b3b1e",
+      "uv": "da9c90ad3ba9081c7777c0048f978f7432f3bbb6f0a9d401c8531f86b78bc2c1",
+      "stations": 7,
+      "sites": 65,
+      "h3": {
+        "nominal_time_fallback": 8
+      },
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 97,
+      "support_sha256": "a73f8f464035860a00e1c2f91fc6d8dc9ba9f5e6023c02a63a96eb1a0b4a1991"
+    },
+    "2018-09-14T09:00:00+00:00": {
+      "analysis": "710d2fe605510b7f5d9fa61c7b9a1f3d79c269bb8659bd39df8f01d7e4727bed",
+      "labels": "1be9f6f563c07d08f9aad819071e9421ad54cae1ee559d7584aa17e6daa90c9f",
+      "uv": "ec1cb691671cf4d9f1206d309eb75c8f87610de4f6bcb81f225f81d1b6e41f47",
+      "stations": 7,
+      "sites": 71,
+      "h3": {
+        "nominal_time_fallback": 7
+      },
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 198,
+      "support_sha256": "b3dc8819e7d11755b6c553915c4db3f2437ad63c02b98604e43c30fe3e374dac"
+    },
+    "2018-10-20T00:00:00+00:00": {
+      "analysis": "7746e5f818bf1e3b41034762b46a0ef8754184df85d7fc8a21c6724e846391b5",
+      "labels": "7ff14fa7203504e942aab0729ac2bc1837cafa909b58ae6f4302e404d0398f90",
+      "uv": "9d11965a28d6d9ea58a4fd77b946b2a18bbe62e4b4214796a6776736224cff24",
+      "stations": 8,
+      "sites": 34,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 326,
+      "support_sha256": "0337feba79272feffeefd73d63dabe01a3b3b85e7b8727c3d2163b5cf3cd4fef"
+    },
+    "2018-12-14T12:00:00+00:00": {
+      "analysis": "878f30e0e85f16217d720b60b7a1698731b0ccfa3528972e18acc33e82684607",
+      "labels": "9e13d2c19414edefff6f65cfd3b47a18378a0cd4047018d01b0fa9c76ecbe22e",
+      "uv": "965c6e0124abc4bdfbd77935a75a8927dcda4cd4947a4f6c2b9bc84b8fc7508f",
+      "stations": 7,
+      "sites": 37,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 323,
+      "support_sha256": "a52657f8c3b16d7c316387aa9546fe76f9c580bfb8c1483bf3e40f693a02f60a"
+    },
+    "2019-01-20T12:00:00+00:00": {
+      "analysis": "4191eba3dcdd0f5deaefaa3e50a8e756065485e0ab9b969b61d523f74fd52d48",
+      "labels": "3a94872ab05dd7910ee8c58c4587dbede0d32358ef45f0d4548f3dd0bcaf8a4c",
+      "uv": "0b9b9bc67c7b4bc188fcfc17714b21f6e829e976a4875492888b273adb3741f7",
+      "stations": 7,
+      "sites": 29,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 376,
+      "support_sha256": "a414b8dae8e9ca5ad9006fa3e1b1f7567a4def36e59f6e36c64462f45c3ef90f"
+    },
+    "2019-02-14T21:00:00+00:00": {
+      "analysis": "7269bec21f7c54b370846881b8446c3f3d9d11c9e058cb44a5342e9714f41860",
+      "labels": "47f3ec599caf9ba04c68edb85059a394f97636fc852be08eb517b7d394ed3232",
+      "uv": "0357eee04ecb91f527cd2df9f714448816133590452f5911d6a490fd1638e29c",
+      "stations": 7,
+      "sites": 68,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 461,
+      "support_sha256": "9e718429f5c7421121d7430e10edc69967364bc3f4b7308b515aca8699707720"
+    },
+    "2019-04-20T21:00:00+00:00": {
+      "analysis": "536483944805d5b604d0f4e516dec2acb4747cd899ac132cbc580fecafb43f79",
+      "labels": "5c0ab6674a1ce8e761641c353257456c32bb81af256e2aeec85a4bf969bae36d",
+      "uv": "3a043b8e64c05b6388add9247b0beafb330006454cf3207a00d0e2f7853ef845",
+      "stations": 7,
+      "sites": 63,
+      "h3": {
+        "nominal_time_fallback": 3
+      },
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 133,
+      "support_sha256": "a73e5ddd7d37f9ab794a3294274ab8e5ce4f7188bf5c4d37796c2250a2dba7ca"
+    },
+    "2019-05-14T00:00:00+00:00": {
+      "analysis": "14f68c07b23cc91c1e06359164769b7dc06096e5cc00993d5b91c3575889a6b7",
+      "labels": "29b919fc3be74849432f9f32cde06e393b8812bfc17b2a4258b646b6a881bb5d",
+      "uv": "8d65629d3bdbf56caf7902048751fbfdf001c4ee2799bf5d1466f151097e45ad",
+      "stations": 7,
+      "sites": 32,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 156,
+      "support_sha256": "ba03c722f20f468940ed42896f3903e170a50d8560af3f8ab4138b0fc2a6092b"
+    },
+    "2019-07-20T00:00:00+00:00": {
+      "analysis": "0336d0ea1bd51d337950fde867c6eef4e4a7c376806dd4bc4db4e91ac1a4c263",
+      "labels": "a3d3fbf58707c9b1448e2284c87a948644cf8b42a1ee0a46c96572220462af69",
+      "uv": "9618c08ba7628883c8a70f585f509271cf9456eec21d2dcc7a1cac714693fee0",
+      "stations": 7,
+      "sites": 31,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 132,
+      "support_sha256": "06a262908894e2aaf3c7f7cb437e263accf25b13e5a12413964d0ded97815ab7"
+    },
+    "2019-08-14T09:00:00+00:00": {
+      "analysis": "98c93be21258768e75e438a68c955e2c25015e3f1e2e0b6112a02b926d37c6ef",
+      "labels": "654032193660d1af45334125db7f91e7ce2b61e9b9a40e9752a387517d6f5b78",
+      "uv": "302408db22b3eb039632c24e6738e1743cb50abf4db4986b978a6e0abcf75c95",
+      "stations": 8,
+      "sites": 72,
+      "h3": {
+        "launch_plus_elapsed_seconds": 1
+      },
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 195,
+      "support_sha256": "6b0cadf9221d8b4196ef81bcb3954808e019cd79342b1dc8f6c179468d2ae47d"
+    },
+    "2019-10-20T09:00:00+00:00": {
+      "analysis": "c38e9f8eed36c762e1355e8c43fa8e407b0eb888e1e7df58af0af0de34302eb3",
+      "labels": "f82afb54e9060769b1a9f51b49ed4254c0349b6898331c50c293ad896892a789",
+      "uv": "e181007a82b4a9b9b63b2af62fdf11db566a8ff4d37007af1f3832e41d27ac9a",
+      "stations": 7,
+      "sites": 67,
+      "h3": {
+        "nominal_time_fallback": 9
+      },
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 341,
+      "support_sha256": "ed2cd43d9f186b45ebe3177bb47f5aaf22d44baeedaf5783885caefc0aa4c6bd"
+    },
+    "2019-11-14T12:00:00+00:00": {
+      "analysis": "162a9e673cd44a02678e76de37387d62a31bc14551e471076c0eebf6f94e475f",
+      "labels": "718bff859109f55523c9a802572ac0417c81d9a16b4a397a828351e6d56a9e6b",
+      "uv": "6f65fcff66856de83e8f3b087e570d88c183fc85aff9dfb933b2bfe5e9f3f755",
+      "stations": 9,
+      "sites": 31,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 369,
+      "support_sha256": "64aab39bf6bd51728f0608fbd967f5c2f50ad658ee5d12a98081f24c985c8b7d"
+    },
+    "2020-02-14T00:00:00+00:00": {
+      "analysis": "1788f859f69df7bf7735f7c247cfd95784ee1a9fb8417738d94e1b4e679c8b6a",
+      "labels": "10d50558efce345c10d4cf9c0deea940f0ee45f3488ed794b9bf226da86be57f",
+      "uv": "cf0e6955662642dedef8674741d95ae8d9f0cd3a7e90f56df8b96a5c588c74fc",
+      "stations": 9,
+      "sites": 33,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1993,
+      "events": 525,
+      "support_sha256": "14944e57af9f08dbdabe865beb52ff1cce1c39954d47c9dcaa0d32b7354d2889"
+    },
+    "2020-03-14T09:00:00+00:00": {
+      "analysis": "39cf805d78577abaacfacfddbe891d3f1e6ecce06be262c6be36117780cf6196",
+      "labels": "52f9aa184d5d598aa4bd221674f134b8f7c92edfc9a17b339f280a511a95d241",
+      "uv": "f62f36c24be819cd24906f4a506d622a9452c0ac3dfbfb2a2496febbde0b05bf",
+      "stations": 9,
+      "sites": 71,
+      "h3": {
+        "nominal_time_fallback": 4
+      },
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 446,
+      "support_sha256": "53c72eef04070837099fe210f320400df910a1068d2de201604190c8e7f308cb"
+    },
+    "2020-05-14T09:00:00+00:00": {
+      "analysis": "b870a437daf5364bf02be53768dda3d6668b5a277036b5fc5481c7348b1fef2e",
+      "labels": "5b22d5d64f12dfa1d7ae701de355233dbc5dc8cc90f01452dac7e64d1f78f772",
+      "uv": "bad9a837ddcdf42012c15af458f99d38c7dcc1dcc9139bc75f229bc381d890cf",
+      "stations": 9,
+      "sites": 70,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 181,
+      "support_sha256": "e4360c04df40dabe6938e6aca8263b25bfdf931e194247fa21d51ea069741c7c"
+    },
+    "2020-06-14T12:00:00+00:00": {
+      "analysis": "82e1a9d042aabdb6ea7088957cdf42a9685bc6c5ff58b5a30d0892aed204c83b",
+      "labels": "b4a3d310db6a63d5ca5a1e4050317c88075bd6c4f13207adef20c294df3380db",
+      "uv": "a494528269ade2f0593193616f1720f0bc74171445d76f00fc58bf1545c889e3",
+      "stations": 9,
+      "sites": 34,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 90,
+      "support_sha256": "29072a5ac19fa56144d4ca0476a4ea947b48210d99caaf3f7c047078eeaaf194"
+    },
+    "2020-08-14T12:00:00+00:00": {
+      "analysis": "54f7c70bd547608624781a4331cb9d29b6c0467acc0f123a5a3861a6de8c2c96",
+      "labels": "2ecb65875e72b952b7e958f965d0c59a63ee604d056013956f60d451f43fcef5",
+      "uv": "ff592a975d5133152bceb55428bcbcb1457b6502aea055bb47d0016e9a17ca4c",
+      "stations": 10,
+      "sites": 35,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 96,
+      "support_sha256": "31d3c9633153249c7fa5f331f4486c9bb6247fabb5f7494ae25aa8a57cf6d1a5"
+    },
+    "2020-09-14T21:00:00+00:00": {
+      "analysis": "cf81b960f487a8a0a9eb731ed7c0485325413f118de3ab4cc8fd9775af718977",
+      "labels": "2a5f50fab74037069c18ca4e078d1738bc2029c8b13295ec9ec6ea33730f58e9",
+      "uv": "85f0032a335de8edef4a5e0b42994a32c50d2ceea9d4feeedde3825a5d5aae64",
+      "stations": 10,
+      "sites": 68,
+      "h3": {
+        "nominal_time_fallback": 4
+      },
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 140,
+      "support_sha256": "1bd64130ec12ca2270e97eaf24d65e025afea4bf26ee7589cc7cc96bef7550f1"
+    },
+    "2020-11-14T21:00:00+00:00": {
+      "analysis": "f710c10c3df366a8960eb4cd6cf8574654473393bf602d763d0632efbc15b2d0",
+      "labels": "a84e64441a9506e4e0add00e63c46ef18041a279a62f031b516abd0434d7bfb3",
+      "uv": "ec1027afb043acc9d1943a6bba2f5725e2dc6c2d022b2663c78b0358375fcd8c",
+      "stations": 10,
+      "sites": 64,
+      "h3": {
+        "nominal_time_fallback": 6
+      },
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 352,
+      "support_sha256": "bafe21937c3595dce0f19ec2cabe07f1a8390b4fd3a16088394d422ea589edc9"
+    },
+    "2020-12-14T00:00:00+00:00": {
+      "analysis": "9034b1fcd5c6f590ce75dc307772b23c20c1aa9ea07b6172674b3b1e3822949d",
+      "labels": "e76edf859f4998805b4aa1b85a3058b3dbc6f2d41e55dc0cfd5e94456bc56a1b",
+      "uv": "2b8d8f6ab08f49fbc8ac1e181a10912859218f3f4c4bc697beeb3d0d531dd6c5",
+      "stations": 10,
+      "sites": 30,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 419,
+      "support_sha256": "a4167065ca1ddef5d67e899e33400129200c46dc5157be4b56313dd8ac778ddd"
+    },
+    "2021-01-20T00:00:00+00:00": {
+      "analysis": "954bebba667d76f18169a8ba434ad88d906b2f41ca21c5498800997a98619cb6",
+      "labels": "868603737f3b92d3802a9505198ee048228a8d8514bcb08f008ea218f1a12567",
+      "uv": "c0c1d7f59d4d7463786ce39fcec91a5756ec3506ae9fc678aa54446edd89f302",
+      "stations": 10,
+      "sites": 32,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 467,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2021-03-14T12:00:00+00:00": {
+      "analysis": "d6dc585423bdd0cc9e685ebafa60e890d4916e831d49c0909116d3ac1f9efb67",
+      "labels": "95fe6c0cafc1e86595aade76b71d38299d7be0095fa85d835a1bd5795a0f10f9",
+      "uv": "a4044c9523c5ef6434f9be5fb826cc4736f00ab43f146e039fd09c71b9ae5e8e",
+      "stations": 10,
+      "sites": 31,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1993,
+      "events": 295,
+      "support_sha256": "6d93cd9a9c3f871617488e73376a5a8073092354b5807cf5c6077e3f6ae316b2"
+    },
+    "2021-04-20T09:00:00+00:00": {
+      "analysis": "2121a7ef78e9bd459017aa28b020840c4579d51a53bb828fc1af98d4ad03aac9",
+      "labels": "c5e7539d29e302325250bd7c67dc8f306e93485b15066f104b063a621fe68af8",
+      "uv": "9643d37d98527c88f072dc50bc2986bf7ad598b41bf9d68f5d8268358a023848",
+      "stations": 10,
+      "sites": 65,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 309,
+      "support_sha256": "295f2cd57c681a5d5abfb89b1e14b3f609a42ba42e0f3e5ac1cecd4bb0bf8b98"
+    },
+    "2021-06-14T21:00:00+00:00": {
+      "analysis": "95163e0f8a3733b357c5838a5b4bd442e6e8c68f263a695ab1bcb0c1f7a4706d",
+      "labels": "bf5845e319ecfb720dea69ec3f248fa5d22397478e5f096c88105747f20defdd",
+      "uv": "6b5bdab5018680a28ffa29d8962d7e3b9604daec2caf9022b0c1a4c8f39754a5",
+      "stations": 10,
+      "sites": 69,
+      "h3": {
+        "nominal_time_fallback": 4
+      },
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 139,
+      "support_sha256": "6b96d5a6369b8d27531fccbcfc17c8e461f5b26d5cac4182059de8494f04337c"
+    },
+    "2021-07-20T12:00:00+00:00": {
+      "analysis": "5b432b158a47719db5181fddab3696c05d6b87e983f2bdbb1ecccd9e4fe0a80e",
+      "labels": "12a7548694f68123b4fcc53620b6b70a9a90cff0fe3d123443d8215634d07624",
+      "uv": "eda577cd677054e34bafad95c12ed5b9dd622ca8c621b7d0ea4f0d4e51db55e9",
+      "stations": 10,
+      "sites": 34,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 88,
+      "support_sha256": "ac9eea48eb900783b29ba71ff7a846c87c5b65fccfcce1a845f7e0b791bfd3c9"
+    },
+    "2021-09-14T00:00:00+00:00": {
+      "analysis": "ded6e9a862ac4f4b74a5e0ea1caebc26924f7c231fc63af3fc148a71b8f15d2e",
+      "labels": "ceb013e39e803ad61fb3cf92d492f994f46877d5116f9af645839005cdedbf62",
+      "uv": "eddb5ea273919c3dfe21cf946220ca8e01a595d53bad43888b5d3dc3dde6ff77",
+      "stations": 11,
+      "sites": 33,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 106,
+      "support_sha256": "90983324fee40c0d0c77ee13050c8ffe0b8e09a99df58a13ceff9c03d3373e87"
+    },
+    "2021-10-20T21:00:00+00:00": {
+      "analysis": "ba964afea956b0a72f209b8b3394aa627f760999d4afb824d13935fe105a0675",
+      "labels": "46b2cf9d0647cc93a266fa8e87c98a1c93b0aaeffcab4f56bc83ee0c4ba497ec",
+      "uv": "c717f5bca6c3f6d2c6031c1c847d4465443cf0eed55316dae75964653929f250",
+      "stations": 12,
+      "sites": 69,
+      "h3": {
+        "nominal_time_fallback": 11
+      },
+      "raw_pairs": 2000,
+      "pairs": 1997,
+      "events": 265,
+      "support_sha256": "1b931bf555846ea3230884b13eea4a1cfefd85ab7fa641a3474e7c24987d4445"
+    },
+    "2021-12-14T09:00:00+00:00": {
+      "analysis": "29ba34d15febb18b493d0b134d97b9fdc21996bbbb79daad78ba25ed16d00f27",
+      "labels": "9c2dcc619c33b8dc2ac3a2805e2d9687afe81be6caed9ed59433225f4896f364",
+      "uv": "a9c5b24d093f77a20e39da06ca77c027f751fb0d626ec4213c1ccae661285421",
+      "stations": 12,
+      "sites": 66,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 351,
+      "support_sha256": "84b49e6fb5d6c4b8efbfba236e5199354aeecac41d70489aa0d7212744916e76"
+    },
+    "2022-01-20T09:00:00+00:00": {
+      "analysis": "0106b02f10d672022ca2a879fe210edb053a30dc89eb5071fddb532476fa6892",
+      "labels": "44bb9ad736489d332fe1fdb624b0caa1a6a5114a14d77762b9e4758979668335",
+      "uv": "6ed8f0c17a65899065656c272244edcdb080fe34d1b36699a5ed36169664c205",
+      "stations": 12,
+      "sites": 68,
+      "h3": {
+        "nominal_time_fallback": 7
+      },
+      "raw_pairs": 2000,
+      "pairs": 1992,
+      "events": 401,
+      "support_sha256": "af84f08b8e16f9ae78004bc567f7f3053490c099664ad838837705f1315f7181"
+    },
+    "2022-02-14T12:00:00+00:00": {
+      "analysis": "22820a20c2ff419359c1614517b798cf26f7cfb7d8600434b3e3a5f505c19511",
+      "labels": "6ef795673e0650e19888e73b36bd5c5c638011d457bf669149b1c03b8160fa89",
+      "uv": "f48f59d3fad6f756fa7a512da997be8d04838e3ad86ee97af5425b1fd8186244",
+      "stations": 12,
+      "sites": 31,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1999,
+      "events": 478,
+      "support_sha256": "53ff3fae65bcef11cd07280b446e00e923095dc7ac962ae7d97bf35afafc4a68"
+    },
+    "2022-04-20T12:00:00+00:00": {
+      "analysis": "4a949ce8ac8e03c916378ee23ad625ed3c165eb6f14c0f4e8e5f733320fd300d",
+      "labels": "25ae71befa2cd035f0a38f3de8af16d057181feadd12b6d0413af4d0eb1e1207",
+      "uv": "b7bf1f3dfdfd45803e6eb96303bea7ffa66a02bc198a8c1c95f505863fa7dee8",
+      "stations": 12,
+      "sites": 24,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 220,
+      "support_sha256": "a737ec42c42fad25a1b7f79c2f5b9f2b70f4b4d4117b179ef654983b42bbb0e8"
+    },
+    "2022-05-14T21:00:00+00:00": {
+      "analysis": "09e5b759ae81fc376e565723868e4075873207034d4b5c4d4607fdaa541d63dd",
+      "labels": "e2fa76c2130ee47b84d50ac55a4393e4b82ea8b8b93582e3a911f1aeb052e83a",
+      "uv": "52ded62cce6863f9be5bd506fdb89a0847297e716e093164e4b01b952e06984a",
+      "stations": 12,
+      "sites": 64,
+      "h3": {
+        "nominal_time_fallback": 9
+      },
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 219,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2022-07-20T21:00:00+00:00": {
+      "analysis": "123abc3065aa7fe8a637732337228e1eb76fae1471389d76c22d6c49f0dc09c1",
+      "labels": "052b3388a4d2a5fa90cf3e72d10c66cbca2cf028427e485fb05be74f5a8b9c26",
+      "uv": "4f0723cc1929a1cf7102bd58e8180d72e3b6f5300da2d812ce68626c294f8962",
+      "stations": 12,
+      "sites": 67,
+      "h3": {
+        "nominal_time_fallback": 7
+      },
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 106,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2022-08-14T00:00:00+00:00": {
+      "analysis": "4832c2f937ff331a0bfea6d77b008968d444ccf0633feebb9c8005ea93827bd8",
+      "labels": "1e239cb8d5f9789547efde282746618b4bf649deb2da9e2f8891eb03b7ff0b71",
+      "uv": "d1a1e9df2425c28d7ec8bffd78e4bcf48fccfee1f784eedc77fad27c4469abf5",
+      "stations": 12,
+      "sites": 21,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 1998,
+      "events": 142,
+      "support_sha256": "f73bd4b0c4a22360beb19095644d7cb5b54d0c5bd2333fbcb482d7cb5f31602c"
+    },
+    "2022-10-20T00:00:00+00:00": {
+      "analysis": "56a8dc9996c085f86776213466eb07f77f70be89e345cfa5edfb15fcebb5c1e7",
+      "labels": "011c32d0c429c0c10807c8fe61c1f4543f2e0aca6c15452457836e7b98b6563c",
+      "uv": "d5462acba8e3791c9e2d9478b2bac8748bcf57d627e4edae3dd646f297df4aed",
+      "stations": 12,
+      "sites": 17,
+      "h3": {},
+      "raw_pairs": 2000,
+      "pairs": 2000,
+      "events": 285,
+      "support_sha256": "f222201c5bedc56132a93b8d112ddc70423cf8ee83935a07c67745d221347c40"
+    },
+    "2022-11-14T09:00:00+00:00": {
+      "analysis": "554ec97bb8ff3510066c3ec206efd5cf7d265dcf7bc60450097b2d9f4f37ff09",
+      "labels": "7a93607ae1e5d42ab4f2d7d5edb8c2391d8078af176f86a70bbb2c30324c749a",
+      "uv": "ca6ef156f818fa6fb39fb60210f06e62adfe4e8b217d488040f91ba648ca7cea",
+      "stations": 12,
+      "sites": 75,
+      "h3": {
+        "nominal_time_fallback": 10,
+        "launch_time_fallback": 7
+      },
+      "raw_pairs": 2000,
+      "pairs": 1996,
+      "events": 351,
+      "support_sha256": "6e5c3f0c16d5768de332e2755c34781723ccd58cd298d46359eeb732db9f5eca"
+    }
+  },
+  "auxiliary": "80cd7df0672763359243dbe789dcae4ba67b79434f0110c6d63f544e12edeb60",
+  "pairs": "a1ac8ec0b52691a57c29ba3722664dd2e0010780a23887041bbf5f28c29eb51a",
+  "history": "51d89a6922c4f742cffdeec617dc77bf4fcd1d06708b6ca430b4581bde6cf084",
+  "test_read": true,
+  "device": "cuda",
+  "peak_rss": 1259106304,
+  "peak_reserved": 551550976,
+  "policy": "93dad3e14acd1e2a2b23d3e2c2040b5c51941103fde1aa42421e41d79a60f612"
+}

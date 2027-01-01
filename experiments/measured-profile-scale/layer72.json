@@ -1,0 +1,41 @@
+{
+  "task_id": "LAYER72-20270101",
+  "parent": "7a81f27c51c5c04bd982a038b79a5b747a2aea9b",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "scientific_acceptance": false,
+  "roles": [
+    "coordinator",
+    "model-engineer",
+    "data-steward",
+    "verification",
+    "executor",
+    "release-auditor"
+  ],
+  "rank_plan": "99fd1b7edb7e755cfefbd4309e56a80986673f1d472d8e6ffa8ed327ddfb6a6d",
+  "rank_design": "b6f516373b170b8be90c5cddcb29408cc3a8d833681cd8c3c6d147590606ad75",
+  "rank_heads": "57488347eeeccb52b5c2911839d3c6d2b3b628d2a504cac604e1220cc3d12f20",
+  "hypothesis": "Pressure-specific classifiers with pairwise training on similar issued alarms improve FAR without fewer hits in any pressure layer.",
+  "train": "RANK72 144 auxiliary training dates only, 205498 IGRA vectors, no validation or previous evaluation windows in fit. Frozen STABLE72 auxiliary core.",
+  "calendar": "Each year 2005..2022 and month m=1..12, q,j=divmod(m-1,3), day 20 if j=0 else 14, hour UTC (0,9,12,21)[(year-2005+q+j)%4]. Validation j=(year-2005)%3, other dates evaluation. Guard >108h relative to SEASON72, GUARD72 including short, RANK72 and new windows.",
+  "arms": [
+    "pooled_bce",
+    "pooled_near",
+    "layer_bce",
+    "layer_near"
+  ],
+  "primary": "layer_near",
+  "design": "RANK72 physical 113 features, L2=0.001, BCE with or without 0.05 pairwise logistic. Same 3h bin, pressure layer split at 100/300/700 hPa inclusive top, different issues, both issued >=30 m/s and difference <=2 m/s. Equal pair weights, cap 4096 per group, seed 461. Real GHCNh/IGRA only, 12h history, 37 levels, +72h. No new normalization.",
+  "policy": "For each layer and lead minimize FAR at whole ties on 72 calibration windows only. Require no fewer hits vs aux >=30, at least 10 events and 8 control hits, at least 2 fewer false alarms for a change. Else keep speed alerts. Also report raw layer_near at 0.5 and old physical_bce, rank72 at original cuts.",
+  "success": "144 new windows vs auxiliary speed >=30: FAR reduction >=5pp and no lost net hits separately on all 24 leads. No net loss of hits in each of four layers or any populated layer by lead cell with events. Unverified if layer missing events or lead undefined. Report timing caveat and whole issue uncertainty. No operational approval.",
+  "budget": {
+    "network_data_bytes": 0,
+    "node_hours": 2,
+    "stage_seconds": 2400,
+    "disk_gib": 2,
+    "tmpfs_gib": 18,
+    "ram_gib": 32,
+    "vram_gib": 3
+  },
+  "stop": "Changed pins, invalid data or chronology, duplicate dates, leakage, missing windows or budget breach. Retain hashes, release temporary tensors after verifying results."
+}

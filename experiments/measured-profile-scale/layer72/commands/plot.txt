@@ -1,0 +1,4 @@
+# de6d2eeba0d618742eabc81d194b47ab3cc4d10c
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 4997ea61bc224c398c7d356f103d4ef218e6e718c5eed16d7e8537db176255ed
+timeout 180 "$py" -m scripts.layer72_plot "$root"; sha256sum "$root/alerts.png"

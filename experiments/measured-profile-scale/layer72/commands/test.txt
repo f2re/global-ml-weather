@@ -1,0 +1,4 @@
+# d00c95e0924a48f31b6f2f6ee80bf104c7258b6e
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) bd3c8c05f6fa9d517323945220289d2df2fb2257a62e34a28af0a4b0dc4e315e
+flock -n "$root/issue.lock" timeout 2400 "$py" -u -m scripts.layer72_issue "$root" "$work" "$rank" "$stable" "$net" "$axis" ec017d7ef315a84febffb645fe53fac30b38ab5d7e45fa64bca9b1623a228907 51d89a6922c4f742cffdeec617dc77bf4fcd1d06708b6ca430b4581bde6cf084 --split test --policy-sha 93dad3e14acd1e2a2b23d3e2c2040b5c51941103fde1aa42421e41d79a60f612

@@ -1,0 +1,4 @@
+# 48d2c05b9ae29a7d8d360f855512d261f9e3dbdd
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 2c2a7930fc7f00304c150ab06bc2209a4de0eb4282c4d04bd07a189ec2ca24c8
+export CUDA_VISIBLE_DEVICES=''; "$py" -m pytest -q tests/test_layer72_calendar.py tests/test_guard72_history.py; export CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1; timeout 2400 "$py" -u -m scripts.layer72_calendar "$work" "$net" "$old" "$train" "$wp" "$add" "$axis" "$inventory" --stage archives

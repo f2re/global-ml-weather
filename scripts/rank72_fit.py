@@ -41,15 +41,15 @@ def design(x, arm):
     return np.column_stack((matrix, h, h*speed[:, None], h*age[:, None], h*upper[:, None]))
 
 
-def objective(beta, X, y, pairs):
+def objective(beta, X, y, pairs, weight=WEIGHT):
     logits = X @ beta
     signed = np.where(y, -logits, logits)
     value = np.logaddexp(0., signed).mean()
     grad = (expit(logits)-y)/len(y)
     if pairs is not None:
         ranking, derivative = pairs(logits)
-        value += WEIGHT*ranking
-        grad += WEIGHT*derivative
+        value += weight*ranking
+        grad += weight*derivative
     jac = X.T @ grad
     jac[1:] += ref.RIDGE*beta[1:]
     return float(value + .5*ref.RIDGE*(beta[1:] @ beta[1:])), jac
@@ -63,11 +63,13 @@ def predict(model, x):
     return expit(np.einsum('ij,j->i', X, beta, optimize=False))
 
 
-def estimate(x, pairs, arm):
+def estimate(x, pairs, arm, *, weight=WEIGHT):
     if np.any((x['year'] < 2005) | (x['year'] > 2022)) or x['base'].any():
         raise ValueError('Expected auxiliary historical forecasts only')
     X = design(x, arm)
-    args = (X, x['event'], pairs if arm.endswith('_rank') else None)
+    if not np.isfinite(weight) or weight < 0:
+        raise ValueError('Invalid ranking weight')
+    args = (X, x['event'], pairs if arm.endswith('_rank') else None, weight)
     start = np.zeros(X.shape[1])
     first, initial = objective(start, *args)
     if not np.isfinite(initial).all() or not np.linalg.norm(initial) > 0:
@@ -77,7 +79,7 @@ def estimate(x, pairs, arm):
     if (not result.success or not np.isfinite(result.x).all() or not np.isfinite(result.jac).all()
             or not np.isfinite(result.fun) or not result.fun < first):
         raise RuntimeError(str(result.message))
-    return dict(arm=arm, coefficients=result.x.tolist(), rank_weight=WEIGHT if args[2] else 0.,
+    return dict(arm=arm, coefficients=result.x.tolist(), rank_weight=weight if args[2] else 0.,
                 trace=dict(steps=int(result.nit), first=float(first), last=float(result.fun),
                            reason=str(result.message), first_grad=float(np.linalg.norm(initial)),
                            last_grad=float(np.linalg.norm(result.jac))))
