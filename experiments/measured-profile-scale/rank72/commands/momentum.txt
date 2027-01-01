@@ -1,0 +1,4 @@
+# 528ae5b11c2100ddd33021472ff09d55d1f221cd
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 75059af9b972e0a17942231ce335983659757d91c51ca3ad9a00e891baf43571
+flock -n "$root/training.lock" timeout 2400 "$py" -u -m scripts.rank72_momentum "$root" "$recal" "$stable" "$net" "$grid" "$exchange" "$high" "$loss"

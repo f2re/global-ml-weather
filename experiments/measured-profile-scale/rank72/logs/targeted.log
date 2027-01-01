@@ -1,0 +1,26 @@
+Fri Jan  1 06:51:07 UTC 2027
+c87a4513710b4aaae590c570af1c46d7ed754e98
+........................................................................ [ 85%]
+............                                                             [100%]
+=============================== warnings summary ===============================
+../../../home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14
+  /home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+84 passed, 1 warning in 2.76s
+..                                                                       [100%]
+=============================== warnings summary ===============================
+../../../home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14
+  /home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 1.56s
+Fri Jan  1 06:51:13 UTC 2027

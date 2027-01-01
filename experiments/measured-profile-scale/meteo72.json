@@ -1,0 +1,18 @@
+{
+  "task_id": "METEO72-20261228",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "parent": "3eb2e23721f1a2b2f7a259a6ecfea14aed12752d",
+  "hypothesis": "Horizontal motion of analysis increments with longer memory improves the 72h forecast against static decay, while station cross-variable losses and aviation context improve surface scores.",
+  "training": "GHCNh and IGRA 2023-24. No reanalysis. Retain anomaly-core and AV20 training samples, norms and guards. Validation 2025 only. Seed 461 for graph and station, 20261220 for AV20.",
+  "aviation": "ca97fd72f15be10289d3e9b41ea6ab64d32db19e0f2dbd459e97168570e3fa9c",
+  "cache": "ab01d56476de37ff8a2cbff5811b08b6178bd18130a10f92b70f0ed40bf33403",
+  "training_arms": "AV20 six, aviation, joint per aviation20.json 12 epochs. Station normalized wind speed and dew point depression joint terms max 64 epochs. New graph with advection, decay time x2, energy bound and extreme loss 0.2, 8 epochs as anomaly-core.",
+  "selection": "Lowest 2025 validation objective by arm. Keep all comparisons and earliest tie. Frozen weights before scoring.",
+  "test": "Retrospective 2026. AV20 23 issues. Profiles and surface 24 GS5 cycles +3..72. Additional NOAA IGRA soundings at USM00072249, USM00072469, USM00070273, AUM00011035, JAM00047646 and USM00091165 if available, separately, never used to retune.",
+  "controls": "Matched masks vs train normals, NOAA climate, legacy graph tail and ablation excluding inputs. Per parameter, lead and level. Exact pressure and nearest pressure bands distinct. Omega only continuity diagnostic without observations.",
+  "success": "Lower paired RMSE or Brier for each parameter. No loss of POD with >=5pp lower wind FAR each lead. Keep all failed or unsupported measurements explicit. No operational promotion.",
+  "budget": {"gpu_gib":4,"ram_gib":32,"disk_gib":32,"node_hours":2,"stage_seconds":2400,"external_download_bytes":650000000},
+  "stop": "Data or hash mismatch, invalid chronology, invalid output, budget. Do not duplicate active runs.",
+  "scientific_acceptance": false
+}

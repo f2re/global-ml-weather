@@ -1,0 +1,21 @@
+{
+  "task_id": "CROSS72-20261231",
+  "parent": "cab83ba1609ef93640232466932145c059f7782a",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "roles": ["coordinator","physics","verification","model-engineer","normalization","executor","release-auditor"],
+  "stable_plan": "c6f56925f16d9d0fce6c98c5393d0f50c577a51c78c1e3fdd2ee070cfabdc64f",
+  "probability": "1043d8060dba673617e22da1a99023232cd7e221ac184a60d8a919aa9578da66",
+  "calibration": "ab8bf06f0c1f7946a862b03547ad0dd017c3a5864e3a39d1c99acc7b19bdb036",
+  "recal_thresholds": "b8cf461ec5f4306b877b9e373a28981ca09277663d99c1740c602284fc484436",
+  "pairs": "46548c964ad92c91d777ac9f34606d707f6db09f2381958e0c2308a3fb180509",
+  "hypothesis": "Fixed STABLE72 wind plus the RECAL72 annual correction improves calibration without extra seasonal misses or false alerts. The U shift originates in the learned change projection.",
+  "data": "Local archives. Frozen calibrators fit on 72 issues. Select cuts on 16 GRID72 validation issues 2025. All 22 retrospective 2026 releases separately as exchange 8 / high 8 / late 6, all frozen RECAL72 pairs. No new training.",
+  "validation": "For each UTC start season, enumerate distinct seasonal probabilities. Require misses and false alarms no greater than STABLE72. Maximize hits then minimize false then midpoint of the classification interval. If infeasible fall back to STABLE72 map and cut. Record null. Validation guard requires all four feasible and at least one strict count gain. Freeze choices before test. Diagnose leave-one-issue-out threshold transfer within season.",
+  "controls": "STABLE72, global and seasonal correction on STABLE72 at its original cut, seasonal on STABLE72 at RECAL72 cut, archived RECAL72, per-season rule including explicit fallback. Correct nodes before interpolation.",
+  "success": "In each cohort primary seasonal rule requires lower Brier, logloss and ECE10, no higher misses, false alarms or FAR overall and in each represented season, and at least one strict count gain per cohort. Require validation guard. Undefined fails. Historical FLOW72 check per lead separately requires FAR gain >=5pp without lost hits. Bootstrap whole issues 2000 times within seasons except late, seed 461. Check Arctic, layers, measured heights above 25 km, +24/+48/+72 and transition counts.",
+  "drift": "No labels. All 22 initial states, full 2^3 factorial crossing change.weight, change.bias, remaining parameters, plus U row rollback. Verify STABLE and RECAL grid winds. Shapley values. Separate learned increment, advection, regulator and vertical exchange on fixed support weighted by area and area times pressure thickness. Model mechanism only.",
+  "budget": {"network_data_bytes":0,"node_hours":2,"stage_seconds":1800,"disk_gib":1.8,"ram_gib":32,"vram_gib":3},
+  "stop": "Hash or support changes, missing dates, nonfinite values, physical endpoint mismatch, budget violations. No adjustment from test.",
+  "scientific_acceptance": false
+}

@@ -120,14 +120,14 @@ def acquire(folder,t,h,ledger,*,hourly=False):
     return key,entry
 
 
-def main(folder):
+def main(folder, *, plan=PLAN, cycles=None):
     folder.mkdir(exist_ok=True)
     if (folder/'index.json').exists():
         raise FileExistsError('Sealed GFS archive')
     ledger=folder/'reserved.txt'
     used=sum(map(int,ledger.read_text().split())) if ledger.exists() else 0
-    budget=dict(path=ledger,remaining=read_json(PLAN)['budget']['gfs_bytes']-used-2**20)
-    dates={t.strftime('%Y%m%dT%H_both'):t for t in calendar()}
+    budget=dict(path=ledger,remaining=read_json(plan)['budget']['gfs_bytes']-used-2**20)
+    dates={t.strftime('%Y%m%dT%H_both'):t for t in (calendar() if cycles is None else cycles)}
     by_cycle={k:[] for k in dates}
     with ThreadPoolExecutor(max_workers=20) as pool:
         futures=[pool.submit(acquire,folder,t,h,budget) for h in range(3,73,3) for t in dates.values()]

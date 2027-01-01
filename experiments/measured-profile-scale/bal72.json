@@ -1,0 +1,23 @@
+{
+  "task_id":"BAL72-20261229","model_id":"joint-physical","purpose":"research",
+  "parent":"d9fa24404ed71f76e780e1f7954872f3f672b7c8",
+  "hypothesis":"On the same 12 h history, increased profile density, multiscale T/P and finite geostrophic increments yield better 72 h forecasts than SEASON72. The geostrophic increment is spent once or over 24 h, never both.",
+  "falsifier":"No improvement over the unchanged epoch-7 forecast, or deterioration on a physical gate.",
+  "selection":"7802719bcd33d6985ef452305a004b6683c3c7a8edbf2095e66ec62253a25f01",
+  "checkpoint":"de594f644c48f7a8f131c2a77de9aebac8002c1b8130a8bd586963adacb4e518",
+  "cache":"92c2aa3bddfaa5748e2f1e448fde59a3334eb4cbcf8dbf7c546cf448ed4782b4",
+  "holdout_sha":"da4ffda6ec5814eb756872991f0e56d5c9e16a307960576c6e92b3a68f7f554a",
+  "training":"Frozen SEASON72 2005-2024, no new weights, same normalization and grid",
+  "validation":"16 original validation dates in 2025. Up to 2000 profile targets each. Full 12-arm factorial on identical pairs. No 2026 target can enter selection.",
+  "factors":{"profile_limit":[2000,12000],"surface":[false,true],"balance":["off","initial","spread"]},
+  "surface":"Last available co-timed T,ps and optional Td. Dual spatial scales 280,650 km. Max T 6 K and Phi 1200 m2/s2. Remove direct channels 0,1,4 from encoder.",
+  "balance":"One bounded geostrophic increment, f0=5e-5 1/s, gradient scale 2e-4 m/s2, gain 0.35, cap 4 m/s. Spread mode adds one eighth after each of the first eight regulated steps, bounded by cumulative mass norm of the increment.",
+  "metrics":["u","v","wind_speed","temperature","specific_humidity","height"],
+  "rank":"Smallest equal-weight mean RMSE ratio to base over six listed quantities. Reject candidates with >1% regression on any of the six, >1% V regression above 25 km if supported, or >1% loss of available pairs. Tie to base then factor order. Report missing support.",
+  "issues":["2026-01-31T18:00:00Z","2026-02-16T06:00:00Z","2026-03-21T06:00:00Z","2026-04-23T18:00:00Z","2026-06-14T06:00:00Z","2026-08-24T18:00:00Z","2026-09-17T06:00:00Z","2026-09-25T18:00:00Z"],
+  "test":"Eight new cycles on the SEASON72 withheld IGRA cohort vs same-cycle GFS, monthly NOAA PSL LTM, persistence, cold and unmodified epoch 7. Separate diagnostic for each factor. Retrospective, previous AV20 dates can overlap.",
+  "gate":"All four seasons must beat base, NOAA and GFS U/V. No V regression >25 km. Wind >=30 m/s FAR reduction >=5pp with no lost hits vs base at each lead +3..72. Missing leads fail. Need qualified P1 and prospective verification with >=30 independent episodes per season.",
+  "stop":"Reject hash, mask, causality or nonfinite violations and any energy overrun. No replacement of dates. Do not tune on test.",
+  "seed":461,"budget":{"gfs_bytes":2400000000,"disk_gib":32,"ram_gib":36,"vram_gib":4,"node_hours":2,"stage_seconds":2700},
+  "scientific_acceptance":false
+}

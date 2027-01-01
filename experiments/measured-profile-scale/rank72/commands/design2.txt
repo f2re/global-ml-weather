@@ -1,0 +1,4 @@
+# 3259d2403536adb91265db98aa70370ffac6ea5c
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 2d0848fda050d63afafa11b6ae72978e03d337f051252b3627b79b5a1afb740e
+test ! -e "$root/design-33"; test ! -e "$root/heads.json"; mv "$root/design" "$root/design-33"; flock -n "$root/compute.lock" timeout 2400 "$py" -u -m scripts.rank72_data "$root" "$work" "$guard" "$grid" "$stable" "$net" "$flow" "$axis" 08c32b6711135f9ffeb1edf96ec2684638abcd456cf09968208631876d6f7c8d d2a8fb1bd235ccd30b24b81e9eb0f1212350d0687e8fff6529fb9dc18417d4ce

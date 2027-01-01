@@ -1,0 +1,50 @@
+Fri Jan  1 06:32:55 UTC 2027
+528ae5b11c2100ddd33021472ff09d55d1f221cd
+Issued 20260206T12_both {'stable': '24621d28c01f3e3e563c7a78730530fdfb6f08ba3a238808184d79f7a0ee7466', 'no_v_transport': '03dd6816dd2ca56e5ed2a445930da40bbd77ecd2092151a169bcae665b3f5528'}
+Issued 20260228T00_both {'stable': '47ce26bd52b0025158ae7a34f4b6f73221d05dba70e0f50992e55a7887b3152f', 'no_v_transport': 'a75f24e466d1fc6c478ff98992cbdc7acc0fbcbd9366027e0506d53ed365d9cb'}
+Issued 20260410T00_both {'stable': '15b09724076d0e861bd022e0ae38051ceb7b1b4e2d343e92753502d50e5bda60', 'no_v_transport': '4a87b510126d467d79f8b046b7ad6a7edcad9ba291798fa13d93c57bfa51766a'}
+Issued 20260511T12_both {'stable': '0f9ea96dc14264eb9c77dac8b35affae1b9c7e5f9a5e66fd02c71aca0ade081f', 'no_v_transport': '2652304ccc44e9f9b5f893baca3db1d5c73d5ff3037555b10a59517ccfb6e6b7'}
+Issued 20260621T00_both {'stable': '41f8aec693a7893273ff60ca3440b4d1a3eb7024d54f8964490b595e02959055', 'no_v_transport': '81e2c5b72cf016a7e738a3a8deb3ad6edfd94cdaf5d7110dd41ab5d579771ae0'}
+Issued 20260731T12_both {'stable': '279c8207d0543b3a17ebbe6896aa5860a0c183353912b8fa0e3f56562dfc892e', 'no_v_transport': 'd2b3d6736dfd28d33ec0fc6fec149b28e89717a6c909071dcc94086c91fa6de3'}
+Issued 20261031T00_both {'stable': '446a220cdc852fe3ad2ad12e78e0aa199225d69b30e5677c5ca021b06d81af0b', 'no_v_transport': '28764c6cfef0872f32c18534bfedcb17dff667ccdaac5d54cda9e61515ecca3a'}
+Issued 20261116T12_both {'stable': '329117359a2a241b4d0bae21e8a3e7d32eca79afcac0352a7cd5d1c05229a80c', 'no_v_transport': '31bb47d8dc892bbf9bbdba0dea97399d78224afd49818b4340df21198e8be549'}
+Issued 20260127T06_both {'stable': '896b0f59dfff09224a6663965becee0c6b52db2f79d0d0319893de4765596f5f', 'no_v_transport': '8e7b47c3c50f4fc08a80196c247c84e75c8f37af0257322b348e004e48e14780'}
+Issued 20260214T18_both {'stable': '01f32871576ba2288e1be31d935cbe887241af2e0e63ba22110f2f2828b5b025', 'no_v_transport': '9fd6ef236fa615684c328cfe4ccfc3f391c8e7ba04282b838dc7d10cc686039d'}
+Issued 20260318T18_both {'stable': '2e011ba1a4a824330272fa7833c5bbeb63859f2ed4ac600c3d106f3b85001418', 'no_v_transport': '83610531b349a8397b169b3dd59fe87959bea369b07a5065da3a091270079593'}
+Issued 20260516T06_both {'stable': 'dfbecd35bc98fae60a300e767086392b900cce89c31f812eb61555e9d41fc009', 'no_v_transport': '13bb36fe0dcd77cb930391e002243c6f9309494babeed43b6fd14d47d825204c'}
+Issued 20260630T06_both {'stable': '5c593987b5cc3792ac2197da3fe71731893055829f17a5556b95d0d1f47f104d', 'no_v_transport': '29ca6790b5aec67e10d1bf54a0961ccc01078589eeea9c01da8ceb59917f052d'}
+Issued 20260831T18_both {'stable': '04fd93c1613a1f23a6f83c508ef8f874510193892eda778af32d81cf067efc36', 'no_v_transport': '3267784380295176d995c5495b97615f73451472540ecd177a815e130ddc84de'}
+Issued 20261111T06_both {'stable': 'dc12e5ee3baf0c3935a8304ffe911da905d9493c7326565cd32b3ce58e553c75', 'no_v_transport': 'cd01d8d25939bfc0334547e5880d571a39ed3c509fcccea1e13a30705f1b6a46'}
+Issued 20261122T18_both {'stable': '49b16ccf9fd138765f9ce82710596931f73906ada8ff09ee737acb56f422b4c4', 'no_v_transport': '08640daeeb12dc4de153ea3aa530a6ff54d7fc73d03dff2589e749168ef8e8ff'}
+Issued 20261127T12_both {'stable': 'd2aeaf0a4257dc77e17ab95a535609f07eb563c0fc736a7523ec8c8f888a337a', 'no_v_transport': 'b00037955e034287fac17890a82ddef3dc1383ee37060bcb475763129d14c9af'}
+Issued 20261202T12_both {'stable': '0fcb8cebcf8897656ed1b911cde15b655ccab8b3245886d648e3cd31aa5ad7d5', 'no_v_transport': '594fbad717d90f3a4f6e9bdaf98ec405182f5ed382aad2610ace847b8c4b920f'}
+Issued 20261207T12_both {'stable': 'b2821e9d3376bfdb1f581d0054b0fced7a166eeb3abc55eceb82254a44ebf58a', 'no_v_transport': '31202fef518c90d87b379c215fbf0b27d20a527864ef6876c6854ba5080aef27'}
+Issued 20261212T12_both {'stable': '48402005ab842654a7d9663ecbc7c90889dc7e27b1587eec9d867d470c254d2a', 'no_v_transport': '0eef3e1e5f9502432a08b6f110daa1c1ffe7bb55389299aa55893832db1ef6e5'}
+Issued 20261217T12_both {'stable': '88cd421553202841067d1e9373ca40dde0ae4d3c204a8df772c5a4c698522528', 'no_v_transport': 'f8dce63570cdddabc60939c8997b0d179c8ed8901b8e359462ede279aa148223'}
+Issued 20261222T12_both {'stable': '7332110bf61aabde8ed1e74721f424a0daca21bc760a0795ed48628a7900215c', 'no_v_transport': '069f45e8efe5e935ad8bb825401d945f377be07abc59ac3c3ee6316030977972'}
+/tmp/rank72-20270101T063012Z-47c6d79/src-528ae5b/global_weather/analysis/batched_profile_operator.py:54: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:254.)
+  return torch.as_tensor(values, dtype=torch.long, device=reference.device)
+Matched 20260206T12_both 45665
+Matched 20260228T00_both 48563
+Matched 20260410T00_both 50036
+Matched 20260511T12_both 50872
+Matched 20260621T00_both 52977
+Matched 20260731T12_both 47435
+Matched 20261031T00_both 49507
+Matched 20261116T12_both 43431
+Matched 20260127T06_both 52402
+Matched 20260214T18_both 49888
+Matched 20260318T18_both 53588
+Matched 20260516T06_both 59503
+Matched 20260630T06_both 61496
+Matched 20260831T18_both 59380
+Matched 20261111T06_both 51641
+Matched 20261122T18_both 52011
+Matched 20261127T12_both 51577
+Matched 20261202T12_both 50986
+Matched 20261207T12_both 45013
+Matched 20261212T12_both 41285
+Matched 20261217T12_both 42743
+Matched 20261222T12_both 44698
+Momentum 16d7c1c36d9770e7c3ff8b0ec87c895cf2fe2f6d19a3365072ff6d9432cf0056
+Fri Jan  1 06:34:12 UTC 2027

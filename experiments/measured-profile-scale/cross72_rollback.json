@@ -1,0 +1,8 @@
+{
+  "task_id": "CROSS72-ROLLBACK-20261231",
+  "purpose": "diagnostic only",
+  "parent": "8cad637",
+  "drift": "4df6a0d66a28cfe156d62ba731aec4ef5db758fef16b97834deb5842bf526982",
+  "hypothesis": "The predeclared U row rollback attenuates the signed zonal shift also at actual profile coordinates. A smaller shift need not imply better RMSE.",
+  "protocol": "After inspecting grid attribution, replay exactly the same U row rollback on all 22 analyses. Compare wind bias and RMSE to STABLE and RECAL on unchanged RECAL72 pairs including +24,+48,+72. Do not select weights. Same CROSS72 budget and stop rules."
+}

@@ -1,0 +1,4 @@
+# b2d3a3d94c91d9da64e124297283c4e1ff0939fe
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 20f29ef5b9dc721b106871094d424235d0afd57eb4ac2396088c8f12d2c946df
+export CUDA_VISIBLE_DEVICES='' PYTHONPATH="$src"; timeout 180 "$py" -m pytest -q tests/test_rank72*.py

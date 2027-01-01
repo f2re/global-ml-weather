@@ -1,0 +1,4 @@
+# 689534b4d39adf545dec0d60c8e8a25a8b4e98a9
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) c2820847febc4d7b2adb86460a30c29b0a213d19dd137c3878a7dcdca4173282
+mkdir "$work/prior"; cp -R "$cache/pack-history" "$cache/surface" "$cache/pressure.json" "$cache/archives.json" "$work/prior/"; export CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1; timeout 2400 "$py" -u -m scripts.guard72_history "$work/prior" "$net" "$old" "$train" "$wp" "$add" "$axis" "$inventory" --stage samples --seal 9dcea5309dd02911e95610819067fa4030181b088fcad26f60e436943db1c08b

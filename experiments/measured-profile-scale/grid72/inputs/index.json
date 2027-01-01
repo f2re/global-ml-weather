@@ -1,0 +1,21 @@
+{
+  "plan": "a9b521f06dae3c015eaaa40c3aa6fe355339d78957fc793e5ab3166964b7ded8",
+  "commit": "159143d7ea6b4d3b555ca1d94144fcc894cb0aa1",
+  "files": {
+    "train": {
+      "sha256": "319ddbedaadb562bcaef3dab08fe31b599f4b2e23ec9c21c2854970159b62242",
+      "issues": 72,
+      "pairs": 61683,
+      "events": 8317
+    },
+    "validation": {
+      "sha256": "98aaccc4b93f137e94bf081dd6a7d51f833e5fb185b6377e59ac3a1550baba14",
+      "issues": 16,
+      "pairs": 7547,
+      "events": 1284
+    }
+  },
+  "probability": "1043d8060dba673617e22da1a99023232cd7e221ac184a60d8a919aa9578da66",
+  "test_read": false,
+  "device": "cuda"
+}

@@ -1,0 +1,50 @@
+{
+  "standard": "GLOBAL-WEATHER-STD-1",
+  "catalog_version": "1.0.0",
+  "status": "plan_only",
+  "execution_authorized": false,
+  "model": "joint-physical",
+  "lifecycle": "reference",
+  "purpose": "research",
+  "skill": ".agents/skills/weather-training/SKILL.md",
+  "owner": "model-engineer",
+  "reviewers": [
+    "executor",
+    "normalization"
+  ],
+  "roles": [
+    "model-engineer",
+    "executor",
+    "normalization"
+  ],
+  "read_first": [
+    "AGENTS.md",
+    "agents/OPERATING_CONTRACT.md",
+    "agents/science-team/CHARTER.md",
+    "standard/PARADIGM.md",
+    ".agents/skills/weather-training/SKILL.md",
+    "agents/PIPELINE_CONTRACT.md",
+    "agents/CONTINUOUS_TRAINING_CONTRACT.md",
+    "docs/COUPLED_ONLINE_LEARNING.md",
+    "standard/experiment-template.json"
+  ],
+  "entrypoints_for_inspection_only": [
+    "global_weather/joint_observation_training.py",
+    "global_weather/joint_observation_inference.py"
+  ],
+  "configs_for_inspection_only": [
+    "configs/joint_observation_training_mesh8_72h.json",
+    "configs/joint_observation_training_mesh8_8000.json",
+    "experiments/joint-mesh8-qualification-r10.json"
+  ],
+  "experiment_template": "standard/experiment-template.json",
+  "blockers": [
+    {
+      "id": "B04",
+      "model": "joint-physical",
+      "reason": "No current independently qualified operational checkpoint or approved latency/availability/skill thresholds in repository."
+    }
+  ],
+  "scientific_acceptance": false,
+  "note": "Plan only. Separate operator approval, budget and evidence required."
+}

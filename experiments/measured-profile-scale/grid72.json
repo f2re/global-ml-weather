@@ -1,0 +1,22 @@
+{
+  "task_id": "GRID72-20261231",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "roles": ["coordinator","data-steward","model-engineer","verification","executor","release-auditor"],
+  "parent": "06879a5bef636f64010faa7b7fde95c1b685b296",
+  "hypothesis": "Training the wind warning after interpolation of the probability map should improve the issued product relative to pointwise fitting. The physical core is frozen.",
+  "stable_plan": "c6f56925f16d9d0fce6c98c5393d0f50c577a51c78c1e3fdd2ee070cfabdc64f",
+  "choice": "b66715930e50bef4314765c3f1e9373826a392e3b13f4c0bad6d8256a7596033",
+  "probability": "1043d8060dba673617e22da1a99023232cd7e221ac184a60d8a919aa9578da66",
+  "pairs": "07ea925e8ac653182b52303c3f63a69e4cd4131c962396d14ee0e271fd00c6cc",
+  "heads": "36a840a7bb4890c10fe03aef4aae2f655f322746cdb83d4f0eb29de9fa1f3b2c",
+  "exchange_plan": "d4ac84824550dd7cc28b17f6358d24bd3def23e483c5f78e5b0271e9802eca9e",
+  "receipts": "8b46d0ecf9ceea3fd69dd812ae689a05be08cdcaa4060ee0fdcd9ba09f1a4589",
+  "data": "Sealed aux forecasts on 72 historical issues (2005-22), full STABLE72 validation 16 issues (2025). New comparison on all 8 EXCHANGE72 00/12 issues (2026), narrower original analyses, all 4 EXCHANGE panels. Known weather, no prospective inference. Archive GFS only for evaluation.",
+  "fit": "Fixed HIGH72 25 predictors. 2x2 point vs interpolated grid probability, BCE vs LOSS72 mixed with weight from interpolated physical speed. Natural pair weights, ridge 0.001, no Platt, zero initialization, deterministic L-BFGS-B 400. STABLE72 and LOSS72 frozen calibrated controls. Seed 461 for 2000 paired seasonal bootstrap resamples.",
+  "selection": "Only grid variants eligible. For each variant use the highest precision threshold preserving FLOW hits per represented validation lead, breaking ties by hits. Prefer variants preserving pooled STABLE map hits and reducing FAR at its frozen threshold, then minimize validation Brier then logloss. Freeze even if validation guard fails, in that case research only.",
+  "success": "Require validation guard and reduced Brier, lower FAR and no fewer hits vs frozen STABLE72 map on the common EXCHANGE sample. Also check strict historical gate vs FLOW at every lead (FAR -5pp and no lost hits, undefined fails). Report all. No retuning.",
+  "budget": {"network_data_bytes":0,"disk_gib":2,"ram_gib":32,"vram_gib":3,"node_hours":2,"stage_seconds":1800},
+  "stop": "Changed input, support loss, nonfinite output, optimization failure, calendar overlap with training or budget excess",
+  "scientific_acceptance": false
+}

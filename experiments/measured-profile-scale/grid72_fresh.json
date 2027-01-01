@@ -1,0 +1,25 @@
+{
+  "task_id": "GRID72-FRESH-20261231",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "roles": ["coordinator", "data-steward", "model-engineer", "executor", "verification", "release-auditor"],
+  "grid_plan": "a9b521f06dae3c015eaaa40c3aa6fe355339d78957fc793e5ab3166964b7ded8",
+  "high_plan": "e0c9217420d5325765debe4bbf52d6952a8898e2737a06d9bd0c30d54aae6167",
+  "net_plan": "08803e81ca36986f89bca6fbec16008605e4a3a48604aed3beb83852ef7905e4",
+  "igra": "f11a01c6dd8cba3b3dff508a15ad1c6f5b85712cda6fd93ad9fbe600ef9be71b",
+  "old_surface": "777387132995065f5489f846b20e399348ac1f550f8aecc5bf093450a9923335",
+  "issues": [
+    "2026-11-27T12:00:00Z",
+    "2026-12-02T12:00:00Z",
+    "2026-12-07T12:00:00Z",
+    "2026-12-12T12:00:00Z",
+    "2026-12-17T12:00:00Z",
+    "2026-12-22T12:00:00Z"
+  ],
+  "hypothesis": "The validation-selected GRID72 warning improves on the frozen STABLE72 probability map on six later 12 UTC issues.",
+  "input": "Original 241-site GHCNh axis with EXCHANGE72 annual refresh, 94 NET72 IGRA archives. 24 h for pressure QC followed by 12 h encoder input. GHCNh latency assumed 60 minutes. No HIGH72 supplemental sites.",
+  "success": "Additional retrospective control only. Same validation-selected model and threshold. Report Brier, FAR and hits against the frozen STABLE72 map and per-lead FLOW72 alarm checks. No GFS reference on these dates. No operational qualification.",
+  "budget": "Separate late experiment including final integration checks. Additional 2.5 GiB disk, 24 GiB RAM, 3 GiB VRAM, 1 hour, 1800 s per stage, zero weather downloads.",
+  "stop": "No date substitution or tuning. Stop on overlap within 108 hours, changed inputs, missing station wind with pressure or lost profile support.",
+  "scientific_acceptance": false
+}

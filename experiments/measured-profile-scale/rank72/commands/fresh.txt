@@ -1,0 +1,4 @@
+# c1b12b28361d00dc91a980cd91fbaa9a9ea3df43
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) eb42d461e6a743b93cbc5895edbe8e5d78be64927cd26cb177bac4dca68cf6a8
+flock -n "$root/compute.lock" timeout 2400 "$py" -u -m scripts.rank72_issue fresh "$root" "$net" "$stable" "$axis" "$work/fresh" 57488347eeeccb52b5c2911839d3c6d2b3b628d2a504cac604e1220cc3d12f20 d518be471b536eb1dcfc37fcc2dcb6c2ee60da559cb568255a1a22ef3d881194

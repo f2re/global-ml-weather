@@ -1,0 +1,4 @@
+# d3324166728ebe5c60d2c0be4d1ff80fbb452e51
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 112d0569c6db311754f7408714bc91c4cf17b27bdb8432daa6fe89ccfea5b21c
+export CUDA_VISIBLE_DEVICES=''; timeout 600 "$py" -u -m scripts.rank72_inputs "$work" "$net" "$stable"

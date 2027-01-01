@@ -24,6 +24,10 @@ def admitted_arm(raw, mask, rows, issue, arm):
     validate_history(raw, mask, rows, issue)
     if arm == 'cold':
         return np.zeros_like(raw), np.zeros_like(mask), []
+    if arm == 'stations':
+        return raw, mask, []
+    if arm == 'sondes':
+        return np.zeros_like(raw), np.zeros_like(mask), rows
     if arm != 'both':
         raise ValueError('Unknown input arm')
     return raw, mask, rows

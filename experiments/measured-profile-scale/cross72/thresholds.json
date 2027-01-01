@@ -1,0 +1,739 @@
+{
+  "plan": "2c1a382c180d6227a79c61dbbe0a5a93cd1153047f9458a2857bab342ebac37b",
+  "commit": "36da7cc02840ace10cbb1de7b33d2951157668ae",
+  "test_read": false,
+  "thresholds": {
+    "stable": 0.5485493698840116,
+    "recal": 0.5442721310574412,
+    "safe": {
+      "DJF": 0.5382561555415533,
+      "MAM": 0.5563103844560036,
+      "JJA": 0.572706029426616,
+      "SON": 0.550236293106282
+    }
+  },
+  "validation_guard": true,
+  "seasons": {
+    "DJF": {
+      "n": 2365,
+      "events": 386,
+      "stable": {
+        "alerts": 233,
+        "hits": 185,
+        "false": 48,
+        "misses": 201,
+        "far": 0.20600858369098712,
+        "pod": 0.4792746113989637
+      },
+      "seasonal": {
+        "alerts": 230,
+        "hits": 182,
+        "false": 48,
+        "misses": 204,
+        "far": 0.20869565217391303,
+        "pod": 0.47150259067357514
+      },
+      "safe": {
+        "alerts": 234,
+        "hits": 186,
+        "false": 48,
+        "misses": 200,
+        "far": 0.20512820512820512,
+        "pod": 0.48186528497409326
+      },
+      "cut": 0.5382561555415533,
+      "leave_one_out": {
+        "alerts": 233,
+        "hits": 185,
+        "false": 48,
+        "misses": 201,
+        "far": 0.20600858369098712,
+        "pod": 0.4792746113989637
+      },
+      "folds": [
+        {
+          "issue": 0,
+          "threshold": 0.5381709481252863,
+          "reference": {
+            "alerts": 55,
+            "hits": 41,
+            "false": 14,
+            "misses": 52,
+            "far": 0.2545454545454545,
+            "pod": 0.44086021505376344
+          },
+          "candidate": {
+            "alerts": 55,
+            "hits": 41,
+            "false": 14,
+            "misses": 52,
+            "far": 0.2545454545454545,
+            "pod": 0.44086021505376344
+          }
+        },
+        {
+          "issue": 1,
+          "threshold": 0.5382561555415533,
+          "reference": {
+            "alerts": 52,
+            "hits": 42,
+            "false": 10,
+            "misses": 38,
+            "far": 0.19230769230769232,
+            "pod": 0.525
+          },
+          "candidate": {
+            "alerts": 52,
+            "hits": 42,
+            "false": 10,
+            "misses": 38,
+            "far": 0.19230769230769232,
+            "pod": 0.525
+          }
+        },
+        {
+          "issue": 2,
+          "threshold": 0.5405655791090418,
+          "reference": {
+            "alerts": 53,
+            "hits": 42,
+            "false": 11,
+            "misses": 45,
+            "far": 0.20754716981132076,
+            "pod": 0.4827586206896552
+          },
+          "candidate": {
+            "alerts": 53,
+            "hits": 42,
+            "false": 11,
+            "misses": 45,
+            "far": 0.20754716981132076,
+            "pod": 0.4827586206896552
+          }
+        },
+        {
+          "issue": 14,
+          "threshold": 0.5382561555415533,
+          "reference": {
+            "alerts": 40,
+            "hits": 34,
+            "false": 6,
+            "misses": 30,
+            "far": 0.15,
+            "pod": 0.53125
+          },
+          "candidate": {
+            "alerts": 40,
+            "hits": 34,
+            "false": 6,
+            "misses": 30,
+            "far": 0.15,
+            "pod": 0.53125
+          }
+        },
+        {
+          "issue": 15,
+          "threshold": 0.5382561555415533,
+          "reference": {
+            "alerts": 33,
+            "hits": 26,
+            "false": 7,
+            "misses": 36,
+            "far": 0.21212121212121213,
+            "pod": 0.41935483870967744
+          },
+          "candidate": {
+            "alerts": 33,
+            "hits": 26,
+            "false": 7,
+            "misses": 36,
+            "far": 0.21212121212121213,
+            "pod": 0.41935483870967744
+          }
+        }
+      ]
+    },
+    "MAM": {
+      "n": 1920,
+      "events": 294,
+      "stable": {
+        "alerts": 170,
+        "hits": 123,
+        "false": 47,
+        "misses": 171,
+        "far": 0.27647058823529413,
+        "pod": 0.41836734693877553
+      },
+      "seasonal": {
+        "alerts": 174,
+        "hits": 125,
+        "false": 49,
+        "misses": 169,
+        "far": 0.28160919540229884,
+        "pod": 0.42517006802721086
+      },
+      "safe": {
+        "alerts": 170,
+        "hits": 124,
+        "false": 46,
+        "misses": 170,
+        "far": 0.27058823529411763,
+        "pod": 0.4217687074829932
+      },
+      "cut": 0.5563103844560036,
+      "leave_one_out": {
+        "alerts": 172,
+        "hits": 124,
+        "false": 48,
+        "misses": 170,
+        "far": 0.27906976744186046,
+        "pod": 0.4217687074829932
+      },
+      "folds": [
+        {
+          "issue": 3,
+          "threshold": 0.554824067484196,
+          "reference": {
+            "alerts": 46,
+            "hits": 38,
+            "false": 8,
+            "misses": 50,
+            "far": 0.17391304347826086,
+            "pod": 0.4318181818181818
+          },
+          "candidate": {
+            "alerts": 45,
+            "hits": 37,
+            "false": 8,
+            "misses": 51,
+            "far": 0.17777777777777778,
+            "pod": 0.42045454545454547
+          }
+        },
+        {
+          "issue": 4,
+          "threshold": 0.5563103844560036,
+          "reference": {
+            "alerts": 21,
+            "hits": 9,
+            "false": 12,
+            "misses": 51,
+            "far": 0.5714285714285714,
+            "pod": 0.15
+          },
+          "candidate": {
+            "alerts": 21,
+            "hits": 9,
+            "false": 12,
+            "misses": 51,
+            "far": 0.5714285714285714,
+            "pod": 0.15
+          }
+        },
+        {
+          "issue": 5,
+          "threshold": 0.5563103844560036,
+          "reference": {
+            "alerts": 32,
+            "hits": 18,
+            "false": 14,
+            "misses": 33,
+            "far": 0.4375,
+            "pod": 0.35294117647058826
+          },
+          "candidate": {
+            "alerts": 33,
+            "hits": 19,
+            "false": 14,
+            "misses": 32,
+            "far": 0.42424242424242425,
+            "pod": 0.37254901960784315
+          }
+        },
+        {
+          "issue": 6,
+          "threshold": 0.5509446606743256,
+          "reference": {
+            "alerts": 71,
+            "hits": 58,
+            "false": 13,
+            "misses": 37,
+            "far": 0.18309859154929578,
+            "pod": 0.6105263157894737
+          },
+          "candidate": {
+            "alerts": 73,
+            "hits": 59,
+            "false": 14,
+            "misses": 36,
+            "far": 0.1917808219178082,
+            "pod": 0.6210526315789474
+          }
+        }
+      ]
+    },
+    "JJA": {
+      "n": 1859,
+      "events": 371,
+      "stable": {
+        "alerts": 272,
+        "hits": 219,
+        "false": 53,
+        "misses": 152,
+        "far": 0.1948529411764706,
+        "pod": 0.5902964959568733
+      },
+      "seasonal": {
+        "alerts": 278,
+        "hits": 222,
+        "false": 56,
+        "misses": 149,
+        "far": 0.2014388489208633,
+        "pod": 0.5983827493261455
+      },
+      "safe": {
+        "alerts": 271,
+        "hits": 219,
+        "false": 52,
+        "misses": 152,
+        "far": 0.1918819188191882,
+        "pod": 0.5902964959568733
+      },
+      "cut": 0.572706029426616,
+      "leave_one_out": {
+        "alerts": 271,
+        "hits": 218,
+        "false": 53,
+        "misses": 153,
+        "far": 0.19557195571955718,
+        "pod": 0.5876010781671159
+      },
+      "folds": [
+        {
+          "issue": 7,
+          "threshold": 0.5657886660921525,
+          "reference": {
+            "alerts": 74,
+            "hits": 59,
+            "false": 15,
+            "misses": 46,
+            "far": 0.20270270270270271,
+            "pod": 0.5619047619047619
+          },
+          "candidate": {
+            "alerts": 74,
+            "hits": 59,
+            "false": 15,
+            "misses": 46,
+            "far": 0.20270270270270271,
+            "pod": 0.5619047619047619
+          }
+        },
+        {
+          "issue": 8,
+          "threshold": 0.5755384951377068,
+          "reference": {
+            "alerts": 65,
+            "hits": 46,
+            "false": 19,
+            "misses": 30,
+            "far": 0.2923076923076923,
+            "pod": 0.6052631578947368
+          },
+          "candidate": {
+            "alerts": 64,
+            "hits": 45,
+            "false": 19,
+            "misses": 31,
+            "far": 0.296875,
+            "pod": 0.5921052631578947
+          }
+        },
+        {
+          "issue": 9,
+          "threshold": 0.572706029426616,
+          "reference": {
+            "alerts": 63,
+            "hits": 52,
+            "false": 11,
+            "misses": 41,
+            "far": 0.1746031746031746,
+            "pod": 0.5591397849462365
+          },
+          "candidate": {
+            "alerts": 63,
+            "hits": 52,
+            "false": 11,
+            "misses": 41,
+            "far": 0.1746031746031746,
+            "pod": 0.5591397849462365
+          }
+        },
+        {
+          "issue": 10,
+          "threshold": 0.572706029426616,
+          "reference": {
+            "alerts": 70,
+            "hits": 62,
+            "false": 8,
+            "misses": 35,
+            "far": 0.11428571428571428,
+            "pod": 0.6391752577319587
+          },
+          "candidate": {
+            "alerts": 70,
+            "hits": 62,
+            "false": 8,
+            "misses": 35,
+            "far": 0.11428571428571428,
+            "pod": 0.6391752577319587
+          }
+        }
+      ]
+    },
+    "SON": {
+      "n": 1403,
+      "events": 233,
+      "stable": {
+        "alerts": 128,
+        "hits": 85,
+        "false": 43,
+        "misses": 148,
+        "far": 0.3359375,
+        "pod": 0.3648068669527897
+      },
+      "seasonal": {
+        "alerts": 131,
+        "hits": 87,
+        "false": 44,
+        "misses": 146,
+        "far": 0.33587786259541985,
+        "pod": 0.37339055793991416
+      },
+      "safe": {
+        "alerts": 130,
+        "hits": 87,
+        "false": 43,
+        "misses": 146,
+        "far": 0.33076923076923076,
+        "pod": 0.37339055793991416
+      },
+      "cut": 0.550236293106282,
+      "leave_one_out": {
+        "alerts": 130,
+        "hits": 86,
+        "false": 44,
+        "misses": 147,
+        "far": 0.3384615384615385,
+        "pod": 0.36909871244635195
+      },
+      "folds": [
+        {
+          "issue": 11,
+          "threshold": 0.550236293106282,
+          "reference": {
+            "alerts": 64,
+            "hits": 33,
+            "false": 31,
+            "misses": 38,
+            "far": 0.484375,
+            "pod": 0.4647887323943662
+          },
+          "candidate": {
+            "alerts": 64,
+            "hits": 33,
+            "false": 31,
+            "misses": 38,
+            "far": 0.484375,
+            "pod": 0.4647887323943662
+          }
+        },
+        {
+          "issue": 12,
+          "threshold": 0.5447241730157961,
+          "reference": {
+            "alerts": 37,
+            "hits": 30,
+            "false": 7,
+            "misses": 54,
+            "far": 0.1891891891891892,
+            "pod": 0.35714285714285715
+          },
+          "candidate": {
+            "alerts": 39,
+            "hits": 31,
+            "false": 8,
+            "misses": 53,
+            "far": 0.20512820512820512,
+            "pod": 0.36904761904761907
+          }
+        },
+        {
+          "issue": 13,
+          "threshold": 0.5540848256113187,
+          "reference": {
+            "alerts": 27,
+            "hits": 22,
+            "false": 5,
+            "misses": 56,
+            "far": 0.18518518518518517,
+            "pod": 0.28205128205128205
+          },
+          "candidate": {
+            "alerts": 27,
+            "hits": 22,
+            "false": 5,
+            "misses": 56,
+            "far": 0.18518518518518517,
+            "pod": 0.28205128205128205
+          }
+        }
+      ]
+    }
+  },
+  "validation": {
+    "sha256": "98aaccc4b93f137e94bf081dd6a7d51f833e5fb185b6377e59ac3a1550baba14",
+    "issues": 16,
+    "pairs": 7547,
+    "events": 1284
+  },
+  "metrics": {
+    "raw": {
+      "n": 7547,
+      "events": 1284,
+      "reliability": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 5053,
+          "predicted": 0.028065969771163494,
+          "observed": 0.03107065109835741
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 846,
+          "predicted": 0.1419057014971195,
+          "observed": 0.25177304964539005
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 377,
+          "predicted": 0.24161703057648964,
+          "observed": 0.26790450928381965
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 241,
+          "predicted": 0.3474937605612684,
+          "observed": 0.36099585062240663
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 171,
+          "predicted": 0.44581462849442566,
+          "observed": 0.4678362573099415
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 138,
+          "predicted": 0.5550767510071806,
+          "observed": 0.5869565217391305
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 136,
+          "predicted": 0.6483727738121606,
+          "observed": 0.5661764705882353
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 154,
+          "predicted": 0.7473391870440934,
+          "observed": 0.6688311688311688
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 185,
+          "predicted": 0.851556770289391,
+          "observed": 0.8108108108108109
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 246,
+          "predicted": 0.9548313587829573,
+          "observed": 0.9552845528455285
+        }
+      ],
+      "brier": 0.0831329786248644,
+      "logloss": 0.26702377988527326,
+      "ece": 0.021250608404900204
+    },
+    "global": {
+      "n": 7547,
+      "events": 1284,
+      "reliability": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 5086,
+          "predicted": 0.02738695935077496,
+          "observed": 0.03244199764058199
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 831,
+          "predicted": 0.14235954507255952,
+          "observed": 0.2503008423586041
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 363,
+          "predicted": 0.24248621520508193,
+          "observed": 0.27548209366391185
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 237,
+          "predicted": 0.34781589185072254,
+          "observed": 0.35864978902953587
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 169,
+          "predicted": 0.4462810237021905,
+          "observed": 0.46745562130177515
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 134,
+          "predicted": 0.5549331278167541,
+          "observed": 0.582089552238806
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 135,
+          "predicted": 0.6474255567014159,
+          "observed": 0.5777777777777777
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 155,
+          "predicted": 0.7476712796807016,
+          "observed": 0.6516129032258065
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 178,
+          "predicted": 0.8505745789743697,
+          "observed": 0.797752808988764
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 259,
+          "predicted": 0.9542203687496891,
+          "observed": 0.9575289575289575
+        }
+      ],
+      "brier": 0.08325460413936493,
+      "logloss": 0.2673944310134047,
+      "ece": 0.02275373608347007
+    },
+    "seasonal": {
+      "n": 7547,
+      "events": 1284,
+      "reliability": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 5075,
+          "predicted": 0.027183769978544832,
+          "observed": 0.032315270935960594
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 836,
+          "predicted": 0.14165618958115034,
+          "observed": 0.24760765550239233
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 365,
+          "predicted": 0.24297740943902588,
+          "observed": 0.28493150684931506
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 239,
+          "predicted": 0.34834577490538127,
+          "observed": 0.33472803347280333
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 166,
+          "predicted": 0.44633098568285384,
+          "observed": 0.463855421686747
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 135,
+          "predicted": 0.5528148396849198,
+          "observed": 0.5851851851851851
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 136,
+          "predicted": 0.6494883320463617,
+          "observed": 0.5808823529411765
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 153,
+          "predicted": 0.7498726874933649,
+          "observed": 0.6535947712418301
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 176,
+          "predicted": 0.8508128661080806,
+          "observed": 0.8125
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 266,
+          "predicted": 0.9546146347876965,
+          "observed": 0.943609022556391
+        }
+      ],
+      "brier": 0.08336144652889813,
+      "logloss": 0.26760424476424816,
+      "ece": 0.023081518918604278
+    }
+  }
+}

@@ -1,0 +1,123 @@
+Fri Jan  1 06:31:13 UTC 2027
+689534b4d39adf545dec0d60c8e8a25a8b4e98a9
+IGRA 1 AOM00066160 {'targets': 422}
+IGRA 2 AOM00066285 {}
+IGRA 3 AQM00091765 {'inputs': 3595, 'targets': 32681}
+IGRA 4 ARM00087155 {'targets': 15559, 'inputs': 1156}
+IGRA 5 ARM00087418 {'targets': 9336, 'inputs': 603}
+IGRA 6 ARM00087585 {}
+IGRA 7 ASM00094155 {'inputs': 1667, 'targets': 15971}
+IGRA 8 ASM00094299 {'inputs': 2082, 'targets': 23511}
+IGRA 9 ASM00094302 {'inputs': 2333, 'targets': 27762}
+IGRA 10 ASM00094326 {'inputs': 1518, 'targets': 14432}
+IGRA 11 ASM00094510 {'inputs': 1310, 'targets': 15024}
+IGRA 12 ASM00094638 {'inputs': 1539, 'targets': 15120}
+IGRA 13 ASM00094653 {'inputs': 522, 'targets': 3539}
+IGRA 14 ASM00094711 {'inputs': 664, 'targets': 10672}
+IGRA 15 ASM00094767 {'inputs': 1209, 'targets': 11331}
+IGRA 16 ASM00094776 {'inputs': 1391, 'targets': 14557}
+IGRA 17 ASM00094821 {'inputs': 1032, 'targets': 11247}
+IGRA 18 ASM00094865 {}
+IGRA 19 ASM00094866 {'inputs': 3338, 'targets': 34347}
+IGRA 20 ASM00094995 {'inputs': 1499, 'targets': 16980}
+IGRA 21 ASM00095527 {'inputs': 1046, 'targets': 11214}
+IGRA 22 AUM00011010 {'inputs': 1977, 'targets': 12894}
+IGRA 23 BEM00006447 {'targets': 2451, 'inputs': 245}
+IGRA 24 BEM00006458 {'targets': 13662, 'inputs': 1064}
+IGRA 25 BRM00082193 {'inputs': 2002, 'targets': 24179}
+IGRA 26 BRM00082400 {'targets': 15882, 'inputs': 1409}
+IGRA 27 BRM00082705 {'targets': 15778, 'inputs': 1473}
+IGRA 28 BRM00083566 {'inputs': 1698, 'targets': 17481}
+IGRA 29 BRM00083649 {'inputs': 1481, 'targets': 15782}
+IGRA 30 BRM00083779 {'inputs': 1865, 'targets': 23517}
+IGRA 31 BRM00083840 {'inputs': 1520, 'targets': 19755}
+IGRA 32 CHM00053463 {'inputs': 2053, 'targets': 24551}
+IGRA 33 CHM00053772 {'inputs': 2069, 'targets': 24958}
+IGRA 34 CHM00054218 {'inputs': 2337, 'targets': 26789}
+IGRA 35 CHM00054727 {'inputs': 2375, 'targets': 27477}
+IGRA 36 CIM00085442 {'targets': 14940, 'inputs': 1371}
+IGRA 37 CNM00067002 {'targets': 168, 'inputs': 10}
+IGRA 38 EIM00003953 {'inputs': 4829, 'targets': 44296}
+IGRA 39 EZM00011520 {'inputs': 6600, 'targets': 55711}
+IGRA 40 FJM00091680 {'inputs': 2002, 'targets': 21868}
+IGRA 41 FPM00091925 {'targets': 14483, 'inputs': 1199}
+IGRA 42 FPM00091958 {'inputs': 2070, 'targets': 13782}
+IGRA 43 FRM00007110 {'inputs': 2361, 'targets': 29061}
+IGRA 44 GMM00010184 {'inputs': 2910, 'targets': 34066}
+IGRA 45 GMM00010238 {'inputs': 7488, 'targets': 60197}
+IGRA 46 GMM00010739 {'inputs': 3397, 'targets': 34414}
+IGRA 47 GMM00010771 {'inputs': 7551, 'targets': 60478}
+IGRA 48 GMM00010868 {'inputs': 2909, 'targets': 31718}
+IGRA 49 IDM00096237 {'targets': 21425, 'inputs': 1762}
+IGRA 50 INM00042101 {'inputs': 1058, 'targets': 10924}
+IGRA 51 INM00042111 {'inputs': 145, 'targets': 2461}
+IGRA 52 INM00042189 {'targets': 242, 'inputs': 18}
+IGRA 53 INM00042348 {'targets': 4635, 'inputs': 455}
+IGRA 54 IVM00065548 {'targets': 798}
+IGRA 55 JAM00047401 {'inputs': 2512, 'targets': 28889}
+IGRA 56 JAM00047582 {'inputs': 2606, 'targets': 29069}
+IGRA 57 JAM00047827 {'inputs': 2501, 'targets': 29995}
+IGRA 58 KSM00047135 {'inputs': 132, 'targets': 1035}
+IGRA 59 KSM00047138 {'inputs': 3198, 'targets': 35636}
+IGRA 60 KSM00047158 {'inputs': 7546, 'targets': 61741}
+IGRA 61 MAM00067083 {'inputs': 1177, 'targets': 14339}
+IGRA 62 NZM00093417 {'inputs': 3570, 'targets': 27856}
+IGRA 63 PLM00012425 {'inputs': 2711, 'targets': 32559}
+IGRA 64 POM00008508 {'inputs': 1211, 'targets': 14643}
+IGRA 65 RMM00091376 {'inputs': 3866, 'targets': 33888}
+IGRA 66 RSM00031770 {'inputs': 1849, 'targets': 22226}
+IGRA 67 RSM00032150 {'inputs': 2091, 'targets': 23499}
+IGRA 68 SEM00063985 {'inputs': 1291, 'targets': 14315}
+IGRA 69 SFM00068263 {'inputs': 1847, 'targets': 19970}
+IGRA 70 SFM00068816 {'inputs': 2220, 'targets': 25213}
+IGRA 71 UKM00003502 {'inputs': 1184, 'targets': 7134}
+IGRA 72 UKM00003693 {'inputs': 229, 'targets': 1708}
+IGRA 73 UKM00003743 {'inputs': 2665, 'targets': 16877}
+IGRA 74 UKM00003882 {'inputs': 1939, 'targets': 23360}
+IGRA 75 USM00070133 {'inputs': 3353, 'targets': 30889}
+IGRA 76 USM00070231 {'inputs': 3604, 'targets': 31214}
+IGRA 77 USM00070361 {'inputs': 3732, 'targets': 32295}
+IGRA 78 USM00072248 {'inputs': 4254, 'targets': 35015}
+IGRA 79 USM00072249 {'inputs': 3868, 'targets': 33652}
+IGRA 80 USM00072251 {'inputs': 3780, 'targets': 33988}
+IGRA 81 USM00072261 {'inputs': 3745, 'targets': 33037}
+IGRA 82 USM00072317 {'inputs': 3237, 'targets': 30669}
+IGRA 83 USM00072318 {'inputs': 3586, 'targets': 32202}
+IGRA 84 USM00072364 {'inputs': 3708, 'targets': 32341}
+IGRA 85 USM00072365 {'inputs': 3671, 'targets': 30126}
+IGRA 86 USM00072381 {'targets': 5730, 'inputs': 603}
+IGRA 87 USM00072388 {'inputs': 2409, 'targets': 20873}
+IGRA 88 USM00072402 {'inputs': 4239, 'targets': 33484}
+IGRA 89 USM00072426 {'inputs': 3618, 'targets': 32230}
+IGRA 90 USM00072440 {'inputs': 3911, 'targets': 32964}
+IGRA 91 USM00072476 {'inputs': 3708, 'targets': 31243}
+IGRA 92 USM00072520 {'inputs': 3894, 'targets': 31910}
+IGRA 93 USM00072528 {'inputs': 3548, 'targets': 31297}
+IGRA 94 USM00072582 {'inputs': 3460, 'targets': 30169}
+IGRA 95 USM00072634 {'inputs': 3842, 'targets': 32054}
+IGRA 96 USM00072672 {'inputs': 3331, 'targets': 29927}
+IGRA 97 USM00074003 {'targets': 252}
+IGRA 98 USM00074004 {'inputs': 2874, 'targets': 19851}
+IGRA 99 USM00074560 {'inputs': 3512, 'targets': 32269}
+IGRA 100 USM00074612 {'targets': 798, 'inputs': 95}
+IGRA 101 USM00074646 {'targets': 42871, 'inputs': 5325}
+GHCNh 2005 4
+GHCNh 2006 8
+GHCNh 2007 12
+GHCNh 2008 16
+GHCNh 2009 20
+GHCNh 2010 24
+GHCNh 2011 28
+GHCNh 2012 32
+GHCNh 2013 36
+GHCNh 2014 40
+GHCNh 2015 44
+GHCNh 2016 48
+GHCNh 2017 52
+GHCNh 2018 56
+GHCNh 2019 60
+GHCNh 2020 64
+GHCNh 2021 68
+GHCNh 2022 72
+Archives dfb85783a9d35cabe50ce9453e57db32a86548ddfb65d7c2e671483603e6a77a
+Fri Jan  1 06:33:00 UTC 2027

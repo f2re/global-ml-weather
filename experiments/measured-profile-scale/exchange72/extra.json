@@ -1,0 +1,5320 @@
+{
+  "plan": "d4ac84824550dd7cc28b17f6358d24bd3def23e483c5f78e5b0271e9802eca9e",
+  "roster": "d105e459a90738b3fe7a57c183090a8a3ccaf903cc0b9664c7e8676fd9ca208e",
+  "limit": 1400000000,
+  "ledger": "77f5c221f6c45d4f7e9ade44af7adcf64dc41e032d9bde45cecdb36fd3cde7e7",
+  "sources": {
+    "RSM00027199": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/RSM00027199-data.txt.zip",
+      "sha256": "9228bc58d77bd46fae1abe58c3f8df7485df2e5881ade325f5667cd6e7bcd7b1",
+      "bytes": 27939273,
+      "acquired_at": "2026-12-30T08:58:08.893410+00:00",
+      "content_verified": false
+    },
+    "ASM00094403": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/ASM00094403-data.txt.zip",
+      "sha256": "214bf4ea3ffc50b3a36943cec5202c5d47f8b749490c310d40c7127bcee511fd",
+      "bytes": 20448144,
+      "acquired_at": "2026-12-30T08:57:59.195002+00:00",
+      "content_verified": false
+    },
+    "USM00072376": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/USM00072376-data.txt.zip",
+      "sha256": "ad012851546ec9b26a798b74a69fc6f4c14090e98aa1d438b4f83a6f275bf030",
+      "bytes": 72471736,
+      "acquired_at": "2026-12-30T09:02:17.826833+00:00",
+      "content_verified": false
+    },
+    "SFM00068442": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/SFM00068442-data.txt.zip",
+      "sha256": "fc4d59856fcd77969d2f31db5f4a9a295493d89a26c53e964d0baeb9f72e3d76",
+      "bytes": 19114694,
+      "acquired_at": "2026-12-30T08:57:58.021371+00:00",
+      "content_verified": false
+    },
+    "ENM00026038": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/ENM00026038-data.txt.zip",
+      "sha256": "1145e73d77fa1b2362dbb18587781ea1bf8ad361414db96789139a0b833d848e",
+      "bytes": 20462859,
+      "acquired_at": "2026-12-30T09:02:28.634287+00:00",
+      "content_verified": false
+    },
+    "NFM00094996": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/NFM00094996-data.txt.zip",
+      "sha256": "80a26b73231070597d92089c82ae9f67aa51d722dcafd33589525397df1fe2fc",
+      "bytes": 22951674,
+      "acquired_at": "2026-12-30T09:02:51.801802+00:00",
+      "content_verified": false
+    },
+    "AGM00060571": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/AGM00060571-data.txt.zip",
+      "sha256": "d12b06977be93724c2e8d60bfad53b8d1272b476850b5ab5fef9fe1458c9acbb",
+      "bytes": 18709696,
+      "acquired_at": "2026-12-30T09:02:30.604280+00:00",
+      "content_verified": false
+    },
+    "ASM00094975": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/ASM00094975-data.txt.zip",
+      "sha256": "5af447c496b619e7b43179860ad8cdf3f1f4d08eb19b1abcac46a1a54dd501d2",
+      "bytes": 39835990,
+      "acquired_at": "2026-12-30T09:02:56.319037+00:00",
+      "content_verified": false
+    },
+    "CAM00073033": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/CAM00073033-data.txt.zip",
+      "sha256": "7104e6a1eaa5440fc025fd07ecdd887916ce999dca6d61bf0c44c2f3c241083f",
+      "bytes": 17356335,
+      "acquired_at": "2026-12-30T09:03:05.999330+00:00",
+      "content_verified": false
+    },
+    "SFM00068842": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/SFM00068842-data.txt.zip",
+      "sha256": "c8465bd58ed178abb1f010fa30e2e4b7c1e0b28bee71b8696ef0cf7f1e5c4ca9",
+      "bytes": 27672860,
+      "acquired_at": "2026-12-30T09:03:33.765758+00:00",
+      "content_verified": false
+    },
+    "CAM00071964": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/CAM00071964-data.txt.zip",
+      "sha256": "87a330b2fdb68f5004a200f61f64d7dc77dc9492423c624b9085879edfdae22c",
+      "bytes": 38775544,
+      "acquired_at": "2026-12-30T09:03:09.379219+00:00",
+      "content_verified": false
+    },
+    "BRM00083827": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/BRM00083827-data.txt.zip",
+      "sha256": "0337941663155a3141238a456197b6ae74c5b2cfc888f4f18ac5c3b0d5c4aac8",
+      "bytes": 18511923,
+      "acquired_at": "2026-12-30T09:03:15.736872+00:00",
+      "content_verified": false
+    },
+    "RSM00024688": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/RSM00024688-data.txt.zip",
+      "sha256": "eea07a00b5bef43bd6aa04bd4e5a1fc068bac212082728531c046e0b100b2370",
+      "bytes": 19409681,
+      "acquired_at": "2026-12-30T09:03:48.305925+00:00",
+      "content_verified": false
+    },
+    "CIM00085586": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/CIM00085586-data.txt.zip",
+      "sha256": "87f7b9e5e07ecc66c48aacdc9ce6531101066942c759e8da30ff2131d9815cb5",
+      "bytes": 17550180,
+      "acquired_at": "2026-12-30T09:03:48.344058+00:00",
+      "content_verified": false
+    },
+    "CAM00071907": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/CAM00071907-data.txt.zip",
+      "sha256": "8441c9e9d054cf538a67b8be27b65912f1f7ca7b70b8681bf35f3b492015329d",
+      "bytes": 40430018,
+      "acquired_at": "2026-12-30T09:03:51.770197+00:00",
+      "content_verified": false
+    },
+    "EGM00062306": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/EGM00062306-data.txt.zip",
+      "sha256": "4c5e36ef728e2c33a62936e301592adce0de75daf03dd2587a2c4e90262f28bf",
+      "bytes": 15017020,
+      "acquired_at": "2026-12-30T09:03:46.180563+00:00",
+      "content_verified": false
+    },
+    "IRM00040875": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/IRM00040875-data.txt.zip",
+      "sha256": "2ae1cf30761693456c3a143ce0bfaa752cb973631b245cbe889c1cc4854841f5",
+      "bytes": 4595175,
+      "acquired_at": "2026-12-30T09:03:59.240376+00:00",
+      "content_verified": false
+    },
+    "RSM00031088": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/RSM00031088-data.txt.zip",
+      "sha256": "26303ad32d42638ce68e12b0b112666d6aea4f84c9acd0662e88fc0ba118d576",
+      "bytes": 26468609,
+      "acquired_at": "2026-12-30T09:04:04.976109+00:00",
+      "content_verified": false
+    },
+    "MGM00044292": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/MGM00044292-data.txt.zip",
+      "sha256": "4b39a1c03284ac33c28df86826d50b234bcd77526fc722571eef5f8fb19af1b6",
+      "bytes": 17099149,
+      "acquired_at": "2026-12-30T09:04:02.425164+00:00",
+      "content_verified": false
+    },
+    "FIM00002963": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/FIM00002963-data.txt.zip",
+      "sha256": "2240b722b1ceac131646263883db3632d4d80c19754ebc9f763ecc5ed48a4991",
+      "bytes": 49085615,
+      "acquired_at": "2026-12-30T09:04:11.247326+00:00",
+      "content_verified": false
+    },
+    "USM00070316": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/USM00070316-data.txt.zip",
+      "sha256": "05738888a369a5dda558a436df1452d424e4b1c900627090f2816afec301430f",
+      "bytes": 93640836,
+      "acquired_at": "2026-12-30T09:04:50.011844+00:00",
+      "content_verified": false
+    },
+    "CHM00055591": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/CHM00055591-data.txt.zip",
+      "sha256": "1d78896d090f96ee2ff81ba8632a8439c63f6835c7ed899e5fbcc480fd7fc3bf",
+      "bytes": 18032352,
+      "acquired_at": "2026-12-30T09:04:21.057700+00:00",
+      "content_verified": false
+    },
+    "AGM00060656": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/AGM00060656-data.txt.zip",
+      "sha256": "f2692a49fd798806d9c8536bae064e22643a5738a4cec13da23bc21a45c1dd28",
+      "bytes": 6345834,
+      "acquired_at": "2026-12-30T09:04:24.892403+00:00",
+      "content_verified": false
+    },
+    "MXM00076256": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/MXM00076256-data.txt.zip",
+      "sha256": "2b63697db6264e627814feb9c46c97b4f13d91ce9bdf43a7a868ea1b5fbe6336",
+      "bytes": 23884158,
+      "acquired_at": "2026-12-30T09:04:28.921367+00:00",
+      "content_verified": false
+    },
+    "RSM00026298": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/RSM00026298-data.txt.zip",
+      "sha256": "231174063472ddb84188e669801553912e2e18e2f31b3c6986d9531cc1c54f97",
+      "bytes": 20595900,
+      "acquired_at": "2026-12-30T09:05:39.061430+00:00",
+      "content_verified": false
+    },
+    "CHM00053513": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/CHM00053513-data.txt.zip",
+      "sha256": "ff1721561fefbac216558de1a708e084fc34bc67c8a1ca7ab2cfa8fcff039d90",
+      "bytes": 19972865,
+      "acquired_at": "2026-12-30T09:05:00.767100+00:00",
+      "content_verified": false
+    },
+    "USM00070200": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/USM00070200-data.txt.zip",
+      "sha256": "3dc42162ef4ee9a282673482aa51e9392aef97cd13eb666395633fd862d431c7",
+      "bytes": 94503475,
+      "acquired_at": "2026-12-30T09:05:18.627626+00:00",
+      "content_verified": false
+    },
+    "UKM00003354": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/UKM00003354-data.txt.zip",
+      "sha256": "ac49b02d24e244b57f6491580a6cd921f8de3386941bded8f54e36221671c3e2",
+      "bytes": 30088747,
+      "acquired_at": "2026-12-30T09:06:10.701356+00:00",
+      "content_verified": false
+    },
+    "CHM00052323": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/CHM00052323-data.txt.zip",
+      "sha256": "42b2b52b6913c63c0f429fc132ffd3cfe50e883d6231fcee39f05d90a613dfb5",
+      "bytes": 22041253,
+      "acquired_at": "2026-12-30T09:06:12.973138+00:00",
+      "content_verified": false
+    },
+    "FRM00007645": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/FRM00007645-data.txt.zip",
+      "sha256": "a0ff084666cee04bb1c83e0a592f01f0ae8f53c77437be539d2693203e1490f2",
+      "bytes": 29832472,
+      "acquired_at": "2026-12-30T09:06:00.566366+00:00",
+      "content_verified": false
+    },
+    "UKM00003005": {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/UKM00003005-data.txt.zip",
+      "sha256": "a09bdc3d47b74ca0321078e2710be4e60ad1a14e5428be9284c310128f27a2b5",
+      "bytes": 70589838,
+      "acquired_at": "2026-12-30T09:06:12.735996+00:00",
+      "content_verified": false
+    }
+  },
+  "absent": {
+    "USM00072240": "Источник превышает бюджет загрузки."
+  },
+  "charged": 1063696049,
+  "format": "dfd7b4d2dd18a255477455a7caefd12cb21c30549a1e70cbc3a51db9f41c1dfe",
+  "columns": [
+    "provider",
+    "profile_id",
+    "provider_message_id",
+    "observation_id",
+    "station_id",
+    "latitude",
+    "longitude",
+    "pressure_pa",
+    "observed_at",
+    "available_at",
+    "variable",
+    "units",
+    "value",
+    "valid",
+    "time_basis",
+    "sequence"
+  ],
+  "cache": "d31930790d6ab3ae3095fb930d26adcaaa93944b12270ac2174216854b6cdc27",
+  "policy": "c0a67bc0d4066483cb19a932d313d0d41ca4e1e0f3d0f4bea1211c18d5a1f65e",
+  "test_read": false,
+  "use": "train_targets_only",
+  "available": {
+    "vectors": 483464,
+    "events": 63858,
+    "above_25km": 37330
+  },
+  "totals": {
+    "vectors": 86400,
+    "events": 11534,
+    "above_25km": 6793
+  },
+  "by_lead": {
+    "3": {
+      "vectors": 3,
+      "events": 0,
+      "above_25km": 1
+    },
+    "6": {
+      "vectors": 9527,
+      "events": 1304,
+      "above_25km": 570
+    },
+    "9": {
+      "vectors": 1022,
+      "events": 83,
+      "above_25km": 275
+    },
+    "12": {
+      "vectors": 3529,
+      "events": 480,
+      "above_25km": 219
+    },
+    "15": {
+      "vectors": 420,
+      "events": 28,
+      "above_25km": 115
+    },
+    "18": {
+      "vectors": 10038,
+      "events": 1404,
+      "above_25km": 601
+    },
+    "21": {
+      "vectors": 1017,
+      "events": 87,
+      "above_25km": 286
+    },
+    "24": {
+      "vectors": 3014,
+      "events": 420,
+      "above_25km": 176
+    },
+    "27": {
+      "vectors": 424,
+      "events": 29,
+      "above_25km": 115
+    },
+    "30": {
+      "vectors": 9439,
+      "events": 1337,
+      "above_25km": 555
+    },
+    "33": {
+      "vectors": 975,
+      "events": 91,
+      "above_25km": 261
+    },
+    "36": {
+      "vectors": 3477,
+      "events": 508,
+      "above_25km": 185
+    },
+    "39": {
+      "vectors": 399,
+      "events": 31,
+      "above_25km": 105
+    },
+    "42": {
+      "vectors": 10186,
+      "events": 1415,
+      "above_25km": 572
+    },
+    "45": {
+      "vectors": 986,
+      "events": 88,
+      "above_25km": 286
+    },
+    "48": {
+      "vectors": 3001,
+      "events": 424,
+      "above_25km": 200
+    },
+    "51": {
+      "vectors": 408,
+      "events": 35,
+      "above_25km": 101
+    },
+    "54": {
+      "vectors": 9461,
+      "events": 1247,
+      "above_25km": 517
+    },
+    "57": {
+      "vectors": 975,
+      "events": 82,
+      "above_25km": 264
+    },
+    "60": {
+      "vectors": 3449,
+      "events": 467,
+      "above_25km": 192
+    },
+    "63": {
+      "vectors": 418,
+      "events": 36,
+      "above_25km": 94
+    },
+    "66": {
+      "vectors": 10112,
+      "events": 1418,
+      "above_25km": 617
+    },
+    "69": {
+      "vectors": 1049,
+      "events": 95,
+      "above_25km": 309
+    },
+    "72": {
+      "vectors": 3071,
+      "events": 425,
+      "above_25km": 177
+    }
+  },
+  "windows": {
+    "2023-01-03T06:00:00+00:00": {
+      "sha256": "d7d613bf49af89a224fe1b71a263752f85999e3ffb06c5b34d8c7a6b6d1418d8",
+      "coverage": {
+        "vectors": 360,
+        "events": 94,
+        "above_25km": 20
+      },
+      "available": {
+        "vectors": 2133,
+        "events": 529,
+        "above_25km": 138
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10545
+      }
+    },
+    "2023-01-07T12:00:00+00:00": {
+      "sha256": "ac5e4fbb226222b0217259a371281a734ca87bb94e135f9d621bdccd97ecdce4",
+      "coverage": {
+        "vectors": 360,
+        "events": 65,
+        "above_25km": 22
+      },
+      "available": {
+        "vectors": 2064,
+        "events": 364,
+        "above_25km": 133
+      },
+      "pressure_qc": {
+        "missing": 87,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10254
+      }
+    },
+    "2023-01-11T18:00:00+00:00": {
+      "sha256": "f528b318e83f7d962991e16b6a4154518d1f7ae207d24dbebdb077dd8c49298e",
+      "coverage": {
+        "vectors": 360,
+        "events": 81,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 1984,
+        "events": 409,
+        "above_25km": 133
+      },
+      "pressure_qc": {
+        "missing": 62,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9792
+      }
+    },
+    "2023-01-16T06:00:00+00:00": {
+      "sha256": "cff46b0720572894797e08b6df5827d127e476d3397b88c05fd17ed2554859d4",
+      "coverage": {
+        "vectors": 360,
+        "events": 74,
+        "above_25km": 26
+      },
+      "available": {
+        "vectors": 2052,
+        "events": 465,
+        "above_25km": 144
+      },
+      "pressure_qc": {
+        "missing": 65,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10141
+      }
+    },
+    "2023-01-20T12:00:00+00:00": {
+      "sha256": "be4b5ead5ab8f9d205d861ff1f29892b315d8a5bdb2e2c361eb0f59682406f73",
+      "coverage": {
+        "vectors": 360,
+        "events": 76,
+        "above_25km": 27
+      },
+      "available": {
+        "vectors": 2143,
+        "events": 460,
+        "above_25km": 150
+      },
+      "pressure_qc": {
+        "missing": 79,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10709
+      }
+    },
+    "2023-01-24T18:00:00+00:00": {
+      "sha256": "08045794cbf423509e2435cb74c6c6a9514ac00f01009b03ac0e422f73afb3b9",
+      "coverage": {
+        "vectors": 360,
+        "events": 106,
+        "above_25km": 22
+      },
+      "available": {
+        "vectors": 2192,
+        "events": 602,
+        "above_25km": 150
+      },
+      "pressure_qc": {
+        "missing": 108,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10879
+      }
+    },
+    "2023-01-29T06:00:00+00:00": {
+      "sha256": "c291a558cd7aec115f2904337bc0e6496500d72ab25fff4bc1ad44e2df63dda2",
+      "coverage": {
+        "vectors": 360,
+        "events": 108,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 2134,
+        "events": 605,
+        "above_25km": 140
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10554
+      }
+    },
+    "2023-02-02T12:00:00+00:00": {
+      "sha256": "7a8f1a5fb14dc85ad0f26f01b7dcd6a432caa785699f97274146961a1fd9ccd6",
+      "coverage": {
+        "vectors": 360,
+        "events": 72,
+        "above_25km": 33
+      },
+      "available": {
+        "vectors": 2150,
+        "events": 391,
+        "above_25km": 166
+      },
+      "pressure_qc": {
+        "missing": 67,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10847
+      }
+    },
+    "2023-02-06T18:00:00+00:00": {
+      "sha256": "cb81dccb7f5b9d4dca73482e05429ad0a603779f683530af5375f400db97ffaa",
+      "coverage": {
+        "vectors": 360,
+        "events": 73,
+        "above_25km": 19
+      },
+      "available": {
+        "vectors": 2148,
+        "events": 425,
+        "above_25km": 147
+      },
+      "pressure_qc": {
+        "missing": 126,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10664
+      }
+    },
+    "2023-02-11T06:00:00+00:00": {
+      "sha256": "55bc36b30f647a694fc354bf4a3544068e65a7140907ae018270fc0da6fc5d4e",
+      "coverage": {
+        "vectors": 360,
+        "events": 67,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 2150,
+        "events": 391,
+        "above_25km": 149
+      },
+      "pressure_qc": {
+        "missing": 214,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10680
+      }
+    },
+    "2023-02-15T12:00:00+00:00": {
+      "sha256": "b27be7545ba19d0282153eb323a8f9c41a1b3c05e03d410cecbf04e228bd77ec",
+      "coverage": {
+        "vectors": 360,
+        "events": 68,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 2080,
+        "events": 346,
+        "above_25km": 146
+      },
+      "pressure_qc": {
+        "missing": 80,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10584
+      }
+    },
+    "2023-02-19T18:00:00+00:00": {
+      "sha256": "896d736f8bf6f49f94bbda9d23c598e65bf8fca11f4baaffd2b2d0807402c9ea",
+      "coverage": {
+        "vectors": 360,
+        "events": 67,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 2190,
+        "events": 410,
+        "above_25km": 169
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10841
+      }
+    },
+    "2023-02-24T06:00:00+00:00": {
+      "sha256": "85b167b3adb45afd1a5f12e643ada1c461912e506e8bef0e96c23f93c29e7681",
+      "coverage": {
+        "vectors": 360,
+        "events": 46,
+        "above_25km": 27
+      },
+      "available": {
+        "vectors": 2203,
+        "events": 317,
+        "above_25km": 177
+      },
+      "pressure_qc": {
+        "missing": 58,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10865
+      }
+    },
+    "2023-02-28T12:00:00+00:00": {
+      "sha256": "e560b2ed00b90208a7199f94f6e3c141ded0edc6ae6fab29a3552bb882349581",
+      "coverage": {
+        "vectors": 360,
+        "events": 49,
+        "above_25km": 27
+      },
+      "available": {
+        "vectors": 2252,
+        "events": 343,
+        "above_25km": 178
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 11179
+      }
+    },
+    "2023-03-04T18:00:00+00:00": {
+      "sha256": "cabf197b539043a33e55d1cdfae24928afca887508df1cb2c97425ed90474ed1",
+      "coverage": {
+        "vectors": 360,
+        "events": 57,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 2212,
+        "events": 356,
+        "above_25km": 184
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10925
+      }
+    },
+    "2023-03-09T06:00:00+00:00": {
+      "sha256": "6428200179cfe7ec84d11b282afcacbc66d6a25793797be4ccd39eccaca1ff33",
+      "coverage": {
+        "vectors": 360,
+        "events": 43,
+        "above_25km": 38
+      },
+      "available": {
+        "vectors": 2164,
+        "events": 241,
+        "above_25km": 172
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10702
+      }
+    },
+    "2023-03-13T12:00:00+00:00": {
+      "sha256": "a27794be205f1b4adbf264698bcedecfc66d180b8e4ae0165acc0adeb5324408",
+      "coverage": {
+        "vectors": 360,
+        "events": 52,
+        "above_25km": 27
+      },
+      "available": {
+        "vectors": 2150,
+        "events": 260,
+        "above_25km": 162
+      },
+      "pressure_qc": {
+        "missing": 230,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10751
+      }
+    },
+    "2023-03-17T18:00:00+00:00": {
+      "sha256": "cb8c1a712006d433126d815572cb58b0dc22bc42a1f323ca92b98f20829c501f",
+      "coverage": {
+        "vectors": 360,
+        "events": 35,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 2148,
+        "events": 207,
+        "above_25km": 161
+      },
+      "pressure_qc": {
+        "missing": 316,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10703
+      }
+    },
+    "2023-03-22T06:00:00+00:00": {
+      "sha256": "2563f51b88e1c48299b8dffcffa45bbd1e96c2002f2225b83b1380327cd866db",
+      "coverage": {
+        "vectors": 360,
+        "events": 37,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 2142,
+        "events": 223,
+        "above_25km": 162
+      },
+      "pressure_qc": {
+        "missing": 71,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10695
+      }
+    },
+    "2023-03-26T12:00:00+00:00": {
+      "sha256": "acdc0d7fca0b749dfa7687a5ca42499973f23fffaa6e6b7a9afc451b1da99465",
+      "coverage": {
+        "vectors": 360,
+        "events": 37,
+        "above_25km": 19
+      },
+      "available": {
+        "vectors": 1962,
+        "events": 206,
+        "above_25km": 134
+      },
+      "pressure_qc": {
+        "missing": 88,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9828
+      }
+    },
+    "2023-03-30T18:00:00+00:00": {
+      "sha256": "85d81fc1db962a19f6415e701cbe3babd7b353b849f11f72cc4ab623c56a0c4f",
+      "coverage": {
+        "vectors": 360,
+        "events": 40,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 2189,
+        "events": 234,
+        "above_25km": 179
+      },
+      "pressure_qc": {
+        "missing": 147,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10854
+      }
+    },
+    "2023-04-04T06:00:00+00:00": {
+      "sha256": "cd7a20394f13fa09910978597bbe73809676ce39bc45fa4d935ce219a2aded15",
+      "coverage": {
+        "vectors": 360,
+        "events": 29,
+        "above_25km": 24
+      },
+      "available": {
+        "vectors": 2101,
+        "events": 180,
+        "above_25km": 170
+      },
+      "pressure_qc": {
+        "missing": 164,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10434
+      }
+    },
+    "2023-04-08T12:00:00+00:00": {
+      "sha256": "11228d45d5c0202402f723bdf69094b37849c9cb29c3dc18a8acf45e78370cc1",
+      "coverage": {
+        "vectors": 360,
+        "events": 50,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 2149,
+        "events": 292,
+        "above_25km": 165
+      },
+      "pressure_qc": {
+        "missing": 50,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10803
+      }
+    },
+    "2023-04-12T18:00:00+00:00": {
+      "sha256": "3dafa47b52c36a2d3ce85d52f6b69786864af3041d9bcb85cedc4457b8bc1e48",
+      "coverage": {
+        "vectors": 360,
+        "events": 51,
+        "above_25km": 24
+      },
+      "available": {
+        "vectors": 2132,
+        "events": 256,
+        "above_25km": 166
+      },
+      "pressure_qc": {
+        "missing": 143,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10623
+      }
+    },
+    "2023-04-17T06:00:00+00:00": {
+      "sha256": "9d7de00307c5cf13580b28ae3d270bd25e805a081e3d5a09e7d66a6fa1bf6a52",
+      "coverage": {
+        "vectors": 360,
+        "events": 38,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 2151,
+        "events": 252,
+        "above_25km": 164
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10733
+      }
+    },
+    "2023-04-21T12:00:00+00:00": {
+      "sha256": "c5c3e60b86fe1b55d74818e809d541fa7da0576bc602009f77a6a838afd6af05",
+      "coverage": {
+        "vectors": 360,
+        "events": 37,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 2058,
+        "events": 207,
+        "above_25km": 183
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10354
+      }
+    },
+    "2023-04-25T18:00:00+00:00": {
+      "sha256": "3d00319c64475f935ee6c5c0e93fc367d111ddd27e747be3aa803deadf68db65",
+      "coverage": {
+        "vectors": 360,
+        "events": 41,
+        "above_25km": 24
+      },
+      "available": {
+        "vectors": 2172,
+        "events": 236,
+        "above_25km": 180
+      },
+      "pressure_qc": {
+        "missing": 75,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10816
+      }
+    },
+    "2023-04-30T06:00:00+00:00": {
+      "sha256": "5b59ae9d9150baed80391405998269453fd396dfe37c0444b45ea58e97606471",
+      "coverage": {
+        "vectors": 360,
+        "events": 31,
+        "above_25km": 34
+      },
+      "available": {
+        "vectors": 2057,
+        "events": 188,
+        "above_25km": 179
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10243
+      }
+    },
+    "2023-05-04T12:00:00+00:00": {
+      "sha256": "c22f36381acc36ac5147e2540198b6ee2e29a23a5ac8418fb46f1e7b968fe127",
+      "coverage": {
+        "vectors": 360,
+        "events": 31,
+        "above_25km": 26
+      },
+      "available": {
+        "vectors": 1957,
+        "events": 183,
+        "above_25km": 157
+      },
+      "pressure_qc": {
+        "missing": 113,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9898
+      }
+    },
+    "2023-05-08T18:00:00+00:00": {
+      "sha256": "b705ce1dfbce6285ba26c2177bf29fcc73cbf15ec8782d900d320d6a39d109e2",
+      "coverage": {
+        "vectors": 360,
+        "events": 23,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 2149,
+        "events": 139,
+        "above_25km": 159
+      },
+      "pressure_qc": {
+        "missing": 65,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10713
+      }
+    },
+    "2023-05-13T06:00:00+00:00": {
+      "sha256": "619eb75c8941540ad38ecc845e55982201d2fb70c71499acbb550d7388429a69",
+      "coverage": {
+        "vectors": 360,
+        "events": 37,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 2082,
+        "events": 185,
+        "above_25km": 158
+      },
+      "pressure_qc": {
+        "missing": 60,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10342
+      }
+    },
+    "2023-05-17T12:00:00+00:00": {
+      "sha256": "27f0d8a2c77f2400c416c7bc03c78f55f4537d9e0bc9ec7a2be1e1872b237e33",
+      "coverage": {
+        "vectors": 360,
+        "events": 43,
+        "above_25km": 26
+      },
+      "available": {
+        "vectors": 2106,
+        "events": 214,
+        "above_25km": 148
+      },
+      "pressure_qc": {
+        "missing": 75,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10636
+      }
+    },
+    "2023-05-21T18:00:00+00:00": {
+      "sha256": "17ee5aa39090e0ada6105deb4c31827534f5192be3bba23c25d86b0985937138",
+      "coverage": {
+        "vectors": 360,
+        "events": 47,
+        "above_25km": 30
+      },
+      "available": {
+        "vectors": 2082,
+        "events": 217,
+        "above_25km": 161
+      },
+      "pressure_qc": {
+        "missing": 75,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10402
+      }
+    },
+    "2023-05-26T06:00:00+00:00": {
+      "sha256": "da94d7e54effdc2c7dc26409d0e2bd9e2ff1407078a3822d7e80127d1eac2e84",
+      "coverage": {
+        "vectors": 360,
+        "events": 45,
+        "above_25km": 30
+      },
+      "available": {
+        "vectors": 2031,
+        "events": 225,
+        "above_25km": 161
+      },
+      "pressure_qc": {
+        "missing": 165,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10123
+      }
+    },
+    "2023-05-30T12:00:00+00:00": {
+      "sha256": "383375a9d03c89c14fa533aa210c28a613276141814337d94957ae1fa164064e",
+      "coverage": {
+        "vectors": 360,
+        "events": 43,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 2120,
+        "events": 278,
+        "above_25km": 169
+      },
+      "pressure_qc": {
+        "missing": 40,
+        "conflict": 0,
+        "below": 0,
+        "kept": 11063
+      }
+    },
+    "2023-06-03T18:00:00+00:00": {
+      "sha256": "c4e3723d790b4f0b78a61212d8e3af026a5d320a417cd85fb92de072bd24e748",
+      "coverage": {
+        "vectors": 360,
+        "events": 28,
+        "above_25km": 34
+      },
+      "available": {
+        "vectors": 2158,
+        "events": 165,
+        "above_25km": 171
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10667
+      }
+    },
+    "2023-06-08T06:00:00+00:00": {
+      "sha256": "2abbd4683bf67d197aa54cb06d6de7a7b4c44ff75141634a1c0e7c9d912095e6",
+      "coverage": {
+        "vectors": 360,
+        "events": 31,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 2174,
+        "events": 198,
+        "above_25km": 178
+      },
+      "pressure_qc": {
+        "missing": 81,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10854
+      }
+    },
+    "2023-06-12T12:00:00+00:00": {
+      "sha256": "aea21aef6b63af992bc0620259d4294065b7a3878f41865a7b0578613babbeb9",
+      "coverage": {
+        "vectors": 360,
+        "events": 32,
+        "above_25km": 34
+      },
+      "available": {
+        "vectors": 1830,
+        "events": 137,
+        "above_25km": 146
+      },
+      "pressure_qc": {
+        "missing": 235,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9222
+      }
+    },
+    "2023-06-16T18:00:00+00:00": {
+      "sha256": "c8ed06129e155675005a3b57287e989d3251aff93bc3e9f23caa7db91e6de1da",
+      "coverage": {
+        "vectors": 360,
+        "events": 30,
+        "above_25km": 35
+      },
+      "available": {
+        "vectors": 2113,
+        "events": 191,
+        "above_25km": 172
+      },
+      "pressure_qc": {
+        "missing": 140,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10514
+      }
+    },
+    "2023-06-21T06:00:00+00:00": {
+      "sha256": "c56b8c872e6bb4c1f140572c9979157dde1b8578f45e6d478b4633174be27275",
+      "coverage": {
+        "vectors": 360,
+        "events": 26,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 2124,
+        "events": 184,
+        "above_25km": 180
+      },
+      "pressure_qc": {
+        "missing": 103,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10588
+      }
+    },
+    "2023-06-25T12:00:00+00:00": {
+      "sha256": "916ebcadcd2ca223b3408e813081a88d84b8b756454a53d452c168a8e5aa1e24",
+      "coverage": {
+        "vectors": 360,
+        "events": 42,
+        "above_25km": 35
+      },
+      "available": {
+        "vectors": 2054,
+        "events": 200,
+        "above_25km": 167
+      },
+      "pressure_qc": {
+        "missing": 144,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10437
+      }
+    },
+    "2023-06-29T18:00:00+00:00": {
+      "sha256": "a4a6de0ad6af217f853065cffa2d2c400c38a7643994ad4bea97a5fec90b766c",
+      "coverage": {
+        "vectors": 360,
+        "events": 37,
+        "above_25km": 31
+      },
+      "available": {
+        "vectors": 2162,
+        "events": 204,
+        "above_25km": 182
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10758
+      }
+    },
+    "2023-07-04T06:00:00+00:00": {
+      "sha256": "f69a3daedf6aa98ffe5054809c18d047a8248abfc0eee95725ccbe68d3a93398",
+      "coverage": {
+        "vectors": 360,
+        "events": 47,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 2205,
+        "events": 248,
+        "above_25km": 177
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 11020
+      }
+    },
+    "2023-07-08T12:00:00+00:00": {
+      "sha256": "579fa0f49829b7d24281be08a9ae8c0619741e7f82fc6dbada8127a5b23aa915",
+      "coverage": {
+        "vectors": 360,
+        "events": 38,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 2133,
+        "events": 221,
+        "above_25km": 172
+      },
+      "pressure_qc": {
+        "missing": 71,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10830
+      }
+    },
+    "2023-07-12T18:00:00+00:00": {
+      "sha256": "b05a804b4cbc36d6d40df359b680dd76d713bbdc78e0f20df9b2b96c77dd08ce",
+      "coverage": {
+        "vectors": 360,
+        "events": 27,
+        "above_25km": 22
+      },
+      "available": {
+        "vectors": 2132,
+        "events": 170,
+        "above_25km": 166
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10572
+      }
+    },
+    "2023-07-17T06:00:00+00:00": {
+      "sha256": "b926624ff2b1c271bf03adadab5c27f8d24293b70e06c13794c8df164e11a3c5",
+      "coverage": {
+        "vectors": 360,
+        "events": 33,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 2103,
+        "events": 213,
+        "above_25km": 168
+      },
+      "pressure_qc": {
+        "missing": 155,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10480
+      }
+    },
+    "2023-07-21T12:00:00+00:00": {
+      "sha256": "3bea6e53800f36bc9586580e1dff36084bbbb17b64f6ff94b3af421580a53d03",
+      "coverage": {
+        "vectors": 360,
+        "events": 23,
+        "above_25km": 30
+      },
+      "available": {
+        "vectors": 1979,
+        "events": 143,
+        "above_25km": 158
+      },
+      "pressure_qc": {
+        "missing": 142,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9949
+      }
+    },
+    "2023-07-25T18:00:00+00:00": {
+      "sha256": "20797cc32f6ce954e11be4eb4e396575a911e6d2f8a5c7d6225cdeba443e8c24",
+      "coverage": {
+        "vectors": 360,
+        "events": 30,
+        "above_25km": 31
+      },
+      "available": {
+        "vectors": 2103,
+        "events": 180,
+        "above_25km": 174
+      },
+      "pressure_qc": {
+        "missing": 70,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10357
+      }
+    },
+    "2023-07-30T06:00:00+00:00": {
+      "sha256": "512bbc1571bd171e716f5ec87a12c25310cee7be41ca3f2e095dea5bf0b19be8",
+      "coverage": {
+        "vectors": 360,
+        "events": 30,
+        "above_25km": 22
+      },
+      "available": {
+        "vectors": 2190,
+        "events": 180,
+        "above_25km": 163
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10878
+      }
+    },
+    "2023-08-03T12:00:00+00:00": {
+      "sha256": "ad20bdecf3aca7e7df2c18ea4acc6b6fe0c441a554aff85408d6f97ffd3fd345",
+      "coverage": {
+        "vectors": 360,
+        "events": 27,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 2034,
+        "events": 154,
+        "above_25km": 156
+      },
+      "pressure_qc": {
+        "missing": 150,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10314
+      }
+    },
+    "2023-08-07T18:00:00+00:00": {
+      "sha256": "9b7366e583e52c1c4d6c5004377b6f835dde7521b14813f45252baea6aef796e",
+      "coverage": {
+        "vectors": 360,
+        "events": 38,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 2107,
+        "events": 195,
+        "above_25km": 174
+      },
+      "pressure_qc": {
+        "missing": 88,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10492
+      }
+    },
+    "2023-08-12T06:00:00+00:00": {
+      "sha256": "e4bf94bb3b751df856f57b26b6e78240b413c0958bb974d2854527e42f6567bc",
+      "coverage": {
+        "vectors": 360,
+        "events": 23,
+        "above_25km": 35
+      },
+      "available": {
+        "vectors": 2173,
+        "events": 170,
+        "above_25km": 188
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10769
+      }
+    },
+    "2023-08-16T12:00:00+00:00": {
+      "sha256": "0ffb2c09c1af402650125720c47f59333f17b3a58a14f09a6ab482fe7fe92a1b",
+      "coverage": {
+        "vectors": 360,
+        "events": 53,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 2135,
+        "events": 269,
+        "above_25km": 170
+      },
+      "pressure_qc": {
+        "missing": 200,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10784
+      }
+    },
+    "2023-08-20T18:00:00+00:00": {
+      "sha256": "736c95a651d1f5c80d43df481e9e76ab81529cfb36276e643d3b7ab4699235c2",
+      "coverage": {
+        "vectors": 360,
+        "events": 42,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 2067,
+        "events": 218,
+        "above_25km": 170
+      },
+      "pressure_qc": {
+        "missing": 142,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10294
+      }
+    },
+    "2023-08-25T06:00:00+00:00": {
+      "sha256": "897adc24a1dc654cd7543d306ad94ead98c5de2b8335292933ead1f6b6f1e54e",
+      "coverage": {
+        "vectors": 360,
+        "events": 33,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 2080,
+        "events": 170,
+        "above_25km": 184
+      },
+      "pressure_qc": {
+        "missing": 65,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10365
+      }
+    },
+    "2023-08-29T12:00:00+00:00": {
+      "sha256": "cd5aa2db77f37c262524b08fae4f7222b9961d82bd336b8dcb297c76f100c67d",
+      "coverage": {
+        "vectors": 360,
+        "events": 24,
+        "above_25km": 24
+      },
+      "available": {
+        "vectors": 2116,
+        "events": 179,
+        "above_25km": 178
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10687
+      }
+    },
+    "2023-09-02T18:00:00+00:00": {
+      "sha256": "0dd366f5d7e38611e06fba68aac025db5a902f1cf185aae93f5cd3dafabfbbb4",
+      "coverage": {
+        "vectors": 360,
+        "events": 47,
+        "above_25km": 39
+      },
+      "available": {
+        "vectors": 2152,
+        "events": 246,
+        "above_25km": 174
+      },
+      "pressure_qc": {
+        "missing": 75,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10701
+      }
+    },
+    "2023-09-07T06:00:00+00:00": {
+      "sha256": "116275aef069f7f1cabdda0138a6b2223dc7b52e5c8ddef29cb85abf4a0dbce3",
+      "coverage": {
+        "vectors": 360,
+        "events": 37,
+        "above_25km": 35
+      },
+      "available": {
+        "vectors": 2145,
+        "events": 213,
+        "above_25km": 191
+      },
+      "pressure_qc": {
+        "missing": 159,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10650
+      }
+    },
+    "2023-09-11T12:00:00+00:00": {
+      "sha256": "5134e7e3dc805f902c5d99e579bcb1a3beadaf054f4d0abe5c8ead31d6da0f64",
+      "coverage": {
+        "vectors": 360,
+        "events": 31,
+        "above_25km": 27
+      },
+      "available": {
+        "vectors": 2097,
+        "events": 160,
+        "above_25km": 166
+      },
+      "pressure_qc": {
+        "missing": 132,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10572
+      }
+    },
+    "2023-09-15T18:00:00+00:00": {
+      "sha256": "46fdce345fa17cc0c1fe431b095e1d67d0ce8eb68eb62b03013ecebaa62e0b11",
+      "coverage": {
+        "vectors": 360,
+        "events": 39,
+        "above_25km": 33
+      },
+      "available": {
+        "vectors": 2061,
+        "events": 259,
+        "above_25km": 182
+      },
+      "pressure_qc": {
+        "missing": 80,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10256
+      }
+    },
+    "2023-09-20T06:00:00+00:00": {
+      "sha256": "722a4aede971bd5ea6306dd18ce6386c552e5c5b8b22dc66d82f3326f866d7d7",
+      "coverage": {
+        "vectors": 360,
+        "events": 37,
+        "above_25km": 31
+      },
+      "available": {
+        "vectors": 2037,
+        "events": 205,
+        "above_25km": 173
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10083
+      }
+    },
+    "2023-09-24T12:00:00+00:00": {
+      "sha256": "6ceef1322c2089bdd0b4a4d3803c412c1b03a969dfdb2ed9f3c3d60c28930942",
+      "coverage": {
+        "vectors": 360,
+        "events": 37,
+        "above_25km": 39
+      },
+      "available": {
+        "vectors": 2014,
+        "events": 209,
+        "above_25km": 159
+      },
+      "pressure_qc": {
+        "missing": 72,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10141
+      }
+    },
+    "2023-09-28T18:00:00+00:00": {
+      "sha256": "1b27f2d4a066ae54c703e7af7b104542152cf21d26da5e78427eae519c516825",
+      "coverage": {
+        "vectors": 360,
+        "events": 45,
+        "above_25km": 26
+      },
+      "available": {
+        "vectors": 2088,
+        "events": 276,
+        "above_25km": 178
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10378
+      }
+    },
+    "2023-10-03T06:00:00+00:00": {
+      "sha256": "5ecc0b0696d95d4822468750ce00ee7d0b3f20d2e218cf4ef2613ddff30f0610",
+      "coverage": {
+        "vectors": 360,
+        "events": 43,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 2112,
+        "events": 314,
+        "above_25km": 170
+      },
+      "pressure_qc": {
+        "missing": 221,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10471
+      }
+    },
+    "2023-10-07T12:00:00+00:00": {
+      "sha256": "61c709cbd7e2b334a8bf5917c3dafc1710279dd8bfedcba41b3e4781db6af073",
+      "coverage": {
+        "vectors": 360,
+        "events": 37,
+        "above_25km": 23
+      },
+      "available": {
+        "vectors": 2069,
+        "events": 220,
+        "above_25km": 166
+      },
+      "pressure_qc": {
+        "missing": 75,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10550
+      }
+    },
+    "2023-10-11T18:00:00+00:00": {
+      "sha256": "ed14abddf40e0db0c835d64b3262bb9025a9bcf76c9953784bf96a118a70f207",
+      "coverage": {
+        "vectors": 360,
+        "events": 65,
+        "above_25km": 37
+      },
+      "available": {
+        "vectors": 2152,
+        "events": 365,
+        "above_25km": 181
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10713
+      }
+    },
+    "2023-10-16T06:00:00+00:00": {
+      "sha256": "93a6825277e4857f2e37703ab9fcbe4dd25a7aab66623736dba3aaaf2f96a60f",
+      "coverage": {
+        "vectors": 360,
+        "events": 27,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 2067,
+        "events": 186,
+        "above_25km": 175
+      },
+      "pressure_qc": {
+        "missing": 142,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10268
+      }
+    },
+    "2023-10-20T12:00:00+00:00": {
+      "sha256": "f2fce75c81daf33024665e4184b24cc86348123a3d7e94cb388d990ac451ccf4",
+      "coverage": {
+        "vectors": 360,
+        "events": 43,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 1981,
+        "events": 221,
+        "above_25km": 149
+      },
+      "pressure_qc": {
+        "missing": 75,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9975
+      }
+    },
+    "2023-10-24T18:00:00+00:00": {
+      "sha256": "2da1827b84b75153cf9e24aba2459047c8497dd29ff6108715b58b30604ce9f0",
+      "coverage": {
+        "vectors": 360,
+        "events": 51,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 2109,
+        "events": 283,
+        "above_25km": 167
+      },
+      "pressure_qc": {
+        "missing": 197,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10451
+      }
+    },
+    "2023-10-29T06:00:00+00:00": {
+      "sha256": "4d18c4ace4f47a67b6f464cd4636404540f428d130ede5505b6174481b4a1385",
+      "coverage": {
+        "vectors": 360,
+        "events": 46,
+        "above_25km": 27
+      },
+      "available": {
+        "vectors": 2020,
+        "events": 271,
+        "above_25km": 148
+      },
+      "pressure_qc": {
+        "missing": 115,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9942
+      }
+    },
+    "2023-11-02T12:00:00+00:00": {
+      "sha256": "9292155475ebcd01f1e17bdbaa757c8732e95ba11e2c9002cbebe8d829ee4ba1",
+      "coverage": {
+        "vectors": 360,
+        "events": 50,
+        "above_25km": 22
+      },
+      "available": {
+        "vectors": 2024,
+        "events": 264,
+        "above_25km": 143
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10191
+      }
+    },
+    "2023-11-06T18:00:00+00:00": {
+      "sha256": "1e807ccf7ec36c268bb8e2b78ef6c8489817a4957ce7f73a97195cd13f4a8370",
+      "coverage": {
+        "vectors": 360,
+        "events": 55,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 2034,
+        "events": 303,
+        "above_25km": 148
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10042
+      }
+    },
+    "2023-11-11T06:00:00+00:00": {
+      "sha256": "a272ca14efe3bd6ec86d89bdb1ed7e17810817ad6c19f14f1e08edada882a71f",
+      "coverage": {
+        "vectors": 360,
+        "events": 54,
+        "above_25km": 27
+      },
+      "available": {
+        "vectors": 2025,
+        "events": 373,
+        "above_25km": 143
+      },
+      "pressure_qc": {
+        "missing": 60,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9982
+      }
+    },
+    "2023-11-15T12:00:00+00:00": {
+      "sha256": "f37f18552c0ab2feeeb125e556d1c6f23dfb5bd67e519236a3a5ad23ac5d0dd2",
+      "coverage": {
+        "vectors": 360,
+        "events": 71,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 2057,
+        "events": 406,
+        "above_25km": 142
+      },
+      "pressure_qc": {
+        "missing": 219,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10350
+      }
+    },
+    "2023-11-19T18:00:00+00:00": {
+      "sha256": "30d261b7b7a4c6851b0b6af5b755249f76d752a3c1a90a4512f6812e7f783e36",
+      "coverage": {
+        "vectors": 360,
+        "events": 81,
+        "above_25km": 26
+      },
+      "available": {
+        "vectors": 2062,
+        "events": 486,
+        "above_25km": 153
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10215
+      }
+    },
+    "2023-11-24T06:00:00+00:00": {
+      "sha256": "5f3a5be2c9bce7cbe6ebdbac65d68838a715f4c307869077f5cf1d520403f316",
+      "coverage": {
+        "vectors": 360,
+        "events": 76,
+        "above_25km": 26
+      },
+      "available": {
+        "vectors": 2036,
+        "events": 447,
+        "above_25km": 147
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10055
+      }
+    },
+    "2023-11-28T12:00:00+00:00": {
+      "sha256": "79d385344efbf7cfa4bc242e001a603376a8c08b6aa86172bbd24b869a2446a5",
+      "coverage": {
+        "vectors": 360,
+        "events": 57,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 2184,
+        "events": 342,
+        "above_25km": 158
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10852
+      }
+    },
+    "2023-12-02T18:00:00+00:00": {
+      "sha256": "8d109d72b086775d274a558e793e433e245cc8b6510495be34dac226ad4d265e",
+      "coverage": {
+        "vectors": 360,
+        "events": 82,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 2080,
+        "events": 429,
+        "above_25km": 149
+      },
+      "pressure_qc": {
+        "missing": 72,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10308
+      }
+    },
+    "2023-12-07T06:00:00+00:00": {
+      "sha256": "04925ff45bffd6e47213a30a77cff39dcf588af6059d86ac7c96bd79ec9c2b30",
+      "coverage": {
+        "vectors": 360,
+        "events": 97,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 2034,
+        "events": 522,
+        "above_25km": 133
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10078
+      }
+    },
+    "2023-12-11T12:00:00+00:00": {
+      "sha256": "4cb99090c2d8dbed56f324c9d2dde12166a6de86fbf91cfc0c6593d3458bc0eb",
+      "coverage": {
+        "vectors": 360,
+        "events": 73,
+        "above_25km": 24
+      },
+      "available": {
+        "vectors": 1988,
+        "events": 393,
+        "above_25km": 122
+      },
+      "pressure_qc": {
+        "missing": 154,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9963
+      }
+    },
+    "2023-12-15T18:00:00+00:00": {
+      "sha256": "6cbe43cb72606af7b9941d5e9bb02d1df468263dc343aa43f2c24173f850a386",
+      "coverage": {
+        "vectors": 360,
+        "events": 108,
+        "above_25km": 26
+      },
+      "available": {
+        "vectors": 2094,
+        "events": 616,
+        "above_25km": 157
+      },
+      "pressure_qc": {
+        "missing": 75,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10394
+      }
+    },
+    "2023-12-20T06:00:00+00:00": {
+      "sha256": "85a701149da0c9b3060a6083587dcf85dccd62c07f51a483089c28c5b25ef817",
+      "coverage": {
+        "vectors": 360,
+        "events": 74,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 1966,
+        "events": 396,
+        "above_25km": 138
+      },
+      "pressure_qc": {
+        "missing": 79,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9743
+      }
+    },
+    "2023-12-24T12:00:00+00:00": {
+      "sha256": "2a420369b6d5412762b872b8e2e8ebc874af35d669896daf09adad7eb30e1875",
+      "coverage": {
+        "vectors": 360,
+        "events": 54,
+        "above_25km": 23
+      },
+      "available": {
+        "vectors": 1938,
+        "events": 297,
+        "above_25km": 125
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9682
+      }
+    },
+    "2023-12-28T18:00:00+00:00": {
+      "sha256": "0c10e3866e76fd678d909541f6f50f45305f2850b61db99b0cddb393539c5557",
+      "coverage": {
+        "vectors": 360,
+        "events": 55,
+        "above_25km": 17
+      },
+      "available": {
+        "vectors": 1891,
+        "events": 318,
+        "above_25km": 119
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9312
+      }
+    },
+    "2024-01-02T06:00:00+00:00": {
+      "sha256": "5a8b6f393249a1b53630adbcba6be222d6e3aa2d75df91f51ce2acf280a24699",
+      "coverage": {
+        "vectors": 360,
+        "events": 55,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 1874,
+        "events": 310,
+        "above_25km": 133
+      },
+      "pressure_qc": {
+        "missing": 224,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9205
+      }
+    },
+    "2024-01-06T12:00:00+00:00": {
+      "sha256": "9df826cf8bc03942aff6f4181ffaf9022afca6d2168e3048ba8e27dbee57d124",
+      "coverage": {
+        "vectors": 360,
+        "events": 66,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 1819,
+        "events": 354,
+        "above_25km": 134
+      },
+      "pressure_qc": {
+        "missing": 60,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9212
+      }
+    },
+    "2024-01-10T18:00:00+00:00": {
+      "sha256": "ff07beebe9e10b264369b396ac8af83b9017194468e330b163f998080c3b01e6",
+      "coverage": {
+        "vectors": 360,
+        "events": 107,
+        "above_25km": 20
+      },
+      "available": {
+        "vectors": 1913,
+        "events": 525,
+        "above_25km": 118
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9498
+      }
+    },
+    "2024-01-15T06:00:00+00:00": {
+      "sha256": "0b6bc67e52b2ad64a5d3aa004ea6b4d08addb658939febe7ed8afaeed0d509b9",
+      "coverage": {
+        "vectors": 360,
+        "events": 76,
+        "above_25km": 21
+      },
+      "available": {
+        "vectors": 1839,
+        "events": 357,
+        "above_25km": 113
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9095
+      }
+    },
+    "2024-01-19T12:00:00+00:00": {
+      "sha256": "790a83fa87d355ce7f07dab354a9bed701a333b6679b6015694518711b3c538b",
+      "coverage": {
+        "vectors": 360,
+        "events": 80,
+        "above_25km": 33
+      },
+      "available": {
+        "vectors": 1670,
+        "events": 357,
+        "above_25km": 114
+      },
+      "pressure_qc": {
+        "missing": 187,
+        "conflict": 0,
+        "below": 0,
+        "kept": 8456
+      }
+    },
+    "2024-01-23T18:00:00+00:00": {
+      "sha256": "b089a0fc70504e5932e251e01b1641fdb9797a99db558bc3cf37883131c28541",
+      "coverage": {
+        "vectors": 360,
+        "events": 60,
+        "above_25km": 26
+      },
+      "available": {
+        "vectors": 1973,
+        "events": 334,
+        "above_25km": 151
+      },
+      "pressure_qc": {
+        "missing": 75,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9816
+      }
+    },
+    "2024-01-28T06:00:00+00:00": {
+      "sha256": "9a4c65f41ac1a80933f55f26fd53d2f17b48ae67225a0b25ca029e026c8a7ccd",
+      "coverage": {
+        "vectors": 360,
+        "events": 63,
+        "above_25km": 30
+      },
+      "available": {
+        "vectors": 2006,
+        "events": 337,
+        "above_25km": 156
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9932
+      }
+    },
+    "2024-02-01T12:00:00+00:00": {
+      "sha256": "b02f4ccebdc121d4f1df67fdb69c9fd5f81f5e845528975d293131716076a5a8",
+      "coverage": {
+        "vectors": 360,
+        "events": 82,
+        "above_25km": 22
+      },
+      "available": {
+        "vectors": 1897,
+        "events": 441,
+        "above_25km": 125
+      },
+      "pressure_qc": {
+        "missing": 264,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9679
+      }
+    },
+    "2024-02-05T18:00:00+00:00": {
+      "sha256": "f24afdaf3f4b085a1e9301462941f1114fd63f8b66cd9b79ac59975d7e5a6509",
+      "coverage": {
+        "vectors": 360,
+        "events": 46,
+        "above_25km": 19
+      },
+      "available": {
+        "vectors": 2087,
+        "events": 289,
+        "above_25km": 151
+      },
+      "pressure_qc": {
+        "missing": 67,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10368
+      }
+    },
+    "2024-02-10T06:00:00+00:00": {
+      "sha256": "0696bf89881799b80b8d1bb6927ea492e6ebb905bf1799e3ce7afa42ea56318c",
+      "coverage": {
+        "vectors": 360,
+        "events": 61,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 1987,
+        "events": 348,
+        "above_25km": 151
+      },
+      "pressure_qc": {
+        "missing": 317,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9847
+      }
+    },
+    "2024-02-14T12:00:00+00:00": {
+      "sha256": "1f1714727411c0245ea06d2255e886e27d79de813087090e2438a7e2b7f85d98",
+      "coverage": {
+        "vectors": 360,
+        "events": 72,
+        "above_25km": 34
+      },
+      "available": {
+        "vectors": 2042,
+        "events": 376,
+        "above_25km": 159
+      },
+      "pressure_qc": {
+        "missing": 45,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10182
+      }
+    },
+    "2024-02-18T18:00:00+00:00": {
+      "sha256": "111361f18881d665860b21cf310405cce799c663f9c1b35e052229817d72001b",
+      "coverage": {
+        "vectors": 360,
+        "events": 84,
+        "above_25km": 27
+      },
+      "available": {
+        "vectors": 2015,
+        "events": 433,
+        "above_25km": 146
+      },
+      "pressure_qc": {
+        "missing": 238,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9956
+      }
+    },
+    "2024-02-23T06:00:00+00:00": {
+      "sha256": "47203e191178f29bfcd27ca756040eab3ac6740552f95a54a5d7b3e3f4ae78d3",
+      "coverage": {
+        "vectors": 360,
+        "events": 81,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 2035,
+        "events": 450,
+        "above_25km": 166
+      },
+      "pressure_qc": {
+        "missing": 207,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10116
+      }
+    },
+    "2024-02-27T12:00:00+00:00": {
+      "sha256": "0c1b3fd9c64ab7d324c8cd102427a5369865acafbde7f0e9409dfc0e7683462a",
+      "coverage": {
+        "vectors": 360,
+        "events": 62,
+        "above_25km": 30
+      },
+      "available": {
+        "vectors": 1945,
+        "events": 333,
+        "above_25km": 142
+      },
+      "pressure_qc": {
+        "missing": 230,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9704
+      }
+    },
+    "2024-03-02T18:00:00+00:00": {
+      "sha256": "73a5931fd81201222a351f344708d40ff30d371c923356e3b703bb11bdcdc3a1",
+      "coverage": {
+        "vectors": 360,
+        "events": 57,
+        "above_25km": 30
+      },
+      "available": {
+        "vectors": 1948,
+        "events": 334,
+        "above_25km": 158
+      },
+      "pressure_qc": {
+        "missing": 65,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9635
+      }
+    },
+    "2024-03-07T06:00:00+00:00": {
+      "sha256": "659d2155f95173595619e1372433a8b8d94e6361305f2d5d46ae72529b68a095",
+      "coverage": {
+        "vectors": 360,
+        "events": 35,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 2015,
+        "events": 208,
+        "above_25km": 164
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9986
+      }
+    },
+    "2024-03-11T12:00:00+00:00": {
+      "sha256": "88e0c18f2fbe02868b65bd49edd0ac764d8ba2744495fe4617321d65ff467f67",
+      "coverage": {
+        "vectors": 360,
+        "events": 44,
+        "above_25km": 34
+      },
+      "available": {
+        "vectors": 2011,
+        "events": 242,
+        "above_25km": 163
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10019
+      }
+    },
+    "2024-03-15T18:00:00+00:00": {
+      "sha256": "737ab10db261c0fa9f31332070853cb1186547c8a79f4a14f6a96bf96df2b241",
+      "coverage": {
+        "vectors": 360,
+        "events": 48,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 2121,
+        "events": 245,
+        "above_25km": 169
+      },
+      "pressure_qc": {
+        "missing": 82,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10561
+      }
+    },
+    "2024-03-20T06:00:00+00:00": {
+      "sha256": "bdefcb062928df52533ba7bca18f50229d06a41eff6abb784bed590995c42771",
+      "coverage": {
+        "vectors": 360,
+        "events": 56,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 2133,
+        "events": 297,
+        "above_25km": 173
+      },
+      "pressure_qc": {
+        "missing": 70,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10490
+      }
+    },
+    "2024-03-24T12:00:00+00:00": {
+      "sha256": "cc5f17638b242f8da04a13c4cd7668ee66b160839f2fd881998d51f390e29ff2",
+      "coverage": {
+        "vectors": 360,
+        "events": 43,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 2051,
+        "events": 227,
+        "above_25km": 154
+      },
+      "pressure_qc": {
+        "missing": 67,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10254
+      }
+    },
+    "2024-03-28T18:00:00+00:00": {
+      "sha256": "e7f78cb243ebc4e5ec1c4652cecafe2d256f3100065acb31b8c02b0a41d2cbe8",
+      "coverage": {
+        "vectors": 360,
+        "events": 54,
+        "above_25km": 31
+      },
+      "available": {
+        "vectors": 2040,
+        "events": 259,
+        "above_25km": 163
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10047
+      }
+    },
+    "2024-04-02T06:00:00+00:00": {
+      "sha256": "2eb3d5ddccb3ec2ae115e534a00f40a5e52470420e21f66c774f9b9a1c03f9da",
+      "coverage": {
+        "vectors": 360,
+        "events": 43,
+        "above_25km": 22
+      },
+      "available": {
+        "vectors": 2012,
+        "events": 229,
+        "above_25km": 146
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9982
+      }
+    },
+    "2024-04-06T12:00:00+00:00": {
+      "sha256": "7f97a501e84664e34bc8e3900d8f26a9c121ebb9a4854ffa5e55672e6380667d",
+      "coverage": {
+        "vectors": 360,
+        "events": 47,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 1944,
+        "events": 271,
+        "above_25km": 156
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9881
+      }
+    },
+    "2024-04-10T18:00:00+00:00": {
+      "sha256": "b625cbc159450748faab29ff3700cb7293939a9b39a4c7091f1948e6a1a75a87",
+      "coverage": {
+        "vectors": 360,
+        "events": 59,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 1928,
+        "events": 272,
+        "above_25km": 149
+      },
+      "pressure_qc": {
+        "missing": 84,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9504
+      }
+    },
+    "2024-04-15T06:00:00+00:00": {
+      "sha256": "10258ebaa9a09be6b992a2990d58f0feb5b1cc23d576a6de3c4e41eea23359ff",
+      "coverage": {
+        "vectors": 360,
+        "events": 37,
+        "above_25km": 30
+      },
+      "available": {
+        "vectors": 1428,
+        "events": 149,
+        "above_25km": 122
+      },
+      "pressure_qc": {
+        "missing": 170,
+        "conflict": 0,
+        "below": 0,
+        "kept": 7089
+      }
+    },
+    "2024-04-19T12:00:00+00:00": {
+      "sha256": "7a8c5898adb1f45061261dda889623b8a6fe20397a9b55a9285b56ea91407224",
+      "coverage": {
+        "vectors": 360,
+        "events": 39,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 2085,
+        "events": 213,
+        "above_25km": 159
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10537
+      }
+    },
+    "2024-04-23T18:00:00+00:00": {
+      "sha256": "a63910ae9c6b96efb4f09e5ca6e6fdbe2cbf234b818ea88e7f9788bd6e89663d",
+      "coverage": {
+        "vectors": 360,
+        "events": 42,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 2119,
+        "events": 241,
+        "above_25km": 174
+      },
+      "pressure_qc": {
+        "missing": 72,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10509
+      }
+    },
+    "2024-04-28T06:00:00+00:00": {
+      "sha256": "5600811e0c7137783e7d99648181c82d48d3c3fd90f3287ad1c1c10d017e0e64",
+      "coverage": {
+        "vectors": 360,
+        "events": 45,
+        "above_25km": 33
+      },
+      "available": {
+        "vectors": 2049,
+        "events": 205,
+        "above_25km": 170
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10196
+      }
+    },
+    "2024-05-02T12:00:00+00:00": {
+      "sha256": "79e1b44aa75539d76f4c6a5e2491e7ece2c574b8f35b316dfda57e55f34d77b7",
+      "coverage": {
+        "vectors": 360,
+        "events": 32,
+        "above_25km": 35
+      },
+      "available": {
+        "vectors": 2064,
+        "events": 169,
+        "above_25km": 169
+      },
+      "pressure_qc": {
+        "missing": 104,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10418
+      }
+    },
+    "2024-05-06T18:00:00+00:00": {
+      "sha256": "94a6de14fa40b2c7fc9488a8d47116f74754e6dec23bccb75233844126cc86a2",
+      "coverage": {
+        "vectors": 360,
+        "events": 36,
+        "above_25km": 30
+      },
+      "available": {
+        "vectors": 2100,
+        "events": 219,
+        "above_25km": 167
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10393
+      }
+    },
+    "2024-05-11T06:00:00+00:00": {
+      "sha256": "d97ff654297f54194b1781e53e92d37228f37d57cab0b37ccd5ebdea95d47210",
+      "coverage": {
+        "vectors": 360,
+        "events": 34,
+        "above_25km": 34
+      },
+      "available": {
+        "vectors": 2043,
+        "events": 176,
+        "above_25km": 172
+      },
+      "pressure_qc": {
+        "missing": 126,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10117
+      }
+    },
+    "2024-05-15T12:00:00+00:00": {
+      "sha256": "741304c2c9e70b414edb3259a3ec678d7f954fe5c29707a59b285091ec3a53b3",
+      "coverage": {
+        "vectors": 360,
+        "events": 32,
+        "above_25km": 30
+      },
+      "available": {
+        "vectors": 2030,
+        "events": 175,
+        "above_25km": 161
+      },
+      "pressure_qc": {
+        "missing": 147,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10207
+      }
+    },
+    "2024-05-19T18:00:00+00:00": {
+      "sha256": "9ff344aa2e32528d17ba76d049e009b46d9914815f643d35bbaf0c148bbafb8e",
+      "coverage": {
+        "vectors": 360,
+        "events": 33,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 2086,
+        "events": 182,
+        "above_25km": 166
+      },
+      "pressure_qc": {
+        "missing": 154,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10254
+      }
+    },
+    "2024-05-24T06:00:00+00:00": {
+      "sha256": "0d27723baf1d808841b282f0b4acd186fbead763be7eefc1e51d8f0c6ddc8200",
+      "coverage": {
+        "vectors": 360,
+        "events": 33,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 2136,
+        "events": 216,
+        "above_25km": 177
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10564
+      }
+    },
+    "2024-05-28T12:00:00+00:00": {
+      "sha256": "7be6379c3f1e067626f9259f5ec73538d4d65cbe5ca165517f3d89468f168c65",
+      "coverage": {
+        "vectors": 360,
+        "events": 39,
+        "above_25km": 36
+      },
+      "available": {
+        "vectors": 2099,
+        "events": 202,
+        "above_25km": 176
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10599
+      }
+    },
+    "2024-06-01T18:00:00+00:00": {
+      "sha256": "de7d45477046033800dc763d68dd4e6a6dc310056f76ca16cc38395eaa87970c",
+      "coverage": {
+        "vectors": 360,
+        "events": 24,
+        "above_25km": 38
+      },
+      "available": {
+        "vectors": 2093,
+        "events": 114,
+        "above_25km": 193
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10374
+      }
+    },
+    "2024-06-06T06:00:00+00:00": {
+      "sha256": "a34d9877178b0f0713d05bdb1366dffd53d3706b95d00f4ad27d8df438a17707",
+      "coverage": {
+        "vectors": 360,
+        "events": 32,
+        "above_25km": 34
+      },
+      "available": {
+        "vectors": 2020,
+        "events": 173,
+        "above_25km": 197
+      },
+      "pressure_qc": {
+        "missing": 237,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10015
+      }
+    },
+    "2024-06-10T12:00:00+00:00": {
+      "sha256": "39acdb2c29911094efeadbb8ce294f44202ea0dedf0b63cd7b1d5672d1dd663a",
+      "coverage": {
+        "vectors": 360,
+        "events": 30,
+        "above_25km": 35
+      },
+      "available": {
+        "vectors": 2054,
+        "events": 199,
+        "above_25km": 179
+      },
+      "pressure_qc": {
+        "missing": 305,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10386
+      }
+    },
+    "2024-06-14T18:00:00+00:00": {
+      "sha256": "ad134a88297404982023daaf3fe9b707a8781265721f581d1e08a598fa5f0192",
+      "coverage": {
+        "vectors": 360,
+        "events": 21,
+        "above_25km": 41
+      },
+      "available": {
+        "vectors": 2054,
+        "events": 125,
+        "above_25km": 193
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10147
+      }
+    },
+    "2024-06-19T06:00:00+00:00": {
+      "sha256": "d0cf89544afb3f91ac90da9a7103b3da563cb2ad367f0638384a57fa20c47c83",
+      "coverage": {
+        "vectors": 360,
+        "events": 41,
+        "above_25km": 33
+      },
+      "available": {
+        "vectors": 2064,
+        "events": 231,
+        "above_25km": 181
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10240
+      }
+    },
+    "2024-06-23T12:00:00+00:00": {
+      "sha256": "6d62be7823360be16f9018df2ca12db90f0fcbaaf35e10d92946ee736f6439e2",
+      "coverage": {
+        "vectors": 360,
+        "events": 27,
+        "above_25km": 34
+      },
+      "available": {
+        "vectors": 2089,
+        "events": 159,
+        "above_25km": 182
+      },
+      "pressure_qc": {
+        "missing": 77,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10477
+      }
+    },
+    "2024-06-27T18:00:00+00:00": {
+      "sha256": "504dd3f3a28130ba6c85ce39aef2147910efab9baf7b615621362e4024d71788",
+      "coverage": {
+        "vectors": 360,
+        "events": 23,
+        "above_25km": 37
+      },
+      "available": {
+        "vectors": 2023,
+        "events": 125,
+        "above_25km": 182
+      },
+      "pressure_qc": {
+        "missing": 154,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9987
+      }
+    },
+    "2024-07-02T06:00:00+00:00": {
+      "sha256": "ec27856cf1ea4bf8f5a23706838e5371608b819b1753c12981a13b7046d3beb5",
+      "coverage": {
+        "vectors": 360,
+        "events": 39,
+        "above_25km": 42
+      },
+      "available": {
+        "vectors": 2116,
+        "events": 217,
+        "above_25km": 197
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10456
+      }
+    },
+    "2024-07-06T12:00:00+00:00": {
+      "sha256": "b36e1a368cf6a5b06c828e0dc8f9187d495a25d280bc3e4cecffa2004535ae83",
+      "coverage": {
+        "vectors": 360,
+        "events": 34,
+        "above_25km": 34
+      },
+      "available": {
+        "vectors": 2052,
+        "events": 198,
+        "above_25km": 180
+      },
+      "pressure_qc": {
+        "missing": 120,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10300
+      }
+    },
+    "2024-07-10T18:00:00+00:00": {
+      "sha256": "af34150b8c39a5f86cdf0674cd5707641afbc557f5aa79ca09679beb72dbd610",
+      "coverage": {
+        "vectors": 360,
+        "events": 40,
+        "above_25km": 38
+      },
+      "available": {
+        "vectors": 2064,
+        "events": 213,
+        "above_25km": 202
+      },
+      "pressure_qc": {
+        "missing": 75,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10205
+      }
+    },
+    "2024-07-15T06:00:00+00:00": {
+      "sha256": "befc67a156fc4cd7f5605c9a1b456a0d73393e06c55846fcbe708c9dad1cb938",
+      "coverage": {
+        "vectors": 360,
+        "events": 31,
+        "above_25km": 33
+      },
+      "available": {
+        "vectors": 2109,
+        "events": 193,
+        "above_25km": 195
+      },
+      "pressure_qc": {
+        "missing": 81,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10435
+      }
+    },
+    "2024-07-19T12:00:00+00:00": {
+      "sha256": "e5f825f2b14924b6d50fa531afcfb8161daf414e23edf531a19d5ddb67995f3a",
+      "coverage": {
+        "vectors": 360,
+        "events": 26,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 2135,
+        "events": 160,
+        "above_25km": 180
+      },
+      "pressure_qc": {
+        "missing": 82,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10742
+      }
+    },
+    "2024-07-23T18:00:00+00:00": {
+      "sha256": "f35c5c549eb1e95b47cc70547a35e4fbead363b3a5c9b0386d68477b28d26d4d",
+      "coverage": {
+        "vectors": 360,
+        "events": 35,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 2131,
+        "events": 186,
+        "above_25km": 190
+      },
+      "pressure_qc": {
+        "missing": 392,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10524
+      }
+    },
+    "2024-07-28T06:00:00+00:00": {
+      "sha256": "f743597a536a392a67a54806d20c40b021c569df1cad2c90bca7b991d694205e",
+      "coverage": {
+        "vectors": 360,
+        "events": 34,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 2068,
+        "events": 196,
+        "above_25km": 179
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10242
+      }
+    },
+    "2024-08-01T12:00:00+00:00": {
+      "sha256": "6fa1fecc0d0f654e8ccf82db1f920b8daf2189ab9ce3fb04771935925319a8d0",
+      "coverage": {
+        "vectors": 360,
+        "events": 25,
+        "above_25km": 36
+      },
+      "available": {
+        "vectors": 1991,
+        "events": 160,
+        "above_25km": 175
+      },
+      "pressure_qc": {
+        "missing": 132,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9975
+      }
+    },
+    "2024-08-05T18:00:00+00:00": {
+      "sha256": "cba592b817c61087a896cd33e060c6a49256041bd801249c99a4b9e7cca95bf7",
+      "coverage": {
+        "vectors": 360,
+        "events": 32,
+        "above_25km": 39
+      },
+      "available": {
+        "vectors": 2005,
+        "events": 169,
+        "above_25km": 173
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9890
+      }
+    },
+    "2024-08-10T06:00:00+00:00": {
+      "sha256": "391dc673b035a594686bd4a87a9d7b40e1812811f14549021fae2df2e74b2b24",
+      "coverage": {
+        "vectors": 360,
+        "events": 24,
+        "above_25km": 37
+      },
+      "available": {
+        "vectors": 2091,
+        "events": 150,
+        "above_25km": 196
+      },
+      "pressure_qc": {
+        "missing": 75,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10351
+      }
+    },
+    "2024-08-14T12:00:00+00:00": {
+      "sha256": "92f34de95c2b4a26c518b719f24e6760a82c74e2738059e49a2305e7ab41b0a5",
+      "coverage": {
+        "vectors": 360,
+        "events": 34,
+        "above_25km": 26
+      },
+      "available": {
+        "vectors": 2066,
+        "events": 202,
+        "above_25km": 160
+      },
+      "pressure_qc": {
+        "missing": 155,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10370
+      }
+    },
+    "2024-08-18T18:00:00+00:00": {
+      "sha256": "fb55b7781ddc2bc99c9166ad87c6258314ca7eca75c82f5fd7aad6d90168bc44",
+      "coverage": {
+        "vectors": 360,
+        "events": 40,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 2063,
+        "events": 238,
+        "above_25km": 188
+      },
+      "pressure_qc": {
+        "missing": 80,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10213
+      }
+    },
+    "2024-08-23T06:00:00+00:00": {
+      "sha256": "e6daf0c8e2583ca32cebce97d3cd0cdfe34bebe71638cc70c30e251c65d5d1f0",
+      "coverage": {
+        "vectors": 360,
+        "events": 45,
+        "above_25km": 30
+      },
+      "available": {
+        "vectors": 2080,
+        "events": 280,
+        "above_25km": 189
+      },
+      "pressure_qc": {
+        "missing": 139,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10333
+      }
+    },
+    "2024-08-27T12:00:00+00:00": {
+      "sha256": "ad02cb991add63711b7d2825e934911dd355c39ca64278eae5965d77b714ea83",
+      "coverage": {
+        "vectors": 360,
+        "events": 40,
+        "above_25km": 35
+      },
+      "available": {
+        "vectors": 2017,
+        "events": 220,
+        "above_25km": 173
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10057
+      }
+    },
+    "2024-08-31T18:00:00+00:00": {
+      "sha256": "cf80b220023abd49e7105eb1a1c952747dff54a0ecf691cb383539aedf9f65d1",
+      "coverage": {
+        "vectors": 360,
+        "events": 31,
+        "above_25km": 33
+      },
+      "available": {
+        "vectors": 2093,
+        "events": 180,
+        "above_25km": 190
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10329
+      }
+    },
+    "2024-09-05T06:00:00+00:00": {
+      "sha256": "b3aa6fe4676feb3c9ce3cbb4c87266366d98d3659304d5c8a736b4791ac5cf75",
+      "coverage": {
+        "vectors": 360,
+        "events": 39,
+        "above_25km": 27
+      },
+      "available": {
+        "vectors": 2003,
+        "events": 180,
+        "above_25km": 168
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9938
+      }
+    },
+    "2024-09-09T12:00:00+00:00": {
+      "sha256": "6a60ad1b2e1fa06b0e07575aa7dc362c7843a69871b2f6c3464b0390399e45f0",
+      "coverage": {
+        "vectors": 360,
+        "events": 42,
+        "above_25km": 34
+      },
+      "available": {
+        "vectors": 1861,
+        "events": 194,
+        "above_25km": 155
+      },
+      "pressure_qc": {
+        "missing": 308,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9443
+      }
+    },
+    "2024-09-13T18:00:00+00:00": {
+      "sha256": "e6a5b82ff2ea11b536a97d893f86aff18b37b15adad3730203d8211a9ec0704c",
+      "coverage": {
+        "vectors": 360,
+        "events": 49,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 1980,
+        "events": 241,
+        "above_25km": 172
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9739
+      }
+    },
+    "2024-09-18T06:00:00+00:00": {
+      "sha256": "fd0639f7cf7d75b0224404a1d735c53ff5e9b048f2c2cc766115180624822360",
+      "coverage": {
+        "vectors": 360,
+        "events": 49,
+        "above_25km": 30
+      },
+      "available": {
+        "vectors": 2121,
+        "events": 249,
+        "above_25km": 190
+      },
+      "pressure_qc": {
+        "missing": 150,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10513
+      }
+    },
+    "2024-09-22T12:00:00+00:00": {
+      "sha256": "e36567b19e9e67f7d8beb658f72ab5f9725aeac15c3db3b62b9a73368e8be950",
+      "coverage": {
+        "vectors": 360,
+        "events": 23,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 1952,
+        "events": 151,
+        "above_25km": 172
+      },
+      "pressure_qc": {
+        "missing": 141,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9904
+      }
+    },
+    "2024-09-26T18:00:00+00:00": {
+      "sha256": "92bec00e6e9aa642d4ecf8f077314c5fb8460db7fcc1ac93f032e439a0390a6e",
+      "coverage": {
+        "vectors": 360,
+        "events": 60,
+        "above_25km": 33
+      },
+      "available": {
+        "vectors": 1777,
+        "events": 271,
+        "above_25km": 172
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 8802
+      }
+    },
+    "2024-10-01T06:00:00+00:00": {
+      "sha256": "79ef9a845800fc99c65ecd0a6dbe2aa91aebaa7479e5c6741e3467697667baf5",
+      "coverage": {
+        "vectors": 360,
+        "events": 30,
+        "above_25km": 34
+      },
+      "available": {
+        "vectors": 1886,
+        "events": 171,
+        "above_25km": 181
+      },
+      "pressure_qc": {
+        "missing": 105,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9388
+      }
+    },
+    "2024-10-05T12:00:00+00:00": {
+      "sha256": "9bb30bb09243e7facede70f78752388cc15843ac4d442f1dfc054097988aaf80",
+      "coverage": {
+        "vectors": 360,
+        "events": 23,
+        "above_25km": 38
+      },
+      "available": {
+        "vectors": 1945,
+        "events": 142,
+        "above_25km": 162
+      },
+      "pressure_qc": {
+        "missing": 232,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9719
+      }
+    },
+    "2024-10-09T18:00:00+00:00": {
+      "sha256": "82eec8371bb5dd96afba4042a8bb8c11a69130129929c89e05598a0067fc5eaf",
+      "coverage": {
+        "vectors": 360,
+        "events": 35,
+        "above_25km": 35
+      },
+      "available": {
+        "vectors": 2005,
+        "events": 210,
+        "above_25km": 192
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9951
+      }
+    },
+    "2024-10-14T06:00:00+00:00": {
+      "sha256": "6f0d85203617c9d94f23381a4418f854128ab0fa6e3da643ae5562080fd5b2e0",
+      "coverage": {
+        "vectors": 360,
+        "events": 39,
+        "above_25km": 37
+      },
+      "available": {
+        "vectors": 1842,
+        "events": 203,
+        "above_25km": 164
+      },
+      "pressure_qc": {
+        "missing": 146,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9087
+      }
+    },
+    "2024-10-18T12:00:00+00:00": {
+      "sha256": "4b88a5118d5142ed26e72df7b775dda178b024b2acbf68947eebbb77a756217a",
+      "coverage": {
+        "vectors": 360,
+        "events": 33,
+        "above_25km": 38
+      },
+      "available": {
+        "vectors": 1831,
+        "events": 216,
+        "above_25km": 150
+      },
+      "pressure_qc": {
+        "missing": 28,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9250
+      }
+    },
+    "2024-10-22T18:00:00+00:00": {
+      "sha256": "862038e4f11604f81f31e40701bf492bb8318a991f7e1aa9159bf2af34a27ae0",
+      "coverage": {
+        "vectors": 360,
+        "events": 55,
+        "above_25km": 37
+      },
+      "available": {
+        "vectors": 1986,
+        "events": 296,
+        "above_25km": 195
+      },
+      "pressure_qc": {
+        "missing": 77,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9896
+      }
+    },
+    "2024-10-27T06:00:00+00:00": {
+      "sha256": "9a77d260ccdc717c76a98f3aa337c8afccbda521d78d74483f31cfa14f58ca27",
+      "coverage": {
+        "vectors": 360,
+        "events": 62,
+        "above_25km": 36
+      },
+      "available": {
+        "vectors": 1956,
+        "events": 328,
+        "above_25km": 178
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9652
+      }
+    },
+    "2024-10-31T12:00:00+00:00": {
+      "sha256": "6b11841075cfd6b78860b17d2f4744c8e3faf175c7a42a0827ce364b4885d0ff",
+      "coverage": {
+        "vectors": 360,
+        "events": 54,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 1869,
+        "events": 334,
+        "above_25km": 158
+      },
+      "pressure_qc": {
+        "missing": 69,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9424
+      }
+    },
+    "2024-11-04T18:00:00+00:00": {
+      "sha256": "8571e9f55dfb9ad71616553a31df7bc48ec509bf844235bce6c97d8c14865f98",
+      "coverage": {
+        "vectors": 360,
+        "events": 42,
+        "above_25km": 35
+      },
+      "available": {
+        "vectors": 1920,
+        "events": 206,
+        "above_25km": 165
+      },
+      "pressure_qc": {
+        "missing": 77,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9518
+      }
+    },
+    "2024-11-09T06:00:00+00:00": {
+      "sha256": "a699ad15e42066189cf26ebd9c487ad33c831d2bd9bc94643c088337771f196b",
+      "coverage": {
+        "vectors": 360,
+        "events": 75,
+        "above_25km": 33
+      },
+      "available": {
+        "vectors": 1985,
+        "events": 403,
+        "above_25km": 170
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9864
+      }
+    },
+    "2024-11-13T12:00:00+00:00": {
+      "sha256": "813f3e7e178a1ad9154359b92ed7fb4baf61583da374dfbfb4d9891499ab9bf0",
+      "coverage": {
+        "vectors": 360,
+        "events": 83,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 1991,
+        "events": 467,
+        "above_25km": 155
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10077
+      }
+    },
+    "2024-11-17T18:00:00+00:00": {
+      "sha256": "30b7f3f9ee5c6bd88ba75024b740b668eb035f8bd240479df5a4b69ec25d170f",
+      "coverage": {
+        "vectors": 360,
+        "events": 79,
+        "above_25km": 33
+      },
+      "available": {
+        "vectors": 1981,
+        "events": 401,
+        "above_25km": 163
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9864
+      }
+    },
+    "2024-11-22T06:00:00+00:00": {
+      "sha256": "1451091358b6072fec4d9f969cf8dd718d6fcda5359d72fc837740fe0ff8024f",
+      "coverage": {
+        "vectors": 360,
+        "events": 76,
+        "above_25km": 31
+      },
+      "available": {
+        "vectors": 2029,
+        "events": 449,
+        "above_25km": 160
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10082
+      }
+    },
+    "2024-11-26T12:00:00+00:00": {
+      "sha256": "50c434320aa810803885a120f979de85a4c47a009c88850ab247f02d6202c90a",
+      "coverage": {
+        "vectors": 360,
+        "events": 55,
+        "above_25km": 26
+      },
+      "available": {
+        "vectors": 1986,
+        "events": 360,
+        "above_25km": 154
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10058
+      }
+    },
+    "2024-11-30T18:00:00+00:00": {
+      "sha256": "0e6faf27cec12338b22277c59828cda0dac533a8a50f21cdd6941e98b05ab9c1",
+      "coverage": {
+        "vectors": 360,
+        "events": 59,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 2018,
+        "events": 359,
+        "above_25km": 186
+      },
+      "pressure_qc": {
+        "missing": 216,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9979
+      }
+    },
+    "2024-12-05T06:00:00+00:00": {
+      "sha256": "346aec762f329d3fb2135292d381a7f9102054527ad4ba6b990f1b6f3f60c4ea",
+      "coverage": {
+        "vectors": 360,
+        "events": 71,
+        "above_25km": 36
+      },
+      "available": {
+        "vectors": 2038,
+        "events": 382,
+        "above_25km": 178
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10118
+      }
+    },
+    "2024-12-09T12:00:00+00:00": {
+      "sha256": "6d80b5cca1a865e6c3649d4e784c54fdaa4aaaa077b9d099854f664c198081dc",
+      "coverage": {
+        "vectors": 360,
+        "events": 82,
+        "above_25km": 19
+      },
+      "available": {
+        "vectors": 1961,
+        "events": 467,
+        "above_25km": 142
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9804
+      }
+    },
+    "2024-12-13T18:00:00+00:00": {
+      "sha256": "69aac7bcb84658111e6b969c56c3a2113795d6f1feb400e35d5d76df6aa1025d",
+      "coverage": {
+        "vectors": 360,
+        "events": 80,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 1895,
+        "events": 413,
+        "above_25km": 147
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9403
+      }
+    },
+    "2024-12-18T06:00:00+00:00": {
+      "sha256": "5807e6425c0839b622e9389d6b09daa8af2ee137e9ecdb97810d3a999ffa96b8",
+      "coverage": {
+        "vectors": 360,
+        "events": 66,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 1898,
+        "events": 377,
+        "above_25km": 151
+      },
+      "pressure_qc": {
+        "missing": 79,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9432
+      }
+    },
+    "2024-12-22T12:00:00+00:00": {
+      "sha256": "bd1daa1408da94dcbf98304304f8df1eace152f7d497605d6ea0e007f9052082",
+      "coverage": {
+        "vectors": 360,
+        "events": 93,
+        "above_25km": 26
+      },
+      "available": {
+        "vectors": 1913,
+        "events": 471,
+        "above_25km": 137
+      },
+      "pressure_qc": {
+        "missing": 77,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9635
+      }
+    },
+    "2024-12-27T00:00:00+00:00": {
+      "sha256": "4155964dc0de6eac3c43f6160014d3319f5d537f98c81fdb0478d31690b5eff3",
+      "coverage": {
+        "vectors": 360,
+        "events": 85,
+        "above_25km": 22
+      },
+      "available": {
+        "vectors": 1726,
+        "events": 414,
+        "above_25km": 115
+      },
+      "pressure_qc": {
+        "missing": 66,
+        "conflict": 0,
+        "below": 0,
+        "kept": 8822
+      }
+    },
+    "2005-01-15T06:00:00+00:00": {
+      "sha256": "ca8f9a2cb3634c284a67a4ed326a068b1220c662141407f06fc6c4cc91dfac8d",
+      "coverage": {
+        "vectors": 360,
+        "events": 60,
+        "above_25km": 19
+      },
+      "available": {
+        "vectors": 1780,
+        "events": 290,
+        "above_25km": 91
+      },
+      "pressure_qc": {
+        "missing": 319,
+        "conflict": 0,
+        "below": 0,
+        "kept": 8891
+      }
+    },
+    "2005-04-15T06:00:00+00:00": {
+      "sha256": "b3778474d102e641b15415ce1de6d30b8251a354e9ed485f50f8b1825d67ed7d",
+      "coverage": {
+        "vectors": 360,
+        "events": 41,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 1793,
+        "events": 191,
+        "above_25km": 110
+      },
+      "pressure_qc": {
+        "missing": 711,
+        "conflict": 0,
+        "below": 0,
+        "kept": 8922
+      }
+    },
+    "2005-07-15T06:00:00+00:00": {
+      "sha256": "598dd1bafa0d909eed2e8506da5d07aee9c32a136123cc8f3d0f2a2fb077537c",
+      "coverage": {
+        "vectors": 360,
+        "events": 18,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 1836,
+        "events": 124,
+        "above_25km": 106
+      },
+      "pressure_qc": {
+        "missing": 537,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9013
+      }
+    },
+    "2005-10-15T06:00:00+00:00": {
+      "sha256": "e0b9dc767d8e99006a6942fe95ff7c621cc05d46126d86c52ebda8e4564bc1ff",
+      "coverage": {
+        "vectors": 360,
+        "events": 39,
+        "above_25km": 17
+      },
+      "available": {
+        "vectors": 2047,
+        "events": 193,
+        "above_25km": 133
+      },
+      "pressure_qc": {
+        "missing": 555,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9937
+      }
+    },
+    "2006-01-15T06:00:00+00:00": {
+      "sha256": "8174aeded70ab6aa2f6d8c43cb95c476701225a6b59f9472eabd5e193192f797",
+      "coverage": {
+        "vectors": 360,
+        "events": 54,
+        "above_25km": 20
+      },
+      "available": {
+        "vectors": 1836,
+        "events": 291,
+        "above_25km": 100
+      },
+      "pressure_qc": {
+        "missing": 436,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9054
+      }
+    },
+    "2006-04-15T06:00:00+00:00": {
+      "sha256": "a3ce5af3938e40d21de4ca43e5f2bb9f8160141b297a762af1d970756361127f",
+      "coverage": {
+        "vectors": 360,
+        "events": 44,
+        "above_25km": 15
+      },
+      "available": {
+        "vectors": 1714,
+        "events": 193,
+        "above_25km": 81
+      },
+      "pressure_qc": {
+        "missing": 411,
+        "conflict": 0,
+        "below": 0,
+        "kept": 8414
+      }
+    },
+    "2006-07-15T06:00:00+00:00": {
+      "sha256": "0249779d801149919e3c52de534ae7a6be0bb13944bf2ceaeb60a5bcd88349d0",
+      "coverage": {
+        "vectors": 360,
+        "events": 26,
+        "above_25km": 19
+      },
+      "available": {
+        "vectors": 1868,
+        "events": 126,
+        "above_25km": 92
+      },
+      "pressure_qc": {
+        "missing": 828,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9204
+      }
+    },
+    "2006-10-15T06:00:00+00:00": {
+      "sha256": "330e425e987d948bb04a0ac8ed2a98a27acb100692a3c4c822c1fb93ef5f5e98",
+      "coverage": {
+        "vectors": 360,
+        "events": 44,
+        "above_25km": 30
+      },
+      "available": {
+        "vectors": 1846,
+        "events": 271,
+        "above_25km": 134
+      },
+      "pressure_qc": {
+        "missing": 463,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9031
+      }
+    },
+    "2007-01-15T06:00:00+00:00": {
+      "sha256": "996fa926a0e7ecc308e11f477da54f5b5d09a5a7623d5b5455354192ca8de8f7",
+      "coverage": {
+        "vectors": 360,
+        "events": 80,
+        "above_25km": 22
+      },
+      "available": {
+        "vectors": 1776,
+        "events": 383,
+        "above_25km": 124
+      },
+      "pressure_qc": {
+        "missing": 452,
+        "conflict": 0,
+        "below": 0,
+        "kept": 8669
+      }
+    },
+    "2007-04-15T06:00:00+00:00": {
+      "sha256": "565ebfc5b0408714439f0a60d262b490c8143afc4c898eb4550e877aecf89a45",
+      "coverage": {
+        "vectors": 360,
+        "events": 45,
+        "above_25km": 34
+      },
+      "available": {
+        "vectors": 1811,
+        "events": 238,
+        "above_25km": 131
+      },
+      "pressure_qc": {
+        "missing": 606,
+        "conflict": 0,
+        "below": 0,
+        "kept": 8763
+      }
+    },
+    "2007-07-15T06:00:00+00:00": {
+      "sha256": "cdc0fc80260f2d641ee2641fdb6a4f6d1c39620919ab5e82cf57acab283f4ae0",
+      "coverage": {
+        "vectors": 360,
+        "events": 30,
+        "above_25km": 21
+      },
+      "available": {
+        "vectors": 1901,
+        "events": 173,
+        "above_25km": 133
+      },
+      "pressure_qc": {
+        "missing": 566,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9280
+      }
+    },
+    "2007-10-15T06:00:00+00:00": {
+      "sha256": "fbc44c020e1986bc8e48aea2556d81b4ca4dc338c6a9dc4d8b75678925c501ff",
+      "coverage": {
+        "vectors": 360,
+        "events": 44,
+        "above_25km": 36
+      },
+      "available": {
+        "vectors": 1965,
+        "events": 261,
+        "above_25km": 141
+      },
+      "pressure_qc": {
+        "missing": 562,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9460
+      }
+    },
+    "2008-01-15T06:00:00+00:00": {
+      "sha256": "dec049e32c10b78db659622529746b6fd66e795790d04e8c54b04904ea664a50",
+      "coverage": {
+        "vectors": 360,
+        "events": 91,
+        "above_25km": 18
+      },
+      "available": {
+        "vectors": 1807,
+        "events": 468,
+        "above_25km": 88
+      },
+      "pressure_qc": {
+        "missing": 337,
+        "conflict": 0,
+        "below": 0,
+        "kept": 8649
+      }
+    },
+    "2008-04-15T06:00:00+00:00": {
+      "sha256": "d4d93b5169b53072e03edb3007708a2725ec81dfc2061053d02456f163b015b0",
+      "coverage": {
+        "vectors": 360,
+        "events": 41,
+        "above_25km": 22
+      },
+      "available": {
+        "vectors": 2107,
+        "events": 208,
+        "above_25km": 153
+      },
+      "pressure_qc": {
+        "missing": 472,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10190
+      }
+    },
+    "2008-07-15T06:00:00+00:00": {
+      "sha256": "bd6deb563c34f569b7b43bc2e0e5ab886ce48a87bdbf62870470a56852f40571",
+      "coverage": {
+        "vectors": 360,
+        "events": 22,
+        "above_25km": 26
+      },
+      "available": {
+        "vectors": 1998,
+        "events": 154,
+        "above_25km": 130
+      },
+      "pressure_qc": {
+        "missing": 555,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9669
+      }
+    },
+    "2008-10-15T06:00:00+00:00": {
+      "sha256": "f0ae54947cc92185849d3f297aba2aa88b85010553ab069569f6078386483f04",
+      "coverage": {
+        "vectors": 360,
+        "events": 30,
+        "above_25km": 26
+      },
+      "available": {
+        "vectors": 2047,
+        "events": 214,
+        "above_25km": 138
+      },
+      "pressure_qc": {
+        "missing": 350,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9895
+      }
+    },
+    "2009-01-15T06:00:00+00:00": {
+      "sha256": "b52afe059ed2edeaad2774be3a15166d2a7d603c7d46a377825ae50963863109",
+      "coverage": {
+        "vectors": 360,
+        "events": 55,
+        "above_25km": 15
+      },
+      "available": {
+        "vectors": 2011,
+        "events": 359,
+        "above_25km": 103
+      },
+      "pressure_qc": {
+        "missing": 794,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9678
+      }
+    },
+    "2009-04-15T06:00:00+00:00": {
+      "sha256": "a6462bb95a533186f18889940bc6de4e9cef28083a30a7612259bfb54d468761",
+      "coverage": {
+        "vectors": 360,
+        "events": 55,
+        "above_25km": 27
+      },
+      "available": {
+        "vectors": 1965,
+        "events": 271,
+        "above_25km": 137
+      },
+      "pressure_qc": {
+        "missing": 665,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9477
+      }
+    },
+    "2009-07-15T06:00:00+00:00": {
+      "sha256": "1ffabe6b648482891b1a0c3f79013b3de77927d62d4246716141bb792ac8f011",
+      "coverage": {
+        "vectors": 360,
+        "events": 39,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 1854,
+        "events": 188,
+        "above_25km": 118
+      },
+      "pressure_qc": {
+        "missing": 543,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9092
+      }
+    },
+    "2009-10-15T06:00:00+00:00": {
+      "sha256": "ca17ec4c0702c9d029f627fd9ac8794b03ef248a5f4aec93f2fbd10d1a7f401d",
+      "coverage": {
+        "vectors": 360,
+        "events": 44,
+        "above_25km": 18
+      },
+      "available": {
+        "vectors": 1809,
+        "events": 225,
+        "above_25km": 126
+      },
+      "pressure_qc": {
+        "missing": 363,
+        "conflict": 0,
+        "below": 0,
+        "kept": 8868
+      }
+    },
+    "2010-01-15T06:00:00+00:00": {
+      "sha256": "3425bb32ce4db46d375ee8f7339a11c9a6bc3a5e64a7ec49056aa9e527a16830",
+      "coverage": {
+        "vectors": 360,
+        "events": 81,
+        "above_25km": 21
+      },
+      "available": {
+        "vectors": 1861,
+        "events": 407,
+        "above_25km": 107
+      },
+      "pressure_qc": {
+        "missing": 276,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9001
+      }
+    },
+    "2010-04-15T06:00:00+00:00": {
+      "sha256": "62668f093a8eeb028440cc3c975513948aa064bae9d408cac6c3c30fa3c950b9",
+      "coverage": {
+        "vectors": 360,
+        "events": 48,
+        "above_25km": 24
+      },
+      "available": {
+        "vectors": 2049,
+        "events": 273,
+        "above_25km": 132
+      },
+      "pressure_qc": {
+        "missing": 298,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9898
+      }
+    },
+    "2010-07-15T06:00:00+00:00": {
+      "sha256": "8d9d4f1268409208e2cf0cf431bdc2e0fb55d5af79c645666502619bc9ebae0b",
+      "coverage": {
+        "vectors": 360,
+        "events": 26,
+        "above_25km": 18
+      },
+      "available": {
+        "vectors": 1885,
+        "events": 135,
+        "above_25km": 124
+      },
+      "pressure_qc": {
+        "missing": 410,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9280
+      }
+    },
+    "2010-10-15T06:00:00+00:00": {
+      "sha256": "5b9330401d4f1262a1e52767a64402cc1fe5ecc48c8c0f5b8833b76d4831fc42",
+      "coverage": {
+        "vectors": 360,
+        "events": 33,
+        "above_25km": 20
+      },
+      "available": {
+        "vectors": 1937,
+        "events": 163,
+        "above_25km": 131
+      },
+      "pressure_qc": {
+        "missing": 353,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9573
+      }
+    },
+    "2011-01-15T06:00:00+00:00": {
+      "sha256": "833a8e626629457b5a5740653de2c0e2b8d2086c57431c5ff324f58765c1232f",
+      "coverage": {
+        "vectors": 360,
+        "events": 56,
+        "above_25km": 20
+      },
+      "available": {
+        "vectors": 1930,
+        "events": 299,
+        "above_25km": 125
+      },
+      "pressure_qc": {
+        "missing": 192,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9430
+      }
+    },
+    "2011-04-15T06:00:00+00:00": {
+      "sha256": "32817ac8c64da8f35296137556b5d5067ff1d859842db6c66bc7391d72b4811b",
+      "coverage": {
+        "vectors": 360,
+        "events": 42,
+        "above_25km": 19
+      },
+      "available": {
+        "vectors": 1847,
+        "events": 238,
+        "above_25km": 116
+      },
+      "pressure_qc": {
+        "missing": 337,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9029
+      }
+    },
+    "2011-07-15T06:00:00+00:00": {
+      "sha256": "a04c31699595b6776d1ec8a213686664284c7e64214e4e71e7ef041e2a0ff1a9",
+      "coverage": {
+        "vectors": 360,
+        "events": 27,
+        "above_25km": 34
+      },
+      "available": {
+        "vectors": 1790,
+        "events": 128,
+        "above_25km": 134
+      },
+      "pressure_qc": {
+        "missing": 265,
+        "conflict": 0,
+        "below": 0,
+        "kept": 8890
+      }
+    },
+    "2011-10-15T06:00:00+00:00": {
+      "sha256": "7adf54dbdd61944246b04f75ca558737d525b07b27ee345c6553bdb99edd8fcf",
+      "coverage": {
+        "vectors": 360,
+        "events": 33,
+        "above_25km": 23
+      },
+      "available": {
+        "vectors": 1669,
+        "events": 173,
+        "above_25km": 119
+      },
+      "pressure_qc": {
+        "missing": 655,
+        "conflict": 0,
+        "below": 0,
+        "kept": 8131
+      }
+    },
+    "2012-01-15T06:00:00+00:00": {
+      "sha256": "559693887bc60c7ccc973e4c5f498735acbadf76e9a646a83f25160d290e988d",
+      "coverage": {
+        "vectors": 360,
+        "events": 74,
+        "above_25km": 23
+      },
+      "available": {
+        "vectors": 1848,
+        "events": 361,
+        "above_25km": 107
+      },
+      "pressure_qc": {
+        "missing": 444,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9041
+      }
+    },
+    "2012-04-15T06:00:00+00:00": {
+      "sha256": "0517c47d60676c0852d31662b4a88850075a03188562bfab15c293b8541960d7",
+      "coverage": {
+        "vectors": 360,
+        "events": 42,
+        "above_25km": 22
+      },
+      "available": {
+        "vectors": 1939,
+        "events": 199,
+        "above_25km": 128
+      },
+      "pressure_qc": {
+        "missing": 598,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9313
+      }
+    },
+    "2012-07-15T06:00:00+00:00": {
+      "sha256": "5f52dcae6af4dddce77d209d04905e1dba2129a4e22ec6074ab1acde5c9ebe87",
+      "coverage": {
+        "vectors": 360,
+        "events": 34,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 1977,
+        "events": 172,
+        "above_25km": 137
+      },
+      "pressure_qc": {
+        "missing": 490,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9722
+      }
+    },
+    "2012-10-15T06:00:00+00:00": {
+      "sha256": "27bdc37d1def7e73846ef47cafa5730822cca532ce4b165db751db7ec41732ae",
+      "coverage": {
+        "vectors": 360,
+        "events": 50,
+        "above_25km": 30
+      },
+      "available": {
+        "vectors": 1986,
+        "events": 274,
+        "above_25km": 140
+      },
+      "pressure_qc": {
+        "missing": 363,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9700
+      }
+    },
+    "2013-01-15T06:00:00+00:00": {
+      "sha256": "f4c134949f096ad1f10d7ffd82b715ea2c15a3d525825626ae2a334fac3e1493",
+      "coverage": {
+        "vectors": 360,
+        "events": 67,
+        "above_25km": 17
+      },
+      "available": {
+        "vectors": 1880,
+        "events": 385,
+        "above_25km": 117
+      },
+      "pressure_qc": {
+        "missing": 448,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9117
+      }
+    },
+    "2013-04-15T06:00:00+00:00": {
+      "sha256": "82add75a6cbc7d20d9b1290b77f2289ef6280a90ff2be6240682a2383e15234b",
+      "coverage": {
+        "vectors": 360,
+        "events": 45,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 1834,
+        "events": 273,
+        "above_25km": 138
+      },
+      "pressure_qc": {
+        "missing": 272,
+        "conflict": 0,
+        "below": 0,
+        "kept": 8860
+      }
+    },
+    "2013-07-15T06:00:00+00:00": {
+      "sha256": "30acb71b75cb49b790c6e848fa62ddafa9b9b04de5d9c83c0be2a25db49ad413",
+      "coverage": {
+        "vectors": 360,
+        "events": 22,
+        "above_25km": 22
+      },
+      "available": {
+        "vectors": 2007,
+        "events": 158,
+        "above_25km": 130
+      },
+      "pressure_qc": {
+        "missing": 334,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9738
+      }
+    },
+    "2013-10-15T06:00:00+00:00": {
+      "sha256": "77bf059e8f8b899250ad0bef03220765ccbdd4f6d1f1b268e86392ab2c5bb1ae",
+      "coverage": {
+        "vectors": 360,
+        "events": 55,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 2007,
+        "events": 278,
+        "above_25km": 153
+      },
+      "pressure_qc": {
+        "missing": 488,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9766
+      }
+    },
+    "2014-01-15T06:00:00+00:00": {
+      "sha256": "a282a46cb6920f3559ecc870cbf7af698707cf3484d255874797897cf3d0055a",
+      "coverage": {
+        "vectors": 360,
+        "events": 53,
+        "above_25km": 16
+      },
+      "available": {
+        "vectors": 1933,
+        "events": 296,
+        "above_25km": 99
+      },
+      "pressure_qc": {
+        "missing": 372,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9337
+      }
+    },
+    "2014-04-15T06:00:00+00:00": {
+      "sha256": "e9b2ae899b04d2cf4e803e672324446884ed808f6ac1ce15e6a806d284c0e535",
+      "coverage": {
+        "vectors": 360,
+        "events": 36,
+        "above_25km": 27
+      },
+      "available": {
+        "vectors": 1996,
+        "events": 189,
+        "above_25km": 140
+      },
+      "pressure_qc": {
+        "missing": 512,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9621
+      }
+    },
+    "2014-07-15T06:00:00+00:00": {
+      "sha256": "992eb6e672a999e1eeba9db20b19ab457f2d0ee57ca24c7e21a6117865e0680c",
+      "coverage": {
+        "vectors": 360,
+        "events": 17,
+        "above_25km": 27
+      },
+      "available": {
+        "vectors": 1995,
+        "events": 113,
+        "above_25km": 147
+      },
+      "pressure_qc": {
+        "missing": 456,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9747
+      }
+    },
+    "2014-10-15T06:00:00+00:00": {
+      "sha256": "f1808045037949484afaa0932c83afec33810a871cfdfe96dab3c65f8c0f601e",
+      "coverage": {
+        "vectors": 360,
+        "events": 45,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 2002,
+        "events": 243,
+        "above_25km": 172
+      },
+      "pressure_qc": {
+        "missing": 339,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9687
+      }
+    },
+    "2015-01-15T06:00:00+00:00": {
+      "sha256": "271b46db41a059cc8f80fc3f199ba5b111434668a732e66f204b0a9d8b611ad5",
+      "coverage": {
+        "vectors": 360,
+        "events": 65,
+        "above_25km": 30
+      },
+      "available": {
+        "vectors": 1748,
+        "events": 311,
+        "above_25km": 117
+      },
+      "pressure_qc": {
+        "missing": 176,
+        "conflict": 0,
+        "below": 0,
+        "kept": 8502
+      }
+    },
+    "2015-04-15T06:00:00+00:00": {
+      "sha256": "49bcc17655f8735d8492e362ea857b4f758c23cd55e22a65e0fb477b423b8a3c",
+      "coverage": {
+        "vectors": 360,
+        "events": 47,
+        "above_25km": 33
+      },
+      "available": {
+        "vectors": 1958,
+        "events": 248,
+        "above_25km": 165
+      },
+      "pressure_qc": {
+        "missing": 381,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9500
+      }
+    },
+    "2015-07-15T06:00:00+00:00": {
+      "sha256": "23063828d57e68c9bee92fb4b7f6de8f5364cc667c692981a658361db647b4d1",
+      "coverage": {
+        "vectors": 360,
+        "events": 25,
+        "above_25km": 36
+      },
+      "available": {
+        "vectors": 1905,
+        "events": 145,
+        "above_25km": 154
+      },
+      "pressure_qc": {
+        "missing": 326,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9352
+      }
+    },
+    "2015-10-15T06:00:00+00:00": {
+      "sha256": "8eaa193a5d975fd737ab2d9dbae77194623e61b49520a11ac52d745585e35e15",
+      "coverage": {
+        "vectors": 360,
+        "events": 38,
+        "above_25km": 38
+      },
+      "available": {
+        "vectors": 2123,
+        "events": 254,
+        "above_25km": 181
+      },
+      "pressure_qc": {
+        "missing": 192,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10350
+      }
+    },
+    "2016-01-15T06:00:00+00:00": {
+      "sha256": "24d41a47425a9c7bc771ccc124bf6a298a01106ffdc5bc62390de2daa82c567d",
+      "coverage": {
+        "vectors": 360,
+        "events": 84,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 1950,
+        "events": 418,
+        "above_25km": 124
+      },
+      "pressure_qc": {
+        "missing": 337,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9584
+      }
+    },
+    "2016-04-15T06:00:00+00:00": {
+      "sha256": "07641f87fb8fa5400ebab890ec23c2e1b07e0a61fab057d54588da5818dad150",
+      "coverage": {
+        "vectors": 360,
+        "events": 43,
+        "above_25km": 30
+      },
+      "available": {
+        "vectors": 1932,
+        "events": 215,
+        "above_25km": 167
+      },
+      "pressure_qc": {
+        "missing": 338,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9432
+      }
+    },
+    "2016-07-15T06:00:00+00:00": {
+      "sha256": "83c3ac39863481e8434f6a3265a3fa39019485cb0590cf528fb5520fdbc89fb1",
+      "coverage": {
+        "vectors": 360,
+        "events": 42,
+        "above_25km": 29
+      },
+      "available": {
+        "vectors": 1949,
+        "events": 243,
+        "above_25km": 159
+      },
+      "pressure_qc": {
+        "missing": 126,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9565
+      }
+    },
+    "2016-10-15T06:00:00+00:00": {
+      "sha256": "d312217338cab3ce9f8965897455c0f88c13bdf03450db58a37fcd078969b8e3",
+      "coverage": {
+        "vectors": 360,
+        "events": 51,
+        "above_25km": 34
+      },
+      "available": {
+        "vectors": 1977,
+        "events": 252,
+        "above_25km": 152
+      },
+      "pressure_qc": {
+        "missing": 235,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9750
+      }
+    },
+    "2017-01-15T06:00:00+00:00": {
+      "sha256": "a06a30cefe03148d2d2fcfad03c415d6cfd7caeb8edcda2eb31262e69806db1a",
+      "coverage": {
+        "vectors": 360,
+        "events": 74,
+        "above_25km": 31
+      },
+      "available": {
+        "vectors": 2068,
+        "events": 438,
+        "above_25km": 134
+      },
+      "pressure_qc": {
+        "missing": 178,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10248
+      }
+    },
+    "2017-04-15T06:00:00+00:00": {
+      "sha256": "d194b84e6b7b577820580242348559592b57edcd38c76d47dee934b1dc288ab1",
+      "coverage": {
+        "vectors": 360,
+        "events": 34,
+        "above_25km": 33
+      },
+      "available": {
+        "vectors": 2049,
+        "events": 173,
+        "above_25km": 159
+      },
+      "pressure_qc": {
+        "missing": 418,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10207
+      }
+    },
+    "2017-07-15T06:00:00+00:00": {
+      "sha256": "d5bd6309464953709073cbdbebcdeb70fc1d1ca0117483ee54529bbd685fefd8",
+      "coverage": {
+        "vectors": 360,
+        "events": 33,
+        "above_25km": 20
+      },
+      "available": {
+        "vectors": 2098,
+        "events": 187,
+        "above_25km": 157
+      },
+      "pressure_qc": {
+        "missing": 216,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10412
+      }
+    },
+    "2017-10-15T06:00:00+00:00": {
+      "sha256": "2c72bcd00612a3236098ec688958c993e043c378b4eda902af8bfb1ae4db283b",
+      "coverage": {
+        "vectors": 360,
+        "events": 46,
+        "above_25km": 23
+      },
+      "available": {
+        "vectors": 2158,
+        "events": 313,
+        "above_25km": 169
+      },
+      "pressure_qc": {
+        "missing": 306,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10658
+      }
+    },
+    "2018-01-15T06:00:00+00:00": {
+      "sha256": "9179972d84da10dac5a6b62c4aa6292892617194a1aff73ea3da5f873665f465",
+      "coverage": {
+        "vectors": 360,
+        "events": 87,
+        "above_25km": 20
+      },
+      "available": {
+        "vectors": 2150,
+        "events": 546,
+        "above_25km": 131
+      },
+      "pressure_qc": {
+        "missing": 192,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10646
+      }
+    },
+    "2018-04-15T06:00:00+00:00": {
+      "sha256": "6ee008784ba1d9a5e035f3913f4a3d30aa76de9a2b056eb02bac16fc88dc3116",
+      "coverage": {
+        "vectors": 360,
+        "events": 34,
+        "above_25km": 23
+      },
+      "available": {
+        "vectors": 2198,
+        "events": 218,
+        "above_25km": 153
+      },
+      "pressure_qc": {
+        "missing": 180,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10819
+      }
+    },
+    "2018-07-15T06:00:00+00:00": {
+      "sha256": "99cef633bfbc075c20b86c53c92b50db9678742997342b02d47f62aab3515861",
+      "coverage": {
+        "vectors": 360,
+        "events": 28,
+        "above_25km": 21
+      },
+      "available": {
+        "vectors": 1996,
+        "events": 130,
+        "above_25km": 145
+      },
+      "pressure_qc": {
+        "missing": 211,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9884
+      }
+    },
+    "2018-10-15T06:00:00+00:00": {
+      "sha256": "038b2b3c4ce5ecaeebe88247d4aa9c12fc39ad472ada07bd06b406ebec984c28",
+      "coverage": {
+        "vectors": 360,
+        "events": 37,
+        "above_25km": 24
+      },
+      "available": {
+        "vectors": 2075,
+        "events": 196,
+        "above_25km": 169
+      },
+      "pressure_qc": {
+        "missing": 405,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10284
+      }
+    },
+    "2019-01-15T06:00:00+00:00": {
+      "sha256": "019ff2f69de729a0c20fbafd850ecc61411b0660d38dfd364a608251d4eebc7c",
+      "coverage": {
+        "vectors": 360,
+        "events": 52,
+        "above_25km": 26
+      },
+      "available": {
+        "vectors": 2120,
+        "events": 259,
+        "above_25km": 174
+      },
+      "pressure_qc": {
+        "missing": 211,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10467
+      }
+    },
+    "2019-04-15T06:00:00+00:00": {
+      "sha256": "405f2e900779fda396a25a76b57158374d94569cfbd89a4e95eaf15e2509f829",
+      "coverage": {
+        "vectors": 360,
+        "events": 36,
+        "above_25km": 25
+      },
+      "available": {
+        "vectors": 2084,
+        "events": 213,
+        "above_25km": 160
+      },
+      "pressure_qc": {
+        "missing": 162,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10299
+      }
+    },
+    "2019-07-15T06:00:00+00:00": {
+      "sha256": "117063ac0cb5e0766be755449ed139629194957839a7108093c0d85eb78dcfe2",
+      "coverage": {
+        "vectors": 360,
+        "events": 26,
+        "above_25km": 23
+      },
+      "available": {
+        "vectors": 2068,
+        "events": 156,
+        "above_25km": 155
+      },
+      "pressure_qc": {
+        "missing": 108,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10310
+      }
+    },
+    "2019-10-15T06:00:00+00:00": {
+      "sha256": "3d99202d2db75515bce3f2d369e351766593c2178547db9d08f04add1eee1217",
+      "coverage": {
+        "vectors": 360,
+        "events": 35,
+        "above_25km": 33
+      },
+      "available": {
+        "vectors": 2105,
+        "events": 212,
+        "above_25km": 183
+      },
+      "pressure_qc": {
+        "missing": 139,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10446
+      }
+    },
+    "2020-01-15T06:00:00+00:00": {
+      "sha256": "1a84a58eb88029c2661498a40f0045127c976ebfda96df2047662f6ffe0ae983",
+      "coverage": {
+        "vectors": 360,
+        "events": 98,
+        "above_25km": 21
+      },
+      "available": {
+        "vectors": 2061,
+        "events": 535,
+        "above_25km": 139
+      },
+      "pressure_qc": {
+        "missing": 71,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10288
+      }
+    },
+    "2020-04-15T06:00:00+00:00": {
+      "sha256": "fe377bbec5b1095b08849d58459cccb08c87602befef8bb94194022c9872fbe8",
+      "coverage": {
+        "vectors": 360,
+        "events": 62,
+        "above_25km": 17
+      },
+      "available": {
+        "vectors": 2092,
+        "events": 325,
+        "above_25km": 146
+      },
+      "pressure_qc": {
+        "missing": 219,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10635
+      }
+    },
+    "2020-07-15T06:00:00+00:00": {
+      "sha256": "d6ab4abaaa298ceb293aaa7d787302c49199e477684f23733c6a2a2352bb1fbe",
+      "coverage": {
+        "vectors": 360,
+        "events": 21,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 2081,
+        "events": 117,
+        "above_25km": 185
+      },
+      "pressure_qc": {
+        "missing": 301,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10703
+      }
+    },
+    "2020-10-15T06:00:00+00:00": {
+      "sha256": "fa299218205c3c1afac033dcbc091975f37fe11ce0014f4c49907f1e0783605b",
+      "coverage": {
+        "vectors": 360,
+        "events": 38,
+        "above_25km": 41
+      },
+      "available": {
+        "vectors": 1872,
+        "events": 180,
+        "above_25km": 157
+      },
+      "pressure_qc": {
+        "missing": 70,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9582
+      }
+    },
+    "2021-01-15T06:00:00+00:00": {
+      "sha256": "65c0faa142e47e3ee9b0d6cdf05904e3879e90d8b731ed00c75e6da3ae080bf7",
+      "coverage": {
+        "vectors": 360,
+        "events": 58,
+        "above_25km": 24
+      },
+      "available": {
+        "vectors": 1844,
+        "events": 284,
+        "above_25km": 122
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9363
+      }
+    },
+    "2021-04-15T06:00:00+00:00": {
+      "sha256": "d87687180a3e18c85e38cfc8e9c49ba6f03ef6208f1e4ba20b0eeaf73b60aa5c",
+      "coverage": {
+        "vectors": 360,
+        "events": 23,
+        "above_25km": 17
+      },
+      "available": {
+        "vectors": 1885,
+        "events": 138,
+        "above_25km": 143
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9513
+      }
+    },
+    "2021-07-15T06:00:00+00:00": {
+      "sha256": "c942cb87c2cf4490c22a3959c2b20f64c9dde5b12c817cb3de6ae58840cb37e9",
+      "coverage": {
+        "vectors": 360,
+        "events": 27,
+        "above_25km": 37
+      },
+      "available": {
+        "vectors": 1819,
+        "events": 140,
+        "above_25km": 165
+      },
+      "pressure_qc": {
+        "missing": 237,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9193
+      }
+    },
+    "2021-10-15T06:00:00+00:00": {
+      "sha256": "ebd7a80b114f8d1476c48a70b541784d655bc523f1d764e5369149037467033f",
+      "coverage": {
+        "vectors": 360,
+        "events": 47,
+        "above_25km": 32
+      },
+      "available": {
+        "vectors": 1653,
+        "events": 238,
+        "above_25km": 147
+      },
+      "pressure_qc": {
+        "missing": 1076,
+        "conflict": 0,
+        "below": 0,
+        "kept": 8507
+      }
+    },
+    "2022-01-15T06:00:00+00:00": {
+      "sha256": "e45f8572e553af5b745db2af2a73d401f278b4d9916352a890859a968ffadffc",
+      "coverage": {
+        "vectors": 360,
+        "events": 70,
+        "above_25km": 23
+      },
+      "available": {
+        "vectors": 1880,
+        "events": 370,
+        "above_25km": 130
+      },
+      "pressure_qc": {
+        "missing": 1007,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9424
+      }
+    },
+    "2022-04-15T06:00:00+00:00": {
+      "sha256": "0117a55663b7a0dce6a47ba9309898b95da86873baf83f80959c492ccc5ecc49",
+      "coverage": {
+        "vectors": 360,
+        "events": 27,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 1922,
+        "events": 160,
+        "above_25km": 164
+      },
+      "pressure_qc": {
+        "missing": 1167,
+        "conflict": 0,
+        "below": 0,
+        "kept": 9642
+      }
+    },
+    "2022-07-15T06:00:00+00:00": {
+      "sha256": "abb3f9f57047115d3778673822ca5bce6028f2d45b2698db988cd002974a2949",
+      "coverage": {
+        "vectors": 360,
+        "events": 31,
+        "above_25km": 35
+      },
+      "available": {
+        "vectors": 2207,
+        "events": 204,
+        "above_25km": 174
+      },
+      "pressure_qc": {
+        "missing": 133,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10960
+      }
+    },
+    "2022-10-15T06:00:00+00:00": {
+      "sha256": "c92ad761490b3486400e8303b026be2d254e1775e735de9ee296ee8ad01dd8e8",
+      "coverage": {
+        "vectors": 360,
+        "events": 38,
+        "above_25km": 28
+      },
+      "available": {
+        "vectors": 2039,
+        "events": 199,
+        "above_25km": 168
+      },
+      "pressure_qc": {
+        "missing": 0,
+        "conflict": 0,
+        "below": 0,
+        "kept": 10128
+      }
+    }
+  },
+  "audit": {
+    "RSM00027199": {
+      "pressure": {
+        "in_window": 2080,
+        "no_pressure": 13,
+        "conflict": 0,
+        "known": 2067
+      },
+      "decoding": {
+        "inputs": 13102,
+        "targets": 100804
+      }
+    },
+    "ASM00094403": {
+      "pressure": {
+        "in_window": 999,
+        "no_pressure": 323,
+        "conflict": 0,
+        "known": 676
+      },
+      "decoding": {
+        "inputs": 6515,
+        "targets": 35904
+      }
+    },
+    "USM00072376": {
+      "pressure": {
+        "in_window": 2103,
+        "no_pressure": 31,
+        "conflict": 0,
+        "known": 2072
+      },
+      "decoding": {
+        "inputs": 14158,
+        "targets": 97955
+      }
+    },
+    "SFM00068442": {
+      "pressure": {
+        "in_window": 980,
+        "no_pressure": 40,
+        "conflict": 0,
+        "known": 940
+      },
+      "decoding": {
+        "targets": 41371,
+        "inputs": 4681
+      }
+    },
+    "ENM00026038": {
+      "pressure": {
+        "in_window": 1067,
+        "no_pressure": 13,
+        "conflict": 0,
+        "known": 1054
+      },
+      "decoding": {
+        "inputs": 8085,
+        "targets": 44290
+      }
+    },
+    "NFM00094996": {
+      "pressure": {
+        "in_window": 1362,
+        "no_pressure": 339,
+        "conflict": 0,
+        "known": 1023
+      },
+      "decoding": {
+        "inputs": 9016,
+        "targets": 55595
+      }
+    },
+    "AGM00060571": {
+      "pressure": {
+        "in_window": 964,
+        "no_pressure": 154,
+        "conflict": 0,
+        "known": 810
+      },
+      "decoding": {
+        "inputs": 5665,
+        "targets": 32739
+      }
+    },
+    "ASM00094975": {
+      "pressure": {
+        "in_window": 2359,
+        "no_pressure": 540,
+        "conflict": 0,
+        "known": 1819
+      },
+      "decoding": {
+        "inputs": 12117,
+        "targets": 96688
+      }
+    },
+    "CAM00073033": {
+      "pressure": {
+        "in_window": 1595,
+        "no_pressure": 4,
+        "conflict": 0,
+        "known": 1591
+      },
+      "decoding": {
+        "targets": 83268,
+        "inputs": 9448
+      }
+    },
+    "SFM00068842": {
+      "pressure": {
+        "in_window": 1440,
+        "no_pressure": 124,
+        "conflict": 0,
+        "known": 1316
+      },
+      "decoding": {
+        "inputs": 9525,
+        "targets": 66726
+      }
+    },
+    "CAM00071964": {
+      "pressure": {
+        "in_window": 1990,
+        "no_pressure": 30,
+        "conflict": 0,
+        "known": 1960
+      },
+      "decoding": {
+        "inputs": 12677,
+        "targets": 99675
+      }
+    },
+    "BRM00083827": {
+      "pressure": {
+        "in_window": 1706,
+        "no_pressure": 5,
+        "conflict": 0,
+        "known": 1701
+      },
+      "decoding": {
+        "inputs": 9449,
+        "targets": 71860
+      }
+    },
+    "RSM00024688": {
+      "pressure": {
+        "in_window": 2080,
+        "no_pressure": 21,
+        "conflict": 0,
+        "known": 2059
+      },
+      "decoding": {
+        "targets": 92843,
+        "inputs": 11741
+      }
+    },
+    "CIM00085586": {
+      "pressure": {
+        "in_window": 1850,
+        "no_pressure": 3,
+        "conflict": 0,
+        "known": 1847
+      },
+      "decoding": {
+        "targets": 94677,
+        "inputs": 11192
+      }
+    },
+    "CAM00071907": {
+      "pressure": {
+        "in_window": 1608,
+        "no_pressure": 14,
+        "conflict": 0,
+        "known": 1594
+      },
+      "decoding": {
+        "targets": 81386,
+        "inputs": 10716
+      }
+    },
+    "EGM00062306": {
+      "pressure": {
+        "in_window": 713,
+        "no_pressure": 24,
+        "conflict": 0,
+        "known": 689
+      },
+      "decoding": {
+        "inputs": 4758,
+        "targets": 31476
+      }
+    },
+    "IRM00040875": {
+      "pressure": {
+        "in_window": 526,
+        "no_pressure": 12,
+        "conflict": 0,
+        "known": 514
+      },
+      "decoding": {
+        "targets": 25420,
+        "inputs": 4165
+      }
+    },
+    "RSM00031088": {
+      "pressure": {
+        "in_window": 2093,
+        "no_pressure": 3,
+        "conflict": 0,
+        "known": 2090
+      },
+      "decoding": {
+        "targets": 107691,
+        "inputs": 13552
+      }
+    },
+    "MGM00044292": {
+      "pressure": {
+        "in_window": 2031,
+        "no_pressure": 1,
+        "conflict": 0,
+        "known": 2030
+      },
+      "decoding": {
+        "inputs": 10959,
+        "targets": 86910
+      }
+    },
+    "FIM00002963": {
+      "pressure": {
+        "in_window": 3404,
+        "no_pressure": 44,
+        "conflict": 0,
+        "known": 3360
+      },
+      "decoding": {
+        "inputs": 18778,
+        "targets": 165839
+      }
+    },
+    "USM00070316": {
+      "pressure": {
+        "in_window": 2037,
+        "no_pressure": 6,
+        "conflict": 0,
+        "known": 2031
+      },
+      "decoding": {
+        "inputs": 15219,
+        "targets": 108157
+      }
+    },
+    "CHM00055591": {
+      "pressure": {
+        "in_window": 2073,
+        "no_pressure": 33,
+        "conflict": 0,
+        "known": 2040
+      },
+      "decoding": {
+        "inputs": 9181,
+        "targets": 70355
+      }
+    },
+    "AGM00060656": {
+      "pressure": {
+        "in_window": 620,
+        "no_pressure": 5,
+        "conflict": 0,
+        "known": 615
+      },
+      "decoding": {
+        "targets": 26428,
+        "inputs": 2221
+      }
+    },
+    "MXM00076256": {
+      "pressure": {
+        "in_window": 1444,
+        "no_pressure": 22,
+        "conflict": 0,
+        "known": 1422
+      },
+      "decoding": {
+        "targets": 72109,
+        "inputs": 8073
+      }
+    },
+    "RSM00026298": {
+      "pressure": {
+        "in_window": 2036,
+        "no_pressure": 25,
+        "conflict": 0,
+        "known": 2011
+      },
+      "decoding": {
+        "inputs": 11453,
+        "targets": 93229
+      }
+    },
+    "CHM00053513": {
+      "pressure": {
+        "in_window": 2082,
+        "no_pressure": 32,
+        "conflict": 0,
+        "known": 2050
+      },
+      "decoding": {
+        "inputs": 12158,
+        "targets": 88633
+      }
+    },
+    "USM00070200": {
+      "pressure": {
+        "in_window": 1963,
+        "no_pressure": 16,
+        "conflict": 0,
+        "known": 1947
+      },
+      "decoding": {
+        "inputs": 14636,
+        "targets": 104726
+      }
+    },
+    "UKM00003354": {
+      "pressure": {
+        "in_window": 1369,
+        "no_pressure": 18,
+        "conflict": 0,
+        "known": 1351
+      },
+      "decoding": {
+        "inputs": 10256,
+        "targets": 68416
+      }
+    },
+    "CHM00052323": {
+      "pressure": {
+        "in_window": 2079,
+        "no_pressure": 31,
+        "conflict": 0,
+        "known": 2048
+      },
+      "decoding": {
+        "inputs": 11382,
+        "targets": 83303
+      }
+    },
+    "FRM00007645": {
+      "pressure": {
+        "in_window": 2079,
+        "no_pressure": 5,
+        "conflict": 0,
+        "known": 2074
+      },
+      "decoding": {
+        "inputs": 12665,
+        "targets": 99470
+      }
+    },
+    "UKM00003005": {
+      "pressure": {
+        "in_window": 2042,
+        "no_pressure": 24,
+        "conflict": 0,
+        "known": 2018
+      },
+      "decoding": {
+        "inputs": 14469,
+        "targets": 113875
+      }
+    }
+  }
+}

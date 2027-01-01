@@ -1,0 +1,185 @@
+{
+  "commit": "4ebe577bb79cc2516a401084bde828923772380f",
+  "plan": "2c1a382c180d6227a79c61dbbe0a5a93cd1153047f9458a2857bab342ebac37b",
+  "thresholds": "0b9ec0b774028b65705caa1c53574f241a284eb828c1ee70b9d49912517d7d38",
+  "cases": {
+    "20260206T12_both": {
+      "wind": "beb6b5e5a6c595653c781124e7838114b3061aaaf57d9894320b69dfc09e3504",
+      "maps": {
+        "global": "2517f71a60b2dd67884b48b04218e8db9b372acb4177043d29c433494bc947e2",
+        "seasonal": "9f6928836680ea32cade68d38ea508888a1f22b55697e7e6fcd9041e69ab913d"
+      },
+      "cohort": "exchange"
+    },
+    "20260228T00_both": {
+      "wind": "f8e721db43a7d64de0ff71743b45222ff258e44bdd1aa40e4f90b3b8710351bb",
+      "maps": {
+        "global": "4c681e12696f2251b31abb1d31f1f554c002eba395c3f8732ba26490de3cfab2",
+        "seasonal": "af4b729fe9afa0735596936fca5e9eede6c59f687a1a9bd8aec871be1032ea40"
+      },
+      "cohort": "exchange"
+    },
+    "20260410T00_both": {
+      "wind": "e183d0ea200f65854dfcce2db702a9159e1d6fe2cb6dfaebfc83d1c1fd89a976",
+      "maps": {
+        "global": "517fe8327e45924779c4140b2e2337aa127dc6a478ee8cf5d77dc7dad9be464f",
+        "seasonal": "d722307d67ef7fe7ce27b172407b79afd2c8ae3a1166fa1122af77e3b3b37ea0"
+      },
+      "cohort": "exchange"
+    },
+    "20260511T12_both": {
+      "wind": "2c7c1f4cf2141d6812691a91a88c7dba50746ce428f93607059c8fac3312f116",
+      "maps": {
+        "global": "d096cb42b4d238b94b26755860d363d36dec4c9ec5d090dcf4a67a3159568086",
+        "seasonal": "eaf5d40b0ebfb5cf49881936427ac27929ed28fdc4f58f7c3debe839ed447b4f"
+      },
+      "cohort": "exchange"
+    },
+    "20260621T00_both": {
+      "wind": "5770e60888f4b51ded8e41e122e04d8844f3ffa5037a406cec800f2c605392ad",
+      "maps": {
+        "global": "1000fd3ae24d81437f3d525d3487f31c236872f91566ad33d211af4df532d5a4",
+        "seasonal": "d808effa4f8c2fe2c2d419f5043ca5dbce439664169c7b25bac71bb70a67ecc0"
+      },
+      "cohort": "exchange"
+    },
+    "20260731T12_both": {
+      "wind": "213cf028ac36649e2d99d34411500d354186d7679a5769e4196d19376fe5acdb",
+      "maps": {
+        "global": "b644d2e9fbacdbfcb5d616e0015e76bdceb6f752c7336b1fe84228f05d3723b6",
+        "seasonal": "e9fc262b8321571bca6566192bc34341aef92a3dd8c6be9f6ff3ac23f448befd"
+      },
+      "cohort": "exchange"
+    },
+    "20261031T00_both": {
+      "wind": "0a795cc2b800117f2e930808d05c76394e3961efde53d5b76669337f3c24ccac",
+      "maps": {
+        "global": "06cd532b619807af6f97d4e5df16e6590b5de99d8f6c8ebf7d23c84b8da15fe3",
+        "seasonal": "2516bfe7644c8478c7a7d950275400463358399ef5aa86b8441e127f0d0455a8"
+      },
+      "cohort": "exchange"
+    },
+    "20261116T12_both": {
+      "wind": "725587015d1608afabf15273f75f8dc9577385e855c71d40fad9512299bcf407",
+      "maps": {
+        "global": "b4bb429054641ffc2f48a532fa8f1d3d6e73b52fb6b3f120a5f5c6d49a461aef",
+        "seasonal": "6e75074ab2121e3faa4fc6cf87b49af73c2bb566abd2eb6c0cc241bff52eb391"
+      },
+      "cohort": "exchange"
+    },
+    "20260127T06_both": {
+      "wind": "b4146755b6ed761ca8d497c5cf9533d6dd4ab5c425cbd75f8b9ea118c986b366",
+      "maps": {
+        "global": "a8ba223651ba6f79c1b0cd84461ccc9c51b0fa485437c933119cfd5721cc42a5",
+        "seasonal": "629852d7aad3a46f9817d645e9c47e578c4c2924efeff4e661331a59b88245ab"
+      },
+      "cohort": "high"
+    },
+    "20260214T18_both": {
+      "wind": "10bd633d927c1cd48f61e890502c3076f47375496b2595f53f001dde5e2a0638",
+      "maps": {
+        "global": "fea62d27f2cde989f5eb07aad77f9bc02af2e77e58c6c57cf97d52dbfb524ba7",
+        "seasonal": "dce6b2f56a4b4e867ece40bdb1f5457fae503617e6ebad1e8404fa51be80fdc5"
+      },
+      "cohort": "high"
+    },
+    "20260318T18_both": {
+      "wind": "24d0e0360aeb58b9b07331947d4a09ea5d06ab0aaed950023111606f63c2b7f4",
+      "maps": {
+        "global": "031a4a8b16f72cf36934979fb13c84d014c669a7416f15c7a6f8a581f661eb6a",
+        "seasonal": "3b4eda0493328d906518ce88306916ca73bd2b5195e12b8104aff516ebc91445"
+      },
+      "cohort": "high"
+    },
+    "20260516T06_both": {
+      "wind": "412756d05803bea5e45632cbbfe6d468b107acd09bbe21a4d6b8924bfd5e526e",
+      "maps": {
+        "global": "921c5cecf95f50272f67af59ba0e7a0f7b5a344f4409ee3ecb4cf2cf78ad3daa",
+        "seasonal": "9c57120f6a41c7bd550ff433b90ef3d210495e5a519f0fafc6ac83fe0d8435a1"
+      },
+      "cohort": "high"
+    },
+    "20260630T06_both": {
+      "wind": "b3f2aee7abd5a25fb6eaf7f5d66167161b1972b2e529845c2f8a0740873b1fae",
+      "maps": {
+        "global": "e354e709b6d65756e2ec879d69d954f307a7a22a4bb61c6004483846cebb8202",
+        "seasonal": "a6809c4c25d702628bdf91afb9bf488ed13e3d79119fc68e5b38847442ca1fd9"
+      },
+      "cohort": "high"
+    },
+    "20260831T18_both": {
+      "wind": "74f32cba5e916db3c6959de2d1ed5d9992a7a5da4a5b49d9e69b53c036a15d8a",
+      "maps": {
+        "global": "482c118eeeb6e892c99d685ac718c3fbd258f456783ba700d3ca69f79c3cce01",
+        "seasonal": "071a45d34290a150eb57a5bdbcec69ecbe7a2682ca915698ddb1103514829baf"
+      },
+      "cohort": "high"
+    },
+    "20261111T06_both": {
+      "wind": "6880648d217038b1d5e5d07d06e01c1ba14c68b00c412f17df8dd205dc8fd7eb",
+      "maps": {
+        "global": "ac658b6ca240eb518f1d69fb3b13ff17065e8e67a42137068880a1fedb0052fa",
+        "seasonal": "ef510b7790e89482e6e1ccc4e30c75f0bf7cf241728ae81917a2a10000463356"
+      },
+      "cohort": "high"
+    },
+    "20261122T18_both": {
+      "wind": "7bec7359db32845378c4b81165e2b5ee08b04e6a162a7094b2845921b6c30247",
+      "maps": {
+        "global": "981d49d400eaf2d9690f812f54d8d6f306161eb6779cdd0afc10210c62e1f0ab",
+        "seasonal": "d71025ba5b395653ab3ab4679409ece2bdb88ac129ab2f7ea7761e5431572e13"
+      },
+      "cohort": "high"
+    },
+    "20261127T12_both": {
+      "wind": "89ca0b93f227d24664e430482ba6b64496971d9e82887eaaeb8e64e034e0c175",
+      "maps": {
+        "global": "b88fa905f2034ed7afb8f115065890ccd1b29c5303d3dcdf8e47d81ae62964fb",
+        "seasonal": "9b47856d47711e58b4ceab6292ceb34afe45ad4ec517ee15b69be90cca137f68"
+      },
+      "cohort": "late"
+    },
+    "20261202T12_both": {
+      "wind": "6b76c6610f437d8c247092e247033c383909f19d2885e551205e18b34f2e93b2",
+      "maps": {
+        "global": "7d0fcdf87e30b50b7b37232e1ef3ffe56a83d876fc9d6a214f4e141598b4fce3",
+        "seasonal": "98ca7082c4b1e2778a8fa7a3169a4723409723252c12711d6085b852500873c3"
+      },
+      "cohort": "late"
+    },
+    "20261207T12_both": {
+      "wind": "d8d7b56c24b776dba61348bc3424b1310966d317013ff5d4b03e4e1d6816871f",
+      "maps": {
+        "global": "fe997835832d270f84a15cca589a58d77a5bd873e2989538d69d55e2cc7b232d",
+        "seasonal": "87a230c6c29b696acf7bba64718139f59f879ad5cd889f4d9796c213340f625a"
+      },
+      "cohort": "late"
+    },
+    "20261212T12_both": {
+      "wind": "a71168146ee7abb597e42594c9a45a8cf91a603f3ea77508b5f56c599b3d9df8",
+      "maps": {
+        "global": "1cf521749f4c5cc998e0ff0bb261a466afe9e0487666b8679693eea2dc74b7f5",
+        "seasonal": "8f8222a583ae7de16fae3c95ffddebacb7ab6cffc4b87678fd473df0872db83b"
+      },
+      "cohort": "late"
+    },
+    "20261217T12_both": {
+      "wind": "c0808e03a0443513df4e8d41ebe4f7a09bfd744994ab80e6c437365dd4b60d9e",
+      "maps": {
+        "global": "53b5b7456fa19b675b8fa55427524517bc6f34af6e5ff5d0d0dd418f1c94ba1c",
+        "seasonal": "1d738ab65a6f6b53b02b9ecca2f0233e7be45e76a06fe14662586564dae1b1ff"
+      },
+      "cohort": "late"
+    },
+    "20261222T12_both": {
+      "wind": "a1ff308b934c90ce33fd3db0b55707906fb1d99eefdf49dbd7be5c95ad7e887c",
+      "maps": {
+        "global": "b463dd6302139991ff08441e8c487a1e8f926b87b81e75daa6460fd07c3e6013",
+        "seasonal": "9b9238b95cf141359953cfdfa67cc72334899cd2240d692460a38e5e3d381a98"
+      },
+      "cohort": "late"
+    }
+  },
+  "encoding": "C-contiguous float64 little endian, including NaNs",
+  "test_read": false
+}

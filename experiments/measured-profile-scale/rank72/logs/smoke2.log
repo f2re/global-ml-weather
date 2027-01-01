@@ -1,0 +1,56 @@
+Fri Jan  1 06:45:36 UTC 2027
+cc0a056f06445d1b5fbf099c9ff0b366e5c012ca
+........................................................................ [ 31%]
+........................................................................ [ 63%]
+........................................................................ [ 95%]
+..........                                                               [100%]
+=============================== warnings summary ===============================
+../../../home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14
+  /home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/test_guard72_zero.py::test_exact_stable_sampling_and_no_model_specific_deletion
+  /tmp/rank72-20270101T063012Z-47c6d79/src-cc0a056/global_weather/analysis/batched_profile_operator.py:54: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:254.)
+    return torch.as_tensor(values, dtype=torch.long, device=reference.device)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+226 passed, 2 warnings in 7.25s
+..                                                                       [100%]
+=============================== warnings summary ===============================
+../../../home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14
+  /home/user/global-ml-weather/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 1.56s
+Fri Jan  1 06:45:46 UTC 2027
+Filesystem                 Size  Used Avail Use% Mounted on
+/dev/mapper/VG884-lv_root   40G   32G  5.3G  86% /
+memory.free [MiB]
+5165 MiB
+1322 MiB
+baseline
+Fri Jan  1 06:45:46 UTC 2027
+baseline rc=0
+adaptive
+Fri Jan  1 06:45:49 UTC 2027
+adaptive rc=0
+multimodal
+Fri Jan  1 06:45:51 UTC 2027
+multimodal rc=0
+pipeline
+Fri Jan  1 06:45:54 UTC 2027
+pipeline rc=0
+contracts
+Fri Jan  1 06:45:58 UTC 2027
+contracts rc=0
+docs
+Fri Jan  1 06:46:18 UTC 2027
+docs rc=0
+Fri Jan  1 06:46:18 UTC 2027

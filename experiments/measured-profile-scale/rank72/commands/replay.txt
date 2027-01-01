@@ -1,0 +1,11 @@
+# cc0a056f06445d1b5fbf099c9ff0b366e5c012ca
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 030888281c2694076fe473e0fb06791567a0b3a24c554e037642b8a4b9b11743
+cd "$work"; mkdir "$root/replay"; cp --parents fresh/{archives.json,samples/index.json} prior/{archives.json,samples/index.json} states/index.json "$root/replay"; cd "$root/replay"; cat >SHA256SUMS <<'EOF'
+dfb85783a9d35cabe50ce9453e57db32a86548ddfb65d7c2e671483603e6a77a  fresh/archives.json
+d518be471b536eb1dcfc37fcc2dcb6c2ee60da559cb568255a1a22ef3d881194  fresh/samples/index.json
+9dcea5309dd02911e95610819067fa4030181b088fcad26f60e436943db1c08b  prior/archives.json
+d2a8fb1bd235ccd30b24b81e9eb0f1212350d0687e8fff6529fb9dc18417d4ce  prior/samples/index.json
+08c32b6711135f9ffeb1edf96ec2684638abcd456cf09968208631876d6f7c8d  states/index.json
+EOF
+sha256sum -c SHA256SUMS; du -sh .; cd "$root"; sha256sum heads.json momentum.json forecasts.json tables/decision.json; du -sh "$root" "$work"

@@ -1,0 +1,21 @@
+{
+  "task_id": "LOSS72-20261231",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "parent": "cd2d2c11ba20be4314192b08dfdf8ae015b1cebb",
+  "stable_plan": "c6f56925f16d9d0fce6c98c5393d0f50c577a51c78c1e3fdd2ee070cfabdc64f",
+  "choice": "b66715930e50bef4314765c3f1e9373826a392e3b13f4c0bad6d8256a7596033",
+  "probability": "1043d8060dba673617e22da1a99023232cd7e221ac184a60d8a919aa9578da66",
+  "issued": "cc6b9de51424afadb8c31e392566cf690b4fea28f108468cc1991eacec30e289",
+  "receipts": "b10a4ac8be24048cfdafc830c248de36ce8f8df2617301e5dc3c1697a19ffe32",
+  "roles": ["coordinator","data-steward","model-engineer","executor","verification"],
+  "hypothesis": "Separate the targets for wind components and warning decisions. A bounded anomaly attenuation fitted by MSE should reduce long-lead vector error. Mixed Brier and logistic training should improve event probabilities.",
+  "data": "STABLE72 sealed GHCNh + IGRA, NOAA context, same masks/norms/analysis/thermal branch, train 240 issues 2005-24, validation 16 in 2025, retrospective 8 previously seen issues 2026 on 5 IGRA panels with archived GFS only at verification. No prospective test.",
+  "core": "Seed 461, same direct10, batch 4, 2 epochs and all other STABLE72 new settings. plain removes tail and extra, zero uses original loss with exchange off. Earliest minimum respective validation objective.",
+  "vector": "Primary damp = frozen STABLE72 + bounded linear attenuation towards its own background. Per-component squared residual in m/s with ridge 0.001 on dimensionless coefficients after scaling wind by 10 m/s. Fit on aux 72 held-out releases 2005-22. Select strength 0,0.5,1 by validation U+V MSE at observed points. Also report attenuation transferred to plain. No use of observed height in predictions.",
+  "risk": "Same original STABLE72 winds. 2x2 BCE vs BCE + 2*(1+2*exp(-0.5*((speed-30)/6)^2))*Brier and 25 vs 49 features. Same 72 held-out issues, 4 folds, Platt, threshold minimizing pooled FAR without losing FLOW hits on any represented validation lead. Rank by validation Brier then log loss. Report all.",
+  "success": "Damp improves both U,V RMSE over STABLE72 with no regression of V above 25 km. Risk beats STABLE72 Brier and lowers FAR without losing hits. Original STABLE72 gate also reported, undefined fails. Descriptive paired bootstrap by date, 2000 draws seed 461.",
+  "budget": {"network_data_bytes":0,"disk_gib":6,"ram_gib":42,"vram_gib":4,"node_hours":2,"stage_seconds":2400},
+  "stop": "Hash, support, chronology, budget, non-finite or gradient failure. No reselection after replay.",
+  "scientific_acceptance": false
+}

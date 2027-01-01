@@ -93,7 +93,8 @@ def gradient_check(net):
     return dict(parameters=grads, channels=channels)
 
 
-def fit(net, splits, output):
+def fit(net, splits, output, *, train_error=None):
+    """Optional training loss; validation always uses the original six-channel score."""
     tuned = isolate(net)
     initial = params(net)
     rng = np.random.default_rng(SEED)
@@ -103,6 +104,8 @@ def fit(net, splits, output):
     identity = dict(plan=sha256(EXPERIMENT), source=SELECTION, cache=MANIFEST, seed=SEED, torch=str(torch.__version__),
                     device=str(net.std.device), git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
                     train_n=sum(x[3] for x in train), validation_n=sum(x[3] for x in validation))
+    if train_error is not None:
+        identity['train_error'] = train_error.__name__
     history = []
     best = 0
     for epoch in range(EPOCHS+1):
@@ -111,7 +114,7 @@ def fit(net, splits, output):
         if epoch:
             for j, i in enumerate(rng.permutation(len(train))):
                 opt.zero_grad(set_to_none=True)
-                loss = error(net, train[i])
+                loss = (error if train_error is None else train_error)(net, train[i])
                 if not torch.isfinite(loss):
                     raise FloatingPointError('Invalid train loss')
                 (loss/train[i][3]).backward()

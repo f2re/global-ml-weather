@@ -1,0 +1,41 @@
+{
+  "task_id": "RANK72-20270101",
+  "parent": "47c6d7915628ae67faec48c8b0ae3d9eec7eb2af",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "scientific_acceptance": false,
+  "roles": [
+    "coordinator",
+    "physics",
+    "verification",
+    "model-engineer",
+    "normalization",
+    "executor",
+    "release-auditor",
+    "data-steward"
+  ],
+  "stable_plan": "c6f56925f16d9d0fce6c98c5393d0f50c577a51c78c1e3fdd2ee070cfabdc64f",
+  "probability": "1043d8060dba673617e22da1a99023232cd7e221ac184a60d8a919aa9578da66",
+  "pairs": "46548c964ad92c91d777ac9f34606d707f6db09f2381958e0c2308a3fb180509",
+  "grid_inputs": "7bcbae3fb4981cc95b4f8e7d5cafe834b126c94e35f6eb6631bade0f1e8b04e8",
+  "choice": "b66715930e50bef4314765c3f1e9373826a392e3b13f4c0bad6d8256a7596033",
+  "loss_choice": "ed2cc95aa930eb4e02208471240964a539aaddf10f0a06110db309068d35a24e",
+  "history": "6e6a8b95c99cbd4df8b291926f82b0b3b604f2463ebc7d398802da9a7b77e057",
+  "hypothesis": "Shear, stability, jet, evolution and initial observation support plus within-bin pairwise ordering reduce false alarm ratio without losing recall. Separately, disabling explicit V anomaly advection reduces RMSE V and absolute bias above 25 km in each cohort without overall V loss.",
+  "calendar": "Prior GRID72 72 and GUARD72 72 training windows, 16 validation 2025. Unseen historical evaluation only: 2005..2022, Jan Apr Jul Oct 26, hours (0,9,12,21)[(year+i)%4]. Guard all old windows >84h. 22 previously seen 2026 dates diagnostic only.",
+  "design": "2x2 point classifiers with fixed HIGH72 features vs expanded physical features, BCE vs BCE+0.25 pairwise logistic, fixed ridge 0.001 on non-intercept, seed 461. Pairs within lead and same pressure layer, 4096 maximum per group. Train on aux only. Threshold on validation by FLOW no lost hits at each lead then pooled FAR. Primary physical_rank frozen before evaluation. Speed >=30 m/s. Field first, point readout at available coordinates, no labels in features.",
+  "success": "On new dates require FAR reduction >=5 pp with no loss of hits at EVERY lead vs auxiliary speed control and lower overall Brier vs point BCE. Undefined fails. Report seasonal scores, pressure layers, 22 dates vs FLOW, absolute counts, +3 time coverage, paired release bootstrap. No operational approval.",
+  "core": "STABLE72 advection, learned change, regulator, exchange. Area mass weighted V drift. Replay V direct advection off with frozen weights on 22 dates, common measured heights, no fitting on these data.",
+  "budget": {
+    "network_data_bytes": 0,
+    "node_hours": 2,
+    "stage_seconds": 2400,
+    "disk_gib": 2,
+    "tmpfs_gib": 18,
+    "ram_gib": 32,
+    "vram_gib": 3
+  },
+  "stop": "Changed hashes, missing dates, label leakage, invalid numerics or budget breach.",
+  "guard_train": "fdef6c2e89d510d6fbb27d598d30e4d5204cf93019928761e61028c04a5a6549",
+  "guard_archive": "9dcea5309dd02911e95610819067fa4030181b088fcad26f60e436943db1c08b"
+}

@@ -1,0 +1,8 @@
+{
+  "plan": "e0c9217420d5325765debe4bbf52d6952a8898e2737a06d9bd0c30d54aae6167",
+  "parent": "e62e4c61f78d9e5cabc9ae6235469ce2b2bc22d1589e8eb89b6e93bee6e76af5",
+  "reason": "Unavailable station/year files (HTTP 404) before decoding and before any test scores",
+  "policy": "Retain original usable sets. Fill remaining slots with GHCNh stations on the official NOAA list with a 2026 file and >=1 of 2023/24 available. Exclude IGRA inventory and old stations. M or W identifiers, one per ten degree cell alternating hemispheres, seed 461. Keep 100 slots, 2500000000 combined charge with >=100000000 reserve. No changes to test stations, dates, training or thresholds.",
+  "scientific_acceptance": false,
+  "no_indexes": "If all directory listings are unavailable, preselect from the catalog with the same geography, then probe the three annual files for each chosen site and apply the original eligibility criteria."
+}

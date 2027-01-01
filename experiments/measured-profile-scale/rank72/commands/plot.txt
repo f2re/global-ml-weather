@@ -1,0 +1,4 @@
+# af9a90aa4d05d3d66abc03fd36b04b20ee84678b
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 80fba52e1f00c91a6d9d76bc9412b2ed211810480a68944fc0d43791a280cc96
+export CUDA_VISIBLE_DEVICES=""; "$py" -m scripts.rank72_plot "$root"; sha256sum "$root/alerts.png" "$root/tables/momentum.csv"

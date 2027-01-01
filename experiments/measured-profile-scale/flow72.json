@@ -1,0 +1,132 @@
+{
+  "task_id": "FLOW72-20261230",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "parent": "45d0af5de06191553a3632bc0e6f9e5e01c7c19e",
+  "roles": [
+    "coordinator",
+    "physics",
+    "model-engineer",
+    "data-steward",
+    "verification",
+    "executor"
+  ],
+  "hypothesis": "Slower decay of NET72 innovations or weak horizontal advection improves both U and V versus exact field persistence and the NET72 operator with a common analysis.",
+  "cache": "d31930790d6ab3ae3095fb930d26adcaaa93944b12270ac2174216854b6cdc27",
+  "selection": "aa39783237e49e31af60dc7602beb19d957f53ec4d544746bae9ff656a7e9c7c",
+  "checkpoint": "644c0fac42dc3789d64972c22bfba775b37888218fcb39ee2aa5fca431347abf",
+  "panel": "da4ffda6ec5814eb756872991f0e56d5c9e16a307960576c6e92b3a68f7f554a",
+  "external": "437233d48380ed50182aaf03ac71e9630a568800cf210d76184403e83b9cfaa2",
+  "seed": 461,
+  "issues": [
+    "2026-02-20T06:00:00Z",
+    "2026-03-02T18:00:00Z",
+    "2026-03-11T18:00:00Z",
+    "2026-05-03T06:00:00Z",
+    "2026-06-02T18:00:00Z",
+    "2026-07-13T18:00:00Z",
+    "2026-08-03T06:00:00Z",
+    "2026-10-10T06:00:00Z",
+    "2026-10-24T18:00:00Z"
+  ],
+  "calendar": "Exclude 84h around SEASON72, BAL72, NET72, NET72-S, ALERT, and previously identified direct cases. Exclude exact AV20 issues. Report overlapping AV20 periods and separate October. Same cycles for both panels.",
+  "input": "Use the 94 frozen NET72 Y2D input soundings archives on all nine dates, and original GHCNh station axis. Surface extension from the same GHCNh sources with matched QC. No reanalysis or future observations.",
+  "factors": [
+    "decay",
+    "tendency",
+    "advection"
+  ],
+  "variants": {
+    "base": [
+      1,
+      1,
+      0
+    ],
+    "fixed": [
+      0,
+      0,
+      0
+    ],
+    "decay": [
+      1,
+      0,
+      0
+    ],
+    "tendency": [
+      0,
+      1,
+      0
+    ],
+    "transport": [
+      0,
+      0,
+      1
+    ],
+    "full": [
+      1,
+      1,
+      1
+    ],
+    "weak": [
+      0,
+      0.125,
+      0
+    ],
+    "carry": [
+      0,
+      0,
+      0.0625
+    ],
+    "joint": [
+      0,
+      0.125,
+      0.0625
+    ],
+    "slow": [
+      0.125,
+      0.125,
+      0
+    ],
+    "hybrid": [
+      0.125,
+      0.125,
+      0.0625
+    ],
+    "smooth": [
+      0.25,
+      0.25,
+      0.25
+    ],
+    "gentle": [
+      0,
+      0.03125,
+      0.015625
+    ]
+  },
+  "eligible": [
+    "tendency",
+    "transport",
+    "full",
+    "weak",
+    "carry",
+    "joint",
+    "slow",
+    "hybrid",
+    "smooth",
+    "gentle"
+  ],
+  "ranking": "No weight updates. Minimum mean of validation RMSE ratios to exact persistence, U and V weighted twice, speed, T, q and height once. Break ties by listed order. Flag >1% coverage loss vs base or upper V loss vs base or persistence, if measured heights support it. Evaluate the prespecified minimum even when disqualified, research only.",
+  "validation": "NET72 16 locked 2025 windows. No GFS, 2026 observations or test fits. Exclude non-prognostic controls from selection. Compare energies per pressure level for each mode.",
+  "gate": "Must beat NET72, exact persistence, NOAA and GFS in U and V in every season and both panels. No >25 km V regression vs NET72 and persistence. FAR reduction at least 5 pp without lost hits for >=30 m/s vs NET72 each of 24 leads. Undefined is not passed. Need qualified P1 and >=30 prospective independent episodes per season.",
+  "budget": {
+    "gfs_bytes": 2500000000,
+    "igra_bytes": 0,
+    "node_hours": 2,
+    "stage_seconds": 2700,
+    "vram_gib": 4,
+    "ram_gib": 42,
+    "disk_gib": 42
+  },
+  "stop": "Hash, calendar, mask, energy, chronology, non-finite or budget violations stop affected stage. No issue substitution. No retuning.",
+  "scientific_acceptance": false
+}

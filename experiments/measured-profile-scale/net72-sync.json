@@ -1,0 +1,11 @@
+{
+  "task_id": "NET72-S-20261230",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "parent": "08803e81ca36986f89bca6fbec16008605e4a3a48604aed3beb83852ef7905e4",
+  "shift_hours": -6,
+  "hypothesis": "At 00 and 12 UTC, the enlarged network reduces both U and V RMSE versus dense and base in each withheld panel for measured levels in the last 30 minutes with observed surface pressure. Report exact instants separately.",
+  "protocol": "Eight extra analyses six hours before the NET72 releases. Rebuild the previous 12 h through a fresh causal cutoff, without a forecast step. Freeze before reading test soundings. Same QC, masks and locations. No tuning, no extra independent episodes.",
+  "budget": "Inside NET72 limits, CPU only, no downloads, no optimization, 900 s per step.",
+  "scientific_acceptance": false
+}

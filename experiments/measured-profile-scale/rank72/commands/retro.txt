@@ -1,0 +1,4 @@
+# c1b12b28361d00dc91a980cd91fbaa9a9ea3df43
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) 018f6a39d843b9295a02c694697b017236400c19c00fd253b75adf0b99f582ed
+export CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1; timeout 2400 "$py" -u -m scripts.rank72_issue retrospective "$root" "$net" "$stable" "$axis" "$grid" "$exchange" "$high" "$loss" "$recal" 57488347eeeccb52b5c2911839d3c6d2b3b628d2a504cac604e1220cc3d12f20 ceaeffffcf8646e2fa41b7ddd15e0538f6ed4bf79f75a5696a83db42046fef88

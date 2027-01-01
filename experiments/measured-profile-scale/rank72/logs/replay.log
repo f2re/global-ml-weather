@@ -1,0 +1,15 @@
+Fri Jan  1 06:46:47 UTC 2027
+cc0a056f06445d1b5fbf099c9ff0b366e5c012ca
+fresh/archives.json: OK
+fresh/samples/index.json: OK
+prior/archives.json: OK
+prior/samples/index.json: OK
+states/index.json: OK
+2.3M	.
+57488347eeeccb52b5c2911839d3c6d2b3b628d2a504cac604e1220cc3d12f20  heads.json
+16d7c1c36d9770e7c3ff8b0ec87c895cf2fe2f6d19a3365072ff6d9432cf0056  momentum.json
+70fb07e94f08291760190c75b688c4363bca64d5235d1189490f8ed09e7ce9e3  forecasts.json
+3f9b8200bfc06b79367785c6b68cab7a25b21ce2949525658bea0be474a79189  tables/decision.json
+680M	/tmp/rank72-20270101T063012Z-47c6d79
+17G	/dev/shm/rank72-20270101T063012Z-47c6d79
+Fri Jan  1 06:46:47 UTC 2027

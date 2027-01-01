@@ -1,0 +1,4 @@
+# c87a4513710b4aaae590c570af1c46d7ed754e98
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) a71f4d9d3881e68874c2b5ff9618ac237076ef4931dbfae712350e6b78a7904e
+export PYTHONPATH="$src"; CUDA_VISIBLE_DEVICES="" timeout 150 "$py" -m pytest -q tests/test_rank72*.py tests/test_cross72_metrics.py tests/test_net72_fetch.py; timeout 90 "$py" -m pytest -q tests/test_profile_verification_review.py::test_frozen_sparse_exact_comparison_preserves_metadata_and_values

@@ -1,0 +1,4 @@
+# 689534b4d39adf545dec0d60c8e8a25a8b4e98a9
+# UTC, cwd = $src, umask 077, OMP_NUM_THREADS=3, OPENBLAS_NUM_THREADS=2, CUDA_VISIBLE_DEVICES=0
+# SHA256 (transport command) adf47fbb145588dd7a43a6706d6412a4903752dd4b5cb09e68a9f731be8741f4
+export CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1; timeout 2400 "$py" -u -m scripts.rank72_calendar "$work/fresh" "$net" "$old" "$train" "$wp" "$add" "$axis" "$inventory" --stage samples --seal dfb85783a9d35cabe50ce9453e57db32a86548ddfb65d7c2e671483603e6a77a

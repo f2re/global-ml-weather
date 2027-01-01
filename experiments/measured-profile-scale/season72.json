@@ -1,0 +1,16 @@
+{
+  "task_id":"SEASON72-20261228","model_id":"joint-physical","purpose":"research","parent":"8387c26c0b14559332369daec4ea6f4b1556106d",
+  "hypothesis":"Expanding the years with real profile targets and assimilating surface wind before the energy bound improves wind against the old tail model on unseen locations and cycles.",
+  "train_days":["01-15","04-15","07-15","10-15"],"history_years":[2005,2022],
+  "training":"72 historical 06 UTC profile windows, 48 joint GHCNh+IGRA windows 2023-24. Retain missing history masks. Validation only on 16 windows 2025, 42h split guard. Never train with GFS, ERA5 or 2026 data.",
+  "windows":{"train":120,"validation":16},"seed":461,"epochs":8,"lr":0.001,"weight_decay":0.01,"clip":1.0,"segment_steps":4,
+  "variants":{"expanded":[true,0.2]},"frozen_encoder":"5190c5309f4b82757837ed8069b828e8ebd9ffd1f38bd350606506d63a19bbac",
+  "selection":"earliest minimum 2025 validation loss. Station residual update with co-timed pressure and U,V, age and distance attenuation, limited innovation. Fixed old core, expanded with and without station update and no data.",
+  "issues":["2026-01-11T00:00:00Z","2026-02-09T12:00:00Z","2026-04-12T00:00:00Z","2026-05-23T12:00:00Z","2026-06-23T00:00:00Z","2026-07-24T12:00:00Z","2026-09-03T00:00:00Z","2026-09-13T12:00:00Z"],
+  "training_extra":["USM00072451","USM00072518","USM00072645","USM00072201","USM00070398","USM00072363"],
+  "holdout":["USM00072403","USM00072572","USM00072632","USM00072357","USM00072265","USM00070261","USM00091285","USM00072293","JAM00047412","JAM00047807","ASM00094672","ASM00094578","GMM00010393","UKM00003808","AUM00011120","FRM00007145","BRM00083746","RSM00027612","INM00042182","CHM00054511"],
+  "test":"Only held-out sites with valid IGRA Y2D. Same-cycle GFS 1 degree +3..72 and NOAA PSL LTM 1991-2020, same mask, observed wind >=30 m/s. Separate AV20 hazard sampling diagnostic on previously seen data.",
+  "gate":"U and V lower in every season vs tail, NOAA and GFS. FAR down >=5 pp without losing hits each lead vs tail. Unsupported leads fail. At least 30 independent episodes per season required for acceptance.",
+  "budget":{"gfs_bytes":2400000000,"igra_bytes":1300000000,"node_hours":2,"stage_seconds":2700,"disk_gib":38,"vram_gib":4,"ram_gib":40},
+  "scientific_acceptance":false
+}

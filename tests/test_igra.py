@@ -258,3 +258,31 @@ def test_acquire_with_synthetic_provider_and_resume_hash_gate(tmp_path,monkeypat
     with (output/'observations.jsonl').open('a') as stream:stream.write('\n')
     with pytest.raises(ValueError,match='changed'):
         igra.acquire(cache,output,station_limit=1,minimum_train_profiles=1)
+
+
+def test_net72_sparse_axis_preserves_full_observation_ids(tmp_path):
+    from scripts.net72_decode import sparse_records
+    text = header(count=3)+level(pressure=61010)+level()+level(pressure=10000)
+    profile, = igra.iter_profiles(text_source(tmp_path, text))
+    reference = [r for r in normalized(profile) if r['pressure_pa'] != 61010]
+    compact = sparse_records(text.encode(), dict(acquired_at='2026-10-08T12:00:00Z', sha256='a'*64))
+    assert len(compact) == len(reference) > 0
+    for actual, expected in zip(compact, reference, strict=True):
+        for key in ('observation_id', 'sequence', 'observed_at', 'available_at', 'value'):
+            assert actual[key] == expected[key]
+
+
+def test_net72_inputs_never_contain_future_or_late_measurements():
+    from scripts.net72_decode import classify
+    t = igra.utc('2026-02-24T18:00:00Z')
+
+    def event(hours, latency=2):
+        return dict(observed_at=(t+timedelta(hours=hours)).isoformat(),
+                    available_at=(t+timedelta(hours=hours+latency)).isoformat())
+
+    assert classify(t, event(-2), False) == 'inputs'
+    for h in (-12, -1, 0, 1, 72, 73):
+        assert classify(t, event(h), False) is None
+    assert classify(t, event(72), True) == 'targets'
+    with pytest.raises(ValueError):
+        classify(t, event(-1, -2), False)

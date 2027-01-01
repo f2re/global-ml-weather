@@ -20,7 +20,9 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def download(url, output, *, max_bytes=100_000_000, network=False, cancelled=None):
+def download(url, output, *, max_bytes=100_000_000, network=False, cancelled=None, attempts=3):
+    if type(attempts) is not int or not 1 <= attempts <= 3:
+        raise ValueError('Expected one to three download attempts.')
     if type(max_bytes) is not int or max_bytes<=0:raise ValueError("Неверный предел загрузки.")
     p = urlsplit(url)
     if p.scheme != "https" or p.hostname not in HOSTS or p.port not in (None,443) or p.username or p.password or p.query or p.fragment:
@@ -39,7 +41,7 @@ def download(url, output, *, max_bytes=100_000_000, network=False, cancelled=Non
     if not network:
         raise ValueError("Для недостающих данных требуется разрешение сети при запуске.")
     output.parent.mkdir(parents=True, exist_ok=True)
-    for attempt in range(3):
+    for attempt in range(attempts):
         if cancelled and cancelled():
             raise InterruptedError("Загрузка отменена.")
         fd, name = tempfile.mkstemp(prefix=".download-", dir=output.parent)
@@ -64,7 +66,7 @@ def download(url, output, *, max_bytes=100_000_000, network=False, cancelled=Non
             atomic_json(receipt, row)
             return row
         except (URLError, OSError) as exc:
-            if isinstance(exc, FileExistsError) or (isinstance(exc, HTTPError) and exc.code not in (429,500,502,503,504)) or attempt == 2:
+            if isinstance(exc, FileExistsError) or (isinstance(exc, HTTPError) and exc.code not in (429,500,502,503,504)) or attempt == attempts-1:
                 raise ValueError("Источник недоступен: проверьте сеть и повторите запуск.") from exc
             time.sleep(0.5 * 2**attempt)
         finally:

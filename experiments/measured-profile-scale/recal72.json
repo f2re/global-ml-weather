@@ -1,0 +1,21 @@
+{
+  "task_id": "RECAL72-20261231",
+  "parent": "6e878d8aa8006abb2508bef085d4fba69bbf1ea9",
+  "model_id": "joint-physical",
+  "purpose": "research",
+  "roles": ["coordinator","model-engineer","executor","normalization","physics","verification","data-steward","release-auditor"],
+  "stable_plan": "c6f56925f16d9d0fce6c98c5393d0f50c577a51c78c1e3fdd2ee070cfabdc64f",
+  "choice": "b66715930e50bef4314765c3f1e9373826a392e3b13f4c0bad6d8256a7596033",
+  "probability": "1043d8060dba673617e22da1a99023232cd7e221ac184a60d8a919aa9578da66",
+  "grid_plan": "a9b521f06dae3c015eaaa40c3aa6fe355339d78957fc793e5ab3166964b7ded8",
+  "hypothesis": "Fine-tuning the wind dynamics with reduced tail coefficient improves component RMSE. A smooth annual correction to STABLE72 log odds improves calibration without losing warnings.",
+  "epochs": 2, "lr": 0.00005, "tail": 0.1, "extra": 0.05, "seed": 461, "batch": 4,
+  "train": "Warm start STABLE72 new selected weights, new optimizer. Same 240 2005-24 train dates and year-season weights. Choose minimum original objective on 16 validation starts (2025), earliest tie. FLOW72 thermal trajectory fixed.",
+  "calibration": "Frozen STABLE72 head on 72 auxiliary core holdouts from GRID72 train only. Global and annual sin/cos intercept and slope, ridge .001 to identity, BCE through interpolation, max 400 LBFGS iterations. Not independent of head fitting. Seasonal is primary, global and raw are ablations.",
+  "threshold": "Fixed STABLE72 reference. For each candidate minimize validation FAR preserving at least STABLE72 hits per season and at least FLOW and STABLE72 hits per represented lead, ties prefer more hits. No adjustment after test. Report failed validation guard if no pooled FAR gain or lost hits.",
+  "test": "Reissue exchange 8, late 6, high 8 on exactly the GRID72 and LOSS72 paired support. Report separately, all historical. Additional unseen dates if available: among 00/06/12/18 UTC Jan 1 to Dec 25 2026 more than 108h from all 202 registered starts, take largest minimum gap per season, earliest tie, subject to archived inputs. No substitution.",
+  "success": "Validation guard. On each cohort require lower U and V RMSE, lower Brier, logloss and 10-bin ECE vs STABLE72, lower FAR without fewer hits overall and per season. Check seasonal vs global and raw. Whole-issue paired 2000 resamples seed 461 stratified by season except late. Separately require >=5pp FAR gain vs FLOW and no fewer hits on each lead. Undefined fails. No operational admission without P1, independent prospective seasonal evidence and qualified latency.",
+  "budget": {"node_hours": 2, "stage_seconds": 1800, "network_data_bytes": 0, "disk_gib": 4, "ram_gib": 42, "vram_gib": 3},
+  "stop": "Hash, split, support or budget violation, nonfinite gradients or unsupported input. Separate evidence per stage. No overwrite or external downloads.",
+  "scientific_acceptance": false
+}
